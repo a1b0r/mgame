@@ -20,7 +20,7 @@ footer{padding:13px 20px;align-items:flex-start;gap:24px;overflow:hidden}#events
 @media(max-width:950px){main{grid-template-columns:1fr 300px}header{padding:0 12px}.title{font-size:15px}.logo{display:none}.key{display:none}.zone{min-width:91px;font-size:12px}.unit{font-size:11px;padding:4px}section{padding:12px}}
 @media(max-width:760px){header{height:56px;gap:5px}.title,#phase{display:none}header button{padding:8px}main{display:flex;flex-direction:column;height:auto}#left{grid-template-rows:max(370px,70vw) 80px}#brief{left:7px;top:7px;font-size:12px;padding:6px 8px}#brief small{font-size:10px}.zone{min-width:78px;font-size:11px}.zone strong{margin-right:3px;padding:3px}.zone span{font-size:11px;padding:4px}.unit{font-size:10px}footer{padding:5px 8px;gap:8px}#events{line-height:22px;font-size:12px}#events small{font-size:10px}#notice{bottom:6px;font-size:12px}aside{overflow:visible}.compass{top:7px;right:10px}}
 
-#fps{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#fps{outline:none;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #mode{color:var(--lime);border-color:#7c9863}
 #mode.on{background:var(--lime);color:#15231c}
 #field.live #map,#field.live .compass,#field.live .key{display:none}
@@ -35,6 +35,8 @@ footer{padding:13px 20px;align-items:flex-start;gap:24px;overflow:hidden}#events
 #toolHint:empty,#field.live #dock,#field.live #toolHint,.key{display:none}
 #field:not(.live) #notice{bottom:119px}
 .drawing #marks>*{pointer-events:none;opacity:.38}.drawing{cursor:crosshair}
+.drills{display:flex;gap:3px;margin-top:8px}
+.drills button{flex:1;padding:7px 2px;font-size:12px}
 .settings{display:grid;grid-template-columns:1.2fr 1.15fr .77fr;gap:5px}
 .settings label{min-width:0;font:12px 'Segoe UI';color:#b6c8cf}
 .settings select{margin-top:4px;padding:8px 2px;color:#f5f8ee;font-size:12px}
@@ -42,7 +44,7 @@ footer{padding:13px 20px;align-items:flex-start;gap:24px;overflow:hidden}#events
 aside section{padding:12px 15px}.list button{padding:7px 10px}.scope button{font-size:12px;padding:6px 3px}
 #field{container-type:inline-size}
 @container(max-width:570px){#dock button{font-size:11px;padding:8px 4px}#dock{gap:1px}#toolHint{max-width:96%;white-space:normal;text-align:center}#dock{bottom:6px}#toolHint{bottom:56px}}
-@container(max-width:355px){#dock button{font-size:10px;padding:7px 2px}}
+@container(max-width:410px){#dock{flex-wrap:wrap;width:94%;justify-content:center}#toolHint{bottom:88px}#dock button{font-size:10px;padding:7px 2px}}
 
 #zoom{position:absolute;top:88px;right:13px;display:grid;gap:3px}
 #zoom button{font:600 19px Consolas;padding:6px 0;width:42px;background:#17242bef}
@@ -56,16 +58,16 @@ aside section{padding:12px 15px}.list button{padding:7px 10px}.scope button{font
 main:has(.live){display:block;min-height:0;height:calc(100dvh - 74px)}
 main:has(.live) #left{display:block;height:100%}
 main:has(.live) aside,main:has(.live) footer,#field.live #brief{display:none}
-#field.live{height:100%;background:#172026}
+#field.live{user-select:none;overscroll-behavior:none;height:100%;background:#172026}
 #world{pointer-events:none}
 #field.live #notice{bottom:112px}
 @media(max-width:760px){main:has(.live){height:calc(100dvh - 56px)}}
 @media(max-width:650px){body:has(.live) .title,body:has(.live) #speed,body:has(.live) #restart{display:none}}
 @media(max-width:900px){body:has(.live) .title,body:has(.live) #phase,body:has(.live) .logo{display:none}}@media(max-width:570px){body:has(.live) #sound{display:none}}
 </style>
-<header><div class="logo"><i>///</i> mGame</div><div class="title">Silent Line</div><small class="push" id="phase"></small><button id="mode" title="Switch view (F)">FPS · F</button><button id="quality" title="Graphics quality (V)" hidden>High</button><button id="sound" hidden title="Toggle sound (M)">Sound on</button><time></time><button id="speed">1×</button><button id="go" class="primary"></button><button id="help" title="How to play">?</button><button id="restart" title="Restart">↻</button></header>
+<header><div class="logo"><i>///</i> mGame</div><div class="title">Silent Line</div><small class="push" id="phase"></small><button id="mode" title="Switch view (F or M)">FPS · F</button><button id="quality" title="Graphics quality (V)" hidden>High</button><button id="full" hidden title="Fullscreen (K)">Full</button><button id="sound" hidden title="Toggle sound (B)">Sound on</button><time></time><button id="speed">1×</button><button id="go" class="primary"></button><button id="help" title="How to play">?</button><button id="restart" title="Restart">↻</button></header>
 <main><div id="left"><div id="field"><div id="map"><canvas width="2000" height="1400"></canvas><svg viewBox="0 0 1000 700" preserveAspectRatio="none"></svg><div id="marks"></div></div>
-<canvas id="world" hidden></canvas><canvas id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button></div><div id="brief"></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
+<canvas id="world" hidden></canvas><canvas tabindex="-1" aria-label="First person" id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button></div><div id="brief"></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
 <footer><button id="journal">Log ↗</button><div id="events"></div></footer></div><aside></aside></main>
 <dialog><h2></h2><div id="body"></div><button class="primary wide" id="close">Got it</button></dialog>
 <script>
@@ -100,10 +102,10 @@ function createArsenal(){
   b.weapon=best;b.changed=time
   b.reload=b.mags[best]?0:time+weapons[best].load
  }
- function consume(b,time){
+ function consume(b,time,extra=0){
   const i=b.weapon,gun=weapons[i],band=bands[i]
   if(b.ready>time||b.reload||!b.mags[i])return 0
-  const rounds=Math.min(band.burst,b.mags[i])
+  const rounds=Math.min(band.burst+extra,b.mags[i])
   b.mags[i]-=rounds
   b.ready=time+band.rest
   if(!b.mags[i])b.reload=time+gun.load
@@ -128,12 +130,14 @@ if(typeof module!=='undefined')module.exports=arsenal
 
 </script><script>
 const stances=['Auto','Hold','Flank left','Flank right']
+const drills=['Standard','Ambush','Suppress','Bounding']
+const drillHelp=['','Wait for contact within 45 m or inside Priority. The unit opens fire together for 10 s.','Spend extra rounds to slow enemies and disrupt their aim.','Squadmates take turns firing and moving on contact. Plot a route or choose a flank.']
 const fireRules=['Fire at will','Close','Hold fire']
 function tacticalLayer(city,sites,troops,pos,nav,record){
  const smoke=[],cursor={},stock={smoke:3,scan:2},scans=[]
  function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=998&&p[1]>=2&&p[1]<=698}
  function validOrder(c){
-  if(![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
+  if(![0,1,2,3].includes(c.drill??0)||![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
   if(c.via!=null&&(!Array.isArray(c.via)||c.via.length>4||!c.via.every(p=>valid(p)&&city.open(...p))))return false
   return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&city.dist(c.anchor,sites[c.z])<=60)&&(c.focus==null||valid(c.focus))
  }
@@ -141,6 +145,7 @@ function tacticalLayer(city,sites,troops,pos,nav,record){
   for(const id of Object.keys(orders)){
    if(!id.startsWith(cmd.id))continue
    const o=orders[id]
+   if(cmd.drill){o.drill=cmd.drill;o.group=cmd.n}
    o.mode=cmd.mode??0;o.fire=cmd.fire??0;o.via=structuredClone(cmd.via||[])
    o.focus=cmd.focus?.slice();o.anchor=cmd.anchor?.slice();o.start=t+(cmd.delay||0)
    if(id.length===3){cursor[id]=0;nav.forget(id)}
@@ -195,7 +200,7 @@ function makeCity(sites){
  const solid=(x,y)=>cell(Math.floor(x/5),Math.floor(y/5))
  function add(x,y,w,h,kind,z=-1){
   x=Math.round(x/5)*5;y=Math.round(y/5)*5
-  const max=kind===6?6:24,id=objects.length
+  const max=kind===7?4:kind===6?6:24,id=objects.length
   objects.push({id,x,y,w,h,kind,z,max,hp:max,stamp:-1})
   for(let j=y/5;j<(y+h)/5;j++)for(let i=x/5;i<(x+w)/5;i++){grid[j*W+i]=kind;owners[j*W+i]=id+1}
  }
@@ -217,6 +222,12 @@ function makeCity(sites){
    place(55,30,15,20,1+z)
   }
  })
+ // Cars occupy one by two cells. Keep the centre lanes clear.
+ sites.forEach(([x,y],z)=>{
+  for(const [a,b] of [[-20,532],[22,479],[25,417],[-62,y+4],[62,y+4]]){
+   add(x+a-2.5,b-5,5,10,7,z)
+  }
+ })
  function ray(x,y,dx,dy,skipBarriers=false){
   let i=Math.floor(x/5),j=Math.floor(y/5),a=dx<0?-1:1,b=dy<0?-1:1
   const u=5/Math.abs(dx),v=5/Math.abs(dy)
@@ -225,7 +236,7 @@ function makeCity(sites){
    let t,side
    if(h<k){i+=a;t=h;h+=u;side=0}else{j+=b;t=k;k+=v;side=1}
    const wall=cell(i,j)
-   if(wall&&(!skipBarriers||wall!==6))return {t,wall,side,object:i>=0&&j>=0&&i<W&&j<H?objects[owners[j*W+i]-1]:null,tex:side?x+t*dx:y+t*dy}
+   if(wall&&(!skipBarriers||wall<6))return {t,wall,side,object:i>=0&&j>=0&&i<W&&j<H?objects[owners[j*W+i]-1]:null,tex:side?x+t*dx:y+t*dy}
   }
   return {t:2000,wall:1,side:0,tex:0}
  }
@@ -364,7 +375,7 @@ function makeCity(sites){
    mid[axis]+=sign*(size[axis]/2+3)
    for(const side of [-1,1]){
     let peek=mid.slice();peek[1-axis]+=side*(size[1-axis]/2+3)
-    if(open(...mid)&&open(...peek)&&clear(mid,peek)&&dist(peek,sites[o.z])<66)
+    if(open(...mid)&&open(...peek)&&clear(mid,peek)&&(o.kind===7||dist(peek,sites[o.z])<66))
      spots[o.z].push({hide:mid,peek,object:o})
    }
   }
@@ -374,7 +385,7 @@ function makeCity(sites){
   if(!o||objects[o.id]!==o||!o.hp)return false
   o.hp--;o.stamp=time;changed.add(o);revision++
   if(o.hp)return false
-  o.top=o.kind===6?2.15:2.4
+  o.top=o.kind===7?2.1:o.kind===6?2.15:2.4
   piles.push(o)
   for(let j=o.y/5;j<(o.y+o.h)/5;j++)for(let i=o.x/5;i<(o.x+o.w)/5;i++){
    const k=j*W+i
@@ -423,6 +434,7 @@ function maneuver(city,sites){
   const lateral=a=>m.mode>=2?side*(a[0]-center[0]):side*((a[1]-center[1])*vx-(a[0]-center[0])*vy)/len
   let best=Infinity
   for(const s of spots[z]){
+   if(s.object.kind===7&&(s.object.hp||dist(p,s.hide)>48))continue
    if(m.mode===1&&dist(home,s.hide)>18)continue
    if(claimed.has(String(s.hide)))continue
    const low=!s.object.hp
@@ -431,7 +443,7 @@ function maneuver(city,sites){
    }else if(!blocked(s.hide,threat)||blocked(s.peek,threat))continue
    const firingPoint=low?s.hide:s.peek
    const rangeCost=kit.cost(m.gear,dist(firingPoint,threat))
-   const score=rangeCost+city.travel(p,s.hide)*.6+(low?-3:0)+dist(home,s.hide)*.4+(flank?-lateral(s.hide)*1.6:0)
+   const score=rangeCost+city.travel(p,s.hide)*.6+(low?(s.object.kind===7?-9:-3):0)+dist(home,s.hide)*.4+(flank?-lateral(s.hide)*1.6:0)
    if(score<best){best=score;m.spot=s}
   }
   if(m.spot)claimed.set(String(m.spot.hide),id)
@@ -449,6 +461,11 @@ function maneuver(city,sites){
   m.walk=[p.slice()];m.title='Covering fire'
  }
  function move(id,p,home,z,time,speed,threat,flanker,side,hurt,canMove=true,mode=0,gear=null){
+  const plan=gear?.plan
+  if(gear?.pinned)speed*=.43
+  if(plan?.kind==='Ambush'&&brains.get(id)?.protected){
+   hold(id,p);brains.get(id).title='Ambush';return
+  }
   if(gear?.task?.role==='cover'){hold(id,p);return}
   let m=brains.get(id)
   if(!m||m.z!==z||dist(m.home,home)>1){
@@ -456,8 +473,18 @@ function maneuver(city,sites){
    brains.set(id,m)
   }
   if(gear&&gear.weapon!==m.gear?.weapon&&!m.relocate&&!m.via)m.until=0
+  if(plan?.kind==='Flank'){
+   threat=plan.target;side=plan.side;flanker=true
+   if(m.flankPlan!==plan&&!m.relocate)m.until=0
+   m.flankPlan=plan
+  }else if(m.flankPlan){
+   if(!m.relocate){m.via=null;m.until=0}
+   m.flankPlan=null
+  }
+  if(plan?.kind==='Spring trap'){m.phase=time-2;flanker=false}
+  if(plan?.kind==='Suppress')flanker=false
   m.mode=mode;m.gear=gear
-  const near=dist(p,sites[z])<94
+  const near=dist(p,sites[z])<94||spots[z].some(s=>s.object.kind===7&&!s.object.hp&&dist(p,s.hide)<24&&dist(p,threat||p)<155)
   let goal=home,state='move'
   if(threat)m.last=threat.slice()
   if(m.relocate&&!threat)threat=m.last
@@ -467,7 +494,7 @@ function maneuver(city,sites){
     if(m.relocate){
      m.deadline=time+12
      if(!m.spot){
-      const backup=spots[z].filter(s=>(m.mode!==1||dist(home,s.hide)<18)&&s.object.hp&&!claimed.has(String(s.hide))&&blocked(s.hide,threat)).sort((a,b)=>dist(p,a.hide)-dist(p,b.hide))[0]
+      const backup=spots[z].filter(s=>(m.mode!==1||dist(home,s.hide)<18)&&s.object.hp&&s.object.kind!==7&&!claimed.has(String(s.hide))&&blocked(s.hide,threat)).sort((a,b)=>dist(p,a.hide)-dist(p,b.hide))[0]
       if(backup){m.spot=backup;claimed.set(String(backup.hide),id)}
       else m.via=m.mode===1?home.slice():free([sites[z][0]+side*36,sites[z][1]+(typeof id==='string'?30:-30)])
      }
@@ -483,7 +510,7 @@ function maneuver(city,sites){
    if(m.relocate){state='relocate';goal=m.spot?.hide||m.via}
    else if(m.via){state=m.wing||'move';goal=m.via}
    else if(m.spot){
-    const hidden=gear?.reloading||(time-m.phase)%6<2
+    const hidden=gear?.reloading||(plan?.kind!=='Spring trap'&&(time-m.phase)%6<2)
     const rubble=!m.spot.object.hp
     state=hidden?'cover':'peek';goal=hidden||rubble?m.spot.hide:m.spot.peek
     if(rubble&&!shields(goal,threat))m.until=time+1
@@ -510,7 +537,7 @@ function maneuver(city,sites){
   m.protected=!!threat&&blocked(p,threat)&&!!m.spot&&dist(p,m.spot.hide)<4
   m.low=!!(threat&&m.spot&&!m.spot.object.hp&&state==='cover'&&dist(p,m.spot.hide)<2&&shields(p,threat))
   if(m.low)m.protected=true
-  m.title=m.low?'Behind rubble':m.spot&&!m.spot.object.hp&&state==='peek'?'Peeking':directions[m.state]
+  m.title=m.low?(m.spot.object.kind===7?'Behind wreck':'Behind rubble'):m.spot&&!m.spot.object.hp&&state==='peek'?'Peeking':directions[m.state]
  }
  function info(id){
   const m=brains.get(id)
@@ -523,23 +550,41 @@ if(typeof module!=='undefined')module.exports=maneuver
 
 </script><script>
 // Deterministic ground combat. Units share positions with the planning layer.
-function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow,tactics,getOrder){
+function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow,tactics,getOrder,offset=()=>0,getSpot=()=>null){
  const kit=typeof module==='undefined'?arsenal:require('./arsenal')
  const loadouts=new Map(troops.map(id=>[id,kit.create()]))
  const tasks=new Map(),pressure=new Map(),lastCover=new Map()
- const profile=id=>({...kit.profile(loadouts.get(id)),task:tasks.get(id)})
+ const profile=id=>({...kit.profile(loadouts.get(id)),plan:plans.get(id),pinned:pinned.get(id)>now,task:tasks.get(id)})
  const info=id=>{
   const b=loadouts.get(id)
-  return {task:tasks.get(id),weapon:b.weapon,ammo:b.mags[b.weapon],reloading:!!b.reload}
+  const order=typeof id==='string'?getOrder?.(id):null
+  const burst=order?.drill===1?Math.max(0,(ambush.get(order.group)||0)-now):null
+  return {decision:plans.get(id)?.kind||null,burst,pinned:pinned.get(id)>now,task:tasks.get(id),weapon:b.weapon,ammo:b.mags[b.weapon],reloading:!!b.reload}
  }
- const contacts=new Map()
+ const contacts=new Map(),ambush=new Map(),pinned=new Map()
+ let now=0
+ function silent(order,time){
+  return order.fire===2||order.drill&&(order.start>time||order.drill===1&&(ambush.get(order.group)??0)<=time)
+ }
+ function trigger(time,body){
+  for(const id of troops){
+   const o=getOrder?.(id)
+   if(o?.drill!==1||id===body||!health[id]||o.fire===2||time<o.start||ambush.get(o.group)>time)continue
+   const p=pos[id]
+   if(!units.some(e=>e.life&&e.z===o.z&&
+    (o.focus?distance(e.pos,o.focus)<=36:distance(e.pos,p)<=45)&&
+    sees(p,e.pos,o.fire===1?45:155)&&!screened(p,e.pos,id,e.id)))continue
+   ambush.set(o.group,time+10)
+   record(id,'Ambush triggered · '+label(id)+' · 10 s')
+  }
+ }
  let units=[],shots=[],next=0,state=seed+193
  const health={},back={},hurt={},stats={player:0,bots:0,loss:0}
  for(const id of troops){health[id]=100;back[id]=hurt[id]=-10}
  const random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const low=id=>playerLow?.(id)??nav.info(id)?.low??false
- const height=(id,p)=>city?city.eye(p,low(id)):3
+ const height=(id,p)=>city?city.eye(p,low(id))+offset(id):3
  function screened(a,b,id,other){
   return city?.screen(a,b,height(id,a),height(other,b)-.15)
  }
@@ -547,13 +592,87 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   const d=distance(a,b)
   return !tactics?.obscured(a,b)&&d<max&&(d<1||ray(...a,(b[0]-a[0])/d,(b[1]-a[1])/d).t>d-.05)
  }
+ // Each side shares only contacts seen by a living observer in the sector.
+ const plans=new Map(),reports=new Map(),rest=new Map()
+ function assess(red,time,body,hp){
+  if(!city||!getOrder||!tactics)return
+  const blue=troops.map(id=>({id,pos:pos[id],z:getOrder(id).z,hurt:hurt[id]})).filter(a=>health[a.id])
+  const active=units.filter(e=>e.life&&hp[e.z])
+  const friends=red?active:blue,foes=red?blue:active
+  for(const [z,center] of sites.entries()){
+   const key=(red?'R':'B')+z
+   const team=friends.filter(a=>a.z===z&&distance(a.pos,center)<94)
+   const visible=(a,e)=>sees(a.pos,e.pos)&&!screened(a.pos,e.pos,a.id,e.id)
+   const seen=foes.filter(e=>distance(e.pos,center)<155&&team.some(a=>visible(a,e)))
+   if(seen.length)reports.set(key,{at:time,points:seen.map(e=>e.pos.slice())})
+   const report=reports.get(key)
+   const known=report&&time-report.at<=4?report.points:[]
+   const pool=[]
+   for(const a of team){
+    const id=a.id,o=red?{}:getOrder(id),n=nav.info(id),b=loadouts.get(id)
+    const old=plans.get(id)
+    if(id===body||!n||n.state==='relocate'||o.drill||o.mode||o.fire===2||
+       o.start>time||(!red&&tactics.stage(id,o,time))||!known.length||
+       (red&&time<=a.born)||time<22)continue
+    const dist=p=>distance(a.pos,p)
+    const target=known.reduce((u,v)=>dist(u)<dist(v)?u:v)
+    const d=dist(target),recent=a.hurt>=time-1
+    const clear=seen.some(e=>visible(a,e)&&dist(e.pos)<(o.fire===1?45:155))
+    const entry={id,p:a.pos,n,b,d,target,clear,recent,old,closeOnly:o.fire===1}
+    if(old?.kind==='Ambush'&&(!n.protected||d<44||recent||time>=old.until||clear&&d<62)){
+     rest.set(id,time+9)
+     if(n.protected)plans.set(id,{kind:'Spring trap',until:time+3,at:time,target})
+     continue
+    }
+    if(old?.kind==='Spring trap'&&time<old.until){old.at=time;continue}
+    if(old?.kind==='Flank'&&time>=old.until)rest.set(id,time+4)
+    if((rest.get(id)||0)>time||pinned.get(id)>time||d<18)continue
+    pool.push(entry)
+   }
+   function pick(kind,score,duration){
+    let best=null,high=0
+    for(const a of pool){
+     const retained=a.old?.kind===kind&&a.old.until>time
+     if(a.old?.kind==='Flank'&&a.old.until>time&&kind!=='Flank'&&!a.recent)continue
+     const value=score(a)+(retained?100:0)
+     if(value>high){best=a;high=value}
+    }
+    if(!best)return
+    pool.splice(pool.indexOf(best),1)
+    const {id,old,target,p}=best
+    const plan=old?.kind===kind&&old.until>time?old:{kind,until:time+duration}
+    if(kind==='Flank'&&!plan.side){
+     const dx=target[0]-center[0],dy=target[1]-center[1],len=Math.hypot(dx,dy)||1
+     const cost=side=>{
+      const wing=city.free([center[0]-side*dy*52/len,center[1]+side*dx*52/len])
+      return city.travel(p,wing)+(city.clear(p,wing)?0:18)+known.filter(q=>sees(q,wing)).length*12
+     }
+     plan.side=cost(-1)<cost(1)?-1:1
+     plan.target=target.slice()
+    }
+    if(kind!=='Flank')plan.target=target
+    plan.at=time;plans.set(id,plan)
+    return best
+   }
+   pick('Ambush',a=>a.n.protected&&!a.recent&&a.d>=44&&a.d<112&&
+    (!a.clear||known.length>=team.length||a.closeOnly)?120-a.d:-Infinity,5)
+   if(team.length<2)continue
+   const guard=pick('Suppress',a=>a.clear&&!a.closeOnly&&a.d>=24&&a.d<86&&
+    !a.b.reload&&a.b.weapon<2&&a.b.mags[a.b.weapon]>=3&&
+    (known.length>=3||team.some(b=>b.hurt>=time-2))?100-Math.abs(a.d-56)+a.b.mags[a.b.weapon]:-Infinity,3)
+   pick('Flank',a=>!a.closeOnly&&!a.recent&&!a.b.reload&&a.d>28&&
+    (guard||a.old?.kind==='Flank'||!a.clear||team.length>known.length)&&(!a.n.protected||guard)?
+    100-Math.abs(a.d-64)+(a.clear?0:24):-Infinity,7)
+  }
+  for(const [id,p] of plans)if((typeof id==='number')===red&&p.at!==time)plans.delete(id)
+ }
  function nearest(p,z){
   const foes=units.filter(e=>e.life&&e.z===z&&!tactics?.obscured(p,e.pos))
   return foes.sort((a,b)=>distance(a.pos,p)-distance(b.pos,p))[0]?.pos
  }
  function spawn(e,time){
   loadouts.set(e.id,kit.create());pressure.delete(e.id);lastCover.delete(e.id)
-  nav.forget(e.id);e.hurt=-10
+  nav.forget(e.id);plans.delete(e.id);rest.delete(e.id);pinned.delete(e.id);e.hurt=-10
   const [x,y]=sites[e.z],lane=e.lane
   e.pos=[x+lane*15,y-80+Math.abs(lane)*3]
   e.goal=[x+lane*10,y-9-random()*15]
@@ -563,7 +682,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   e.life=Math.max(0,e.life-n)
   e.focus=r;e.until=time+5;e.hurt=time
   if(e.life)return 'Wounded'
-  nav.forget(e.id);e.returnAt=time+5
+  plans.delete(e.id);nav.forget(e.id);e.returnAt=time+5
   stats[player?'player':'bots']++
   if(player)record(r,'Target down · '+['Depot','Square','Port'][e.z])
   return 'Target down'
@@ -593,18 +712,26 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   }
  }
  // Each simulation event represents a single shot or a short burst.
+ function suppresses(id){
+  return plans.get(id)?.kind==='Suppress'||typeof id==='string'&&getOrder?.(id)?.drill===2
+ }
  function shootAt(shooter,id,from,to,red,z,time,target=id){
   const b=loadouts.get(shooter),gun=kit.weapons[b.weapon],d=distance(from,to)
   if(d>gun.range)return null
-  const rounds=kit.consume(b,time)
+  const suppress=suppresses(shooter)
+  const rounds=kit.consume(b,time,suppress&&b.weapon<2?2:0)
   if(!rounds)return null
   if(red)b.ready++
+  if(suppress){
+   pinned.set(target,time+3)
+   pressure.set(target,time+2)
+  }
   const steadiness=nav.info(shooter)?.state==='peek'?.06:0
   const chance=(red?.69:.78)+steadiness-.39*d/gun.range-.025*gun.kick*(rounds-1)
-  const hit=random()<chance-((pressure.get(shooter)??-1)>=time?.14:0)
+  const hit=random()<chance-(suppress?.13:0)-((pressure.get(shooter)??-1)>=time?.14:0)
   const power=kit.power(gun,d)
   const amount=hit?Math.max(1,Math.round(power*(red?5:1/3))):0
-  shots.push({id,shooter,weapon:b.weapon,rounds,from:from.slice(),to:to.slice(),h1:height(shooter,from),h2:height(target,to)-.15,red,hit,z,amount})
+  shots.push({id,shooter,suppress:!!suppress,weapon:b.weapon,rounds,from:from.slice(),to:to.slice(),h1:height(shooter,from),h2:height(target,to)-.15,red,hit,z,amount})
   return amount
  }
  function strike(from,to,id,red,z,shooter,time){
@@ -614,20 +741,38 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   const b=ray(...from,dx,dy)
   if(!b.object||b.t>=d||b.t<4)return false
   if(city?.intercept(...from,dx,dy,city.eye(from,false),0,b.t))return false
+  if(b.object.kind===7&&b.object.hp===1&&b.t<19)return false
   const bot=loadouts.get(shooter)
   if(b.t>kit.weapons[bot.weapon].range)return false
   const rounds=kit.consume(bot,time)
   if(!rounds)return false
   if(red)bot.ready++
   shots.push({id,shooter,weapon:bot.weapon,rounds,from:from.slice(),to:[from[0]+dx*b.t,from[1]+dy*b.t],red,hit:false,z,wall:b.object.id})
-  impact(b.object)
+  impact(b.object,shooter)
   return true
+ }
+ // Both factions take splash damage. A solid wall or intervening rubble stops it.
+ function explode(o,time,source,player){
+  const center=[o.x+o.w/2,o.y+o.h/2]
+  function blast(id,p){
+   const d=distance(center,p)
+   if(d>=19)return 0
+   const shield=city.screen(center,p,2.6,height(id,p))
+   if(ray(...center,p[0]-center[0],p[1]-center[1]).t<1||
+      shield&&shield.object!==o)return 0
+   return Math.round(115*Math.min(1,(19-d)/13))
+  }
+  for(const id of troops)if(health[id])wound(id,blast(id,pos[id]),time)
+  for(const e of units)if(e.life){
+   const n=blast(e.id,e.pos)
+   if(n)damage(e,Math.ceil(n/20),typeof source==='string'?source:null,time,player)
+  }
  }
  function wound(id,n,time){
   if(!n)return
   hurt[id]=time;health[id]=Math.max(0,health[id]-n)
   if(!health[id]){
-   nav.forget(id);stats.loss++;back[id]=time+7
+   plans.delete(id);nav.forget(id);stats.loss++;back[id]=time+7
    record(id,label(id)+' down · 7 s')
   }
  }
@@ -643,7 +788,8 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   for(const a of side){
    const b=loadouts.get(a.id),n=nav.info(a.id)
    const z=red?a.z:a.order.z
-   if(!n||!sites[z]||distance(a.pos,sites[z])>94)continue
+   const bound=a.order?.drill===3&&!silent(a.order,time)
+   if(!n||!sites[z]||(!bound&&distance(a.pos,sites[z])>94))continue
    const reload=b.reload>time,relocate=n.state==='relocate'
    const flank=n.state==='left'||n.state==='right'
    const moving=n.path?.length||n.state==='move'
@@ -652,11 +798,14 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    const action=reload||topUp?'reload':relocate?'relocate':flank?'flank':'move'
    for(const guard of side){
     const id=guard.id,order=guard.order||{},gun=loadouts.get(id),state=nav.info(id)
-    if(id===a.id||(red?guard.z:order.z)!==z||order.fire===2||low(id)||state?.state==='relocate')continue
-    if(!red&&tactics?.stage(id,order,time))continue
+    if(['Ambush','Flank'].includes(plans.get(id)?.kind))continue
+    if(id===a.id||(red?guard.z:order.z)!==z||silent(order,time)||low(id)||state?.state==='relocate')continue
+    const pair=bound&&order.drill===3&&a.order.group===order.group&&id.slice(0,2)===a.id.slice(0,2)
+    if((bound||order.drill===3)&&!pair)continue
+    if(!red&&!pair&&tactics?.stage(id,order,time))continue
     if(gun.ready>time||gun.reload>time||!gun.mags[gun.weapon])continue
     const separation=distance(a.pos,guard.pos)
-    if(separation>78||distance(guard.pos,sites[z])>94)continue
+    if(separation>78||(!pair&&distance(guard.pos,sites[z])>94))continue
     for(const target of foes){
      const d=distance(a.pos,target.pos)
      if(d>130||tactics?.obscured(a.pos,target.pos))continue
@@ -665,14 +814,14 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
      kit.choose(choice,range,time)
      if(choice.reload||range>kit.weapons[choice.weapon].range)continue
      // Avoid emptying both weapons together during a covered reload.
-     if(action==='reload'&&choice.mags[choice.weapon]<=kit.profile(choice).burst)continue
+     if(action==='reload'&&choice.mags[choice.weapon]<=kit.profile(choice).burst+(suppresses(id)&&choice.weapon<2?2:0))continue
      const sameSquad=!red&&a.id.slice(0,2)===id.slice(0,2)
      const priority=order.focus&&distance(order.focus,target.pos)<36
      const exposure=sees(target.pos,a.pos)&&!screened(target.pos,a.pos,target.id,a.id)
-     const score=(reload?120:relocate?105:flank?85:topUp?65:45)+(sameSquad?24:0)
+     const score=(plans.get(id)?.kind==='Suppress'?55:0)+(reload?120:relocate?105:flank?85:topUp?65:45)+(sameSquad?24:0)
       +(exposure?36:0)+(priority?130:0)-d*.47-separation*.23
       -kit.cost(kit.profile(choice),range)*.2-(time-(lastCover.get(id)??-10)<4?26:0)
-     candidates.push({a,guard,target,score,action,z,topUp})
+     candidates.push({a,guard,target,score:pair?score+200+((lastCover.get(a.id)??-1)>(lastCover.get(id)??-1)?130:0):score,action:pair?'bound':action,z,topUp})
     }
    }
   }
@@ -688,7 +837,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    tasks.set(guard.id,{role:'cover',partner:a.id,action})
    tasks.set(a.id,{role:'supported',partner:guard.id,action})
    lastCover.set(guard.id,time)
-   pressure.set(target.id,time+1)
+   pressure.set(target.id,Math.max(time+1,pressure.get(target.id)||0))
    if(topUp){
     const b=loadouts.get(a.id)
     b.reload=time+kit.weapons[b.weapon].load
@@ -698,11 +847,11 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   }
  }
  function advance(time,main,donor,body,hp){
-  shots=[];contacts.clear();tasks.clear()
+  now=time;shots=[];contacts.clear();tasks.clear()
   if(time<20)return
   if((time-20)%40===0){
    for(const e of units){nav.forget(e.id);loadouts.delete(e.id)}
-   units=[];pressure.clear();lastCover.clear()
+   units=[];plans.clear();reports.clear();rest.clear();pinned.clear();pressure.clear();lastCover.clear()
    for(let z=0;z<3;z++){
     const count=z===main?7:z===donor?2:4
     if(!hp[z])continue
@@ -717,6 +866,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(!hp[e.z]){nav.forget(e.id);e.life=0;continue}
    if(!e.life){if(time>=e.returnAt)spawn(e,time);else continue}
   }
+  assess(true,time,body,hp)
   support(true,time,body,hp)
   for(const e of units){
    if(!e.life)continue
@@ -725,21 +875,25 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    let victim=null,min=Infinity
    for(const r of troops){
     if(!health[r]||!sees(e.pos,pos[r],155)||screened(e.pos,pos[r],e.id,r))continue
-    const score=distance(e.pos,pos[r])-(e.focus===r&&e.until>time?50:0)
+    const finish=plans.get(e.id)?.kind==='Suppress'?0:1-health[r]/100
+    const score=distance(e.pos,pos[r])-finish*28-(e.focus===r&&e.until>time?50:0)
     if(score<min){min=score;victim=r}
    }
    const contact=victim||troops.filter(r=>health[r]&&!tactics?.obscured(e.pos,pos[r])&&distance(pos[r],sites[e.z])<70).sort((a,b)=>distance(pos[a],e.pos)-distance(pos[b],e.pos))[0]
    const bot=loadouts.get(e.id)
    if(task?.action!=='reload')kit.choose(bot,contact?distance(e.pos,pos[contact]):Infinity,time)
-   const ready=!task&&!low(e.id)&&time>e.born&&(bot.ready?time>=bot.ready:(time+e.id)%3===0)
+   const ready=plans.get(e.id)?.kind!=='Ambush'&&!task&&!low(e.id)&&time>e.born&&(bot.ready?time>=bot.ready:(time+e.id)%3===0)
    const amount=ready&&victim?shootAt(e.id,victim,e.pos,pos[victim],true,e.z,time):null
    const shoot=amount!==null,d=distance(e.pos,e.goal)
    e.mode=shoot?'fire':d<1?'hold':'advance'
    wound(victim,amount,time)
    if(!victim&&contact&&ready)strike(e.pos,pos[contact],contact,true,e.z,e.id,time)
+   if(!e.life)continue
    nav.move(e.id,e.pos,e.goal,e.z,time,7,contact?pos[contact]:null,Math.abs(e.lane)>=1.5||e.lane===.5,e.lane<0?-1:1,e.hurt,!shoot,0,profile(e.id))
    if(!shoot)e.mode=nav.info(e.id).state
   }
+  assess(false,time,body,hp)
+  trigger(time,body)
   support(false,time,body,hp)
   for(const [index,r] of troops.entries()){
    if(!health[r]||r===body)continue
@@ -749,16 +903,19 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    let target=null,min=Infinity
    for(const e of units){
     if(!e.life||!sees(pos[r],e.pos,order.fire===1?45:155)||screened(pos[r],e.pos,r,e.id))continue
-    const score=distance(pos[r],e.pos)+e.life*1.5-(order.focus&&distance(e.pos,order.focus)<36?130:0)
+    const finish=plans.get(r)?.kind==='Suppress'?0:5-e.life
+    const ping=getSpot()
+    const bonus=ping&&!order.focus&&distance(e.pos,ping.p)<12?32:0
+    const score=distance(pos[r],e.pos)+e.life*1.5-finish*7-bonus-(order.focus&&distance(e.pos,order.focus)<36?130:0)
     if(score<min){min=score;target=e}
    }
    const threat=target?.pos||nearest(pos[r],order.z)
    if(threat)contacts.set(r,threat)
    const bot=loadouts.get(r)
    if(task?.action!=='reload')kit.choose(bot,threat?distance(pos[r],threat):Infinity,time)
-   if(task||order.fire===2||low(r)||time<22||(bot.ready?time<bot.ready:(index+time)%2))continue
+   if(plans.get(r)?.kind==='Ambush'||task||silent(order,time)||low(r)||time<22||(bot.ready?time<bot.ready:(index+time)%2))continue
    if(!target){
-    if(threat&&!order.fire)strike(pos[r],threat,r,false,order.z,r,time)
+    if(threat&&!order.fire&&order.drill!==1)strike(pos[r],threat,r,false,order.z,r,time)
     continue
    }
    const amount=shootAt(r,r,pos[r],target.pos,false,target.z,time,target.id)
@@ -780,7 +937,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   }
   return {loadouts:select(Object.fromEntries(troops.map(id=>[id,report(id)]))),tactics:select(Object.fromEntries(troops.map(r=>[r,nav.info(r)]))),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
  }
- return {advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
+ return {explode,advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
 }
 if(typeof module!=='undefined')module.exports=combat
 
@@ -802,32 +959,81 @@ function game(seed=28){
  const city=newCity(sites),ray=city.ray
  let time=0,player='',epoch=0,end='',log=[],inputs=[],pending=[],history=[],seq=0,profile=seed%3,charges=2,boost=-1,until=0
  let relief=null,body=null,crouched=false,manual=false,weapon=0,reload=0
+ let prone=false,air=0,sprint=false,spot=null
+ const energy=Object.fromEntries(troops.map(id=>[id,1]))
+ const lift=()=>air>0?1.55*4*air*(.72-air)/(.72*.72):0
+ const offset=id=>id===body&&manual?(prone?-.58:lift()):0
+ function stand(){prone=crouched=sprint=false;air=0}
  const mags=weapons.map(w=>w.size)
  const down=[0,0,0]
+ function aimedEnemy(c){
+   const [x,y]=pos[body]
+   const origin=city.eye([x,y],isLow(body))+offset(body)
+   const dx=Math.cos(c.yaw),dy=Math.sin(c.yaw)
+   return battle.view(id=>id===body,null,body,245).targets.filter(e=>{
+    const d=(e.pos[0]-x)*dx+(e.pos[1]-y)*dy
+    const h=city.floorAt(e.pos)+(e.low?1.85:4.2)
+    return d>0&&d<245&&Math.abs((e.pos[1]-y)*dx-(e.pos[0]-x)*dy)<1.5+d*.025&&
+     Math.abs(origin+c.pitch*d-(h+city.floorAt(e.pos))/2)<2.4+d*.016&&
+     ray(x,y,dx,dy).t>d&&!tactics.obscured([x,y],e.pos)&&!city.screen([x,y],e.pos,origin,h-.1)
+   }).sort((a,b)=>city.dist([x,y],a.pos)-city.dist([x,y],b.pos))[0]
+ }
  function field(c){
   if(c.type==='camera'){
    if(c.id!==null&&(!troops.includes(c.id)||!c.id.startsWith(player)))return 'Not authorized'
-   body=c.id;crouched=false;manual=false;return 'OK'
+   body=c.id;stand();manual=false;return 'OK'
   }
   if(!body)return 'No soldier selected'
   if(!battle.health[body])return 'Down'
   const [x,y]=pos[body]
+  if(c.type==='spot'){
+   if(!Number.isFinite(c.yaw)||!Number.isFinite(c.pitch))return 'Error'
+   const target=aimedEnemy(c)
+   if(!target)return 'No contact'
+   spot={p:target.pos.slice(),until:time+8,by:body}
+   record(body,'Enemy spotted · '+zones[target.z])
+   return 'Enemy spotted · 8 s'
+  }
+  if(c.type==='jump'){
+   if(air>0)return 'Unavailable'
+   if(isLow(body)){stand();manual=true;nav.forget(body);return 'Standing'}
+   if(energy[body]<.2)return 'Unavailable'
+   manual=true;nav.forget(body);air=.72;energy[body]-=.2;sprint=false
+   return 'Jump'
+  }
+  if(c.type==='prone'){
+   if(air>0)return 'Unavailable'
+   prone=!prone;crouched=prone;sprint=false;manual=true;nav.forget(body)
+   return prone?'Prone':'Standing'
+  }
   if(c.type==='crouch'){
+   if(air>0)return 'Unavailable'
+   if(prone){stand();return 'Standing'}
+   sprint=false
    crouched=!isLow(body);manual=true;nav.forget(body)
    return crouched?'Crouched':'Standing'
   }
   if(c.type==='move'){
    let {dx,dy}=c
    if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)>4)return 'Invalid move'
+   if(c.dt!=null){
+    if(!Number.isFinite(c.dt)||c.dt<=0||c.dt>.1||Math.hypot(dx,dy)>1.001)return 'Invalid move'
+    air=Math.max(0,air-c.dt)
+    sprint=!!c.sprint&&!crouched&&!air&&reload<=time&&energy[body]>0&&!!(dx||dy)
+    energy[body]=Math.min(1,Math.max(0,energy[body]+c.dt*(sprint?-.19:air?0:.115)))
+    if(!dx&&!dy)return 'OK'
+    const pace=(sprint?36:c.aim?11:20)*c.dt
+    dx*=pace;dy*=pace
+   }
    manual=true
    nav.forget(body)
-   const k=city.fraction([x,y],[x+dx,y+dy],Math.hypot(dx,dy)*(crouched?.55:1))
+   const k=city.fraction([x,y],[x+dx,y+dy],Math.hypot(dx,dy)*(prone?.24:crouched?.55:1))
    dx*=k;dy*=k
    if(city.clear([x,y],[x+dx,y]))pos[body][0]+=dx
    if(city.clear(pos[body],[pos[body][0],y+dy]))pos[body][1]+=dy
    return 'OK'
   }
-  if(c.type==='auto'){manual=false;crouched=false;return 'OK'}
+  if(c.type==='auto'){manual=false;stand();return 'OK'}
   if(c.type==='weapon'){
    if(!Number.isInteger(c.index)||!weapons[c.index])return 'Invalid weapon'
    if(weapon!==c.index){
@@ -845,31 +1051,32 @@ function game(seed=28){
   const dx=Math.cos(c.yaw),dy=Math.sin(c.yaw),forward=dx*(u-x)+dy*(v-y)
   const result=battle.fire(body,dx,dy,c.pitch,time,gun)
   if(result){for(let i=0;i<3;i++)enemy[i]=Math.max(0,battle.strength(i)-(time<down[i]?2:0));return result}
-  const eye=city.eye(pos[body],isLow(body)),wall=ray(x,y,dx,dy)
+  const eye=city.eye(pos[body],isLow(body))+offset(body),wall=ray(x,y,dx,dy)
   const debris=city.intercept(x,y,dx,dy,eye,c.pitch,Math.min(wall.t,gun.range))
   if(enemy[z]&&(!debris||debris.t>forward)&&time>=down[z]&&d<=gun.range&&forward>0&&ray(x,y,dx,dy).t>forward&&Math.hypot(dx*(v-y)-dy*(u-x),h-eye-c.pitch*forward)<3.6){
    down[z]=time+13;record(body,'Drone down · '+zones[z]+' · attack −2');return 'Hit'
   }
   if(debris)return 'Blocked by rubble'
   const height=eye+c.pitch*wall.t
-  if(wall.object&&wall.t<=gun.range&&height>=0&&height<=(wall.wall===6?5:14+wall.wall*3))
-   return impact(wall.object)?'Destroyed':'Damaged'
+  if(wall.object&&wall.t<=gun.range&&height>=0&&height<=(wall.wall===7?3.2:wall.wall===6?5:14+wall.wall*3))
+   return impact(wall.object,body,true)?(wall.wall===7?'Exploded':'Destroyed'):'Damaged'
   return 'Miss'
  }
  const pos={},hp=[100,100,100],power=[0,0,0],enemy=[0,0,0],seen=new Set()
  let plan={v:0,orders:{},profile}
  const record=(r,msg,to=r)=>log.push({t:time,r,msg,to})
  const nav=(typeof module==='undefined'?maneuver:require('./maneuver'))(city,sites)
- function impact(o){
+ function impact(o,source,playerShot=false){
   if(!city.damage(o,time))return false
   const displaced=nav.destroy(o)
-  record('',(o.kind===6?'Barrier destroyed':'Building destroyed')+(o.z>=0?' · '+zones[o.z]:''))
+  if(o.kind===7)battle.explode(o,time,source,playerShot)
+  record('',(o.kind===7?'Vehicle exploded':o.kind===6?'Barrier destroyed':'Building destroyed')+(o.z>=0?' · '+zones[o.z]:''))
   for(const id of displaced)if(typeof id==='string')record(id,label(id)+' changing cover')
   return true
  }
  const tactics=(typeof module==='undefined'?tacticalLayer:require('./tactics'))(city,sites,troops,pos,nav,record)
  const isLow=id=>id===body&&manual?crouched:!!nav.info(id)?.low
- const battle=(typeof module==='undefined'?combat:require('./combat'))(seed,sites,troops,pos,ray,record,label,nav,impact,city,id=>id===body&&manual?crouched:null,tactics,r=>plan.orders[r])
+ const battle=(typeof module==='undefined'?combat:require('./combat'))(seed,sites,troops,pos,ray,record,label,nav,impact,city,id=>id===body&&manual?crouched:null,tactics,r=>plan.orders[r],offset,()=>spot)
  function activate(r,orders,msg,p=plan.profile){
   plan={orders,v:plan.v+1,profile:p};history.push(plan);record(r,msg+' · v'+plan.v)
  }
@@ -887,6 +1094,37 @@ function game(seed=28){
  function finish(q,reason){
   pending=pending.filter(a=>a!==q);record(q.r,reason+' · '+label(q.id),q.owner);return reason
  }
+ // Radio commands are always scoped to the current soldier's two-person squad.
+ function radio(c){
+  if(!body||!battle.health[body])return 'No active soldier'
+  if(c.base!==plan.v)return 'Plan version conflict'
+  if(!Number.isInteger(c.index)||c.index<0||c.index>7||!Number.isFinite(c.yaw)||!Number.isFinite(c.pitch))return 'Invalid radio command'
+  const id=body.slice(0,2),z=plan.orders[id].z,index=c.index
+  const p=pos[body],dx=Math.cos(c.yaw),dy=Math.sin(c.yaw)
+  const eye=city.eye(p,isLow(body))+offset(body)
+  const range=Math.max(0,Math.min(110,ray(...p,dx,dy).t-2,c.pitch<-.025?eye/-c.pitch:110))
+  const hit=city.intercept(...p,dx,dy,eye,c.pitch,range)
+  const at=(d,side=0)=>city.free([Math.max(3,Math.min(997,p[0]+dx*d-dy*side)),Math.max(3,Math.min(697,p[1]+dy*d+dx*side))])
+  const target=aimedEnemy(c)
+  const aim=target&&city.dist(p,target.pos)<=110?target.pos.slice():at(hit?.t??range)
+  const q={id,z,r:player,owner:player.length===3?id:player,n:++seq,t:time,base:c.base,radio:index}
+  if(index===0){q.post=aim;q.mode=1}
+  if(index===1){q.focus=aim;q.drill=2;q.mode=1;q.post=p.slice()}
+  if(index===2||index===6){
+   const side=index===2?1:-1
+   const d=city.dist(p,aim),width=Math.min(36,Math.max(14,d*.5))
+   q.via=[at(d*.32,side*width)]
+   q.post=at(d,side*width);q.mode=1;q.focus=aim
+  }
+  if(index===3)q.fire=plan.orders[id].fire===2?0:2
+  if(index===4){q.post=p.slice();q.mode=1}
+  if(index===7){q.mode=1;q.post=p.slice();q.drill=1;q.focus=aim}
+  if(q.owner!==player&&pending.some(a=>a.id===id))return 'Request pending'
+  if(!manual){crouched=isLow(body);manual=true;nav.forget(body)}
+  if(q.owner===player)return apply(q)
+  pending.push(q);record(player,'Radio request · '+label(id),id)
+  return 'Pending approval'
+ }
  function apply(q){
   if(q.base!==plan.v)return finish(q,'Plan version conflict')
   const o=copy(plan.orders)
@@ -895,12 +1133,22 @@ function game(seed=28){
    record(q.recall,label(q.recall)+' returning to platoon')
   }
   if(q.rotation)relief=q.id
-  else if(relief?.startsWith(q.id))relief=null
-  if(q.slot!=null)o[q.id].slot=q.slot
-  else deploy(q.id,q.z,o,plan.profile)
-  if(q.slot==null)tactics.assign(o,q,time)
-  const extra=q.slot!=null?' / pos. '+(q.slot+1):[q.via?.length?'waypoints '+q.via.length:'',q.mode?['','hold','left','right'][q.mode]:'',q.fire===2?'hold fire':q.fire===1?'close range':'',q.delay?'+'+q.delay+' s':''].filter(Boolean).map(v=>' · '+v).join('')
-  activate(q.r,o,label(q.id)+' → '+zones[q.z]+extra)
+  else if(q.radio==null&&relief?.startsWith(q.id))relief=null
+  if(q.radio!=null){
+   for(const id of [q.id,...kids(q.id)]){
+    if(q.radio===3)o[id].fire=q.fire
+    else o[id]={z:o[id].z,slot:o[id].slot,post:q.post?.slice(),radio:q.radio}
+   }
+   if(q.radio!==3)tactics.assign(o,q,time)
+   const name=['Move and hold','Suppress','Flank right',q.fire?'Hold fire':'Fire at will','Regroup','Auto','Flank left','Ambush'][q.radio]
+   activate(q.r,o,label(q.id)+' · '+name)
+  }else{
+   if(q.slot!=null)o[q.id].slot=q.slot
+   else deploy(q.id,q.z,o,plan.profile)
+   if(q.slot==null)tactics.assign(o,q,time)
+   const extra=q.slot!=null?' / pos. '+(q.slot+1):[q.drill?['','ambush','suppress','bounding'][q.drill]:'',q.via?.length?'waypoints '+q.via.length:'',q.mode?['','hold','left','right'][q.mode]:'',q.fire===2?'hold fire':q.fire===1?'close range':'',q.delay?'+'+q.delay+' s':''].filter(Boolean).map(v=>' · '+v).join('')
+   activate(q.r,o,label(q.id)+' → '+zones[q.z]+extra)
+  }
   pending=pending.filter(a=>a!==q)
   for(const a of [...pending])finish(a,'Plan version conflict')
   return 'Accepted'
@@ -937,7 +1185,7 @@ function game(seed=28){
    else if(r.length===3&&slot===5)owner=r.slice(0,2)
   }else if(r&&z!==plan.orders[r].z)owner=''
   else if(r===id&&r.length>1&&z!==plan.orders[id.slice(0,-1)].z)owner=r.slice(0,-1)
-  const q={n:++seq,r,id,z,slot,via:copy(c.via),anchor:copy(c.anchor),focus:copy(c.focus),mode:c.mode,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
+  const q={n:++seq,r,id,z,slot,via:copy(c.via),anchor:copy(c.anchor),focus:copy(c.focus),mode:c.mode,drill:c.drill,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
   if(owner===r)return apply(q)
   if(pending.some(a=>a.id===id))return 'Request pending'
   pending.push(q);record(r,label(id)+' requests '+zones[z],owner);return 'Pending approval'
@@ -948,6 +1196,8 @@ function game(seed=28){
  const target=w=>(seed+2*w)%3
  function tick(){
   time++;tactics.tick(time)
+  if(spot&&spot.until<=time)spot=null
+  for(const id of troops)if(id!==body)energy[id]=Math.min(1,energy[id]+.115)
   if(time===reload){
    const gun=weapons[weapon]
    mags[weapon]=gun.shell?mags[weapon]+1:gun.size
@@ -967,7 +1217,7 @@ function game(seed=28){
   }
   battle.recover(time)
   battle.advance(time,z,donor,body,hp)
-  if(body&&!battle.health[body])manual=false
+  if(body&&!battle.health[body]){manual=false;stand();energy[body]=1}
   power.fill(0)
   for(let r of troops){
    if(!battle.health[r])continue
@@ -979,12 +1229,14 @@ function game(seed=28){
     const threat=battle.contacts.get(r)||battle.nearest(p,z),gear=r===body?null:battle.profile(r)
     const close=threat&&city.dist(p,center)<94
     const pace=[34,43,30][plan.profile]
-    if(phase){
+    if(gear?.task?.role==='cover'&&gear.task.action==='bound'){
+     nav.hold(r,p)
+    }else if(phase){
      nav.move(r,p,phase.goal||p.slice(),z,time,phase.wait?0:pace,null,false,1,battle.hurt[r])
     }else if(order.mode===1){
-     const point=order.anchor||center
-     const offset=order.anchor?(+r[2]*2-1)*4:Math.cos(a)*25
-     const line=city.free([point[0]+offset,point[1]+(order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
+     const point=order.post||order.anchor||center
+     const offset=order.post||order.anchor?(+r[2]*2-1)*4:Math.cos(a)*25
+     const line=city.free([point[0]+offset,point[1]+(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
      nav.move(r,p,line,z,time,close?9:pace,threat,false,1,battle.hurt[r],true,1,gear)
     }else if(order.mode>=2){
      const sign=order.mode===2?-1:1
@@ -1013,10 +1265,11 @@ function game(seed=28){
   if(c.key!=null&&seen.has(c.key))return 'Replay'
   if(c.key!=null)seen.add(c.key)
   inputs.push([token,copy(c)])
-  if(['camera','crouch','move','auto','fire','reload','weapon'].includes(c.type))return field(c)
+  if(['camera','prone','jump','spot','crouch','move','auto','fire','reload','weapon'].includes(c.type))return field(c)
+  if(c.type==='radio')return radio(c)
   if(c.type==='step'){tick();return}
   if(c.type==='claim'&&roles.includes(c.id)){
-   body=null;crouched=false;manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
+   body=null;stand();manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
   }
   const result=command(player,c)
   if(!['Accepted','Pending approval'].includes(result))record(player,result)
@@ -1027,7 +1280,7 @@ function game(seed=28){
   const allowed=id=>visible(player,id),filter=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>allowed(id)))
   const zone=player?plan.orders[player].z:null
   const intel=arr=>arr.map((x,i)=>!player||zone===i?x:null)
-  return copy({...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
+  return copy({...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,prone,air,lift:lift(),sprint,energy:energy[body]??1,spot:spot&&allowed(spot.by)?spot:null,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
  }
  return {send,view,city,obscured:tactics.obscured,archive:()=>player===''?copy({seed,inputs,history,log}):null}
 }
@@ -1067,6 +1320,11 @@ function terrain(canvas){
  const rail='M18 -10 L95 359 Q109 395 155 381 L340 350 L592 382 L1000 315'
  line(rail,'#727f76',7,[2,5]);line(rail,'#707a72',4);line(rail,'#d1d1bf',2)
  for(const {x,y,w,h,kind,z,hp,max} of city.objects){
+  if(kind===7){
+   box(x-1,y-1,w+2,h+2,'#262626');box(x,y,w,h,hp?'#eb8b38':'#80766a')
+   box(x+.5,y+2,w-1,h-5,hp?'#283f4b':'#392f29')
+   continue
+  }
   if(!hp){
    box(x-1,y-1,w+2,h+2,'#48382e');box(x,y,w,h,'#c6af8a')
    for(let i=0;i<12;i++)box(x+(i*7.7)%(w-2),y+(i*3.3)%(h-1),2,1.3,i%2?'#684f40':'#887560')
@@ -1354,6 +1612,7 @@ function structures(mesh,city){
  const {box,tube,pose}=mesh
  for(const o of city.objects){
   const x=o.x+o.w/2,y=o.y+o.h/2,w=o.w,l=o.h,m=o.kind,h=m===6?5:14+3*m
+  if(m===7){vehicleModel(mesh,o);continue}
   if(!o.hp){
    box(x,y,o.top/2,w,l,o.top,0x68635c)
    for(let i=0;i<72;i++){
@@ -1391,22 +1650,30 @@ const steelColor=0x353837
 
 
 </script><script>
-// Roadside scenery uses the open shoulders outside the marked lanes.
-function districtDetail(mesh,sites){
- const {pose,box,tube,quad}=mesh
- const iron=0x323838,ash=0x231f1c,rust=0x814731
- let seed=414
- const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- function chassis(x,y,angle){
+function vehicleModel(mesh,o){
+  const {pose,box,tube}=mesh,x=o.x+2.5,y=o.y+5,angle=0
+  let seed=o.id
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  const iron=0x323838,ash=0x231f1c,rust=0x814731
   pose(x,y,0,angle)
-  const paint=rand()>.5?0x63594b:0x4c5859
+  const paint=!o.hp?0x312c29:o.hp<3?0x653c29:o.id%2?0x984933:0x48677a
   box(0,0,.92,3.8,8.8,.78,ash)
   box(0,0,1.43,4,8.6,.64,paint)
   box(0,-2.62,1.79,3.86,3,.18,0x353639)
   box(0,3.25,1.67,3.93,2.1,.38,rust)
   box(0,4.35,.8,4.16,.35,.37,iron)
   box(0,4.43,1.37,1.6,.06,.36,0x918575)
-  box(0,.1,2.81,3.56,3.68,.17,iron)
+  if(o.hp){
+   box(0,.1,2.4,3.55,3.88,1.26,0x26373e)
+   box(0,.1,3.1,3.66,4,.2,paint)
+  }else{
+   box(0,0,1.87,4.6,9.7,.46,ash)
+   for(let i=0;i<14;i++){
+    pose(x+rand()*3-1.5,y+rand()*7-3.5,2,rand()*3)
+    box(0,0,0,.7,1.4,rand()*.65,rand()>.5?iron:ash)
+   }
+   pose(x,y,0,angle)
+  }
   for(const a of [-1,1]){
    box(a*1.52,4.33,1.42,.82,.16,.34,0x8c3620)
    box(a*1.91,.37,1.77,.16,4.3,.21,ash)
@@ -1414,23 +1681,26 @@ function districtDetail(mesh,sites){
     tube([a*1.48,b*2.9,.68],[a*2.12,b*2.9,.68],.75,0x16181a,12)
     tube([a*2.13,b*2.9,.68],[a*2.16,b*2.9,.68],.46,0x69665d,10)
     tube([a*2.17,b*2.9,.68],[a*2.2,b*2.9,.68],.28,ash,8)
-    tube([a*1.88,b*2.88,1.66],[a*1.68,b*1.72,2.81],.13,iron,5)
+    if(o.hp)tube([a*1.88,b*2.88,1.66],[a*1.68,b*1.72,2.81],.13,iron,5)
    }
-   box(a*1.82,.23,2.27,.14,.21,1.04,iron)
-   box(a*.84,.94,1.98,.97,.45,.81,ash)
+   if(o.hp)box(a*1.82,.23,2.27,.14,.21,1.04,iron)
+   if(o.hp)box(a*.84,.94,1.98,.97,.45,.81,ash)
   }
-  for(let i=0;i<34;i++){
+  if(!o.hp)for(let i=0;i<34;i++){
    const k=rand()*6.28,r=rand()*6+2.6
    pose(x+Math.cos(k)*r,y+Math.sin(k)*r,0,k)
    box(0,0,.04,rand()*.78,rand()*.4,rand()*.27,i%3?iron:rust)
   }
   pose()
  }
+// Roadside scenery uses the open shoulders outside the marked lanes.
+function districtDetail(mesh,sites){
+ const {pose,box,tube,quad}=mesh
+ const iron=0x323838,ash=0x231f1c,rust=0x814731
+ let seed=414
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  for(let z=0;z<3;z++){
   const [x]=sites[z]
-  chassis(x-19.8,532,-.38)
-  chassis(x+22,479,.73)
-  chassis(x+25,417,-.19)
   for(const a of [-1,1]){
    // Dented curbs, drainage gaps and roadside fragments
    for(let j=389;j<620;j+=4){
@@ -1469,9 +1739,15 @@ function driftingSmoke(mesh,sites,fx,fy,camera,city,time){
  const angle=Math.atan2(fx,-fy)
  const columns=[]
  for(const [x] of sites){
-  columns.push([x-20,532,1.75,8,26],[x+22,479,1.75,14,39],[x+64,145,21,65,112],[x-97,130,16,58,81])
+  columns.push([x+64,145,21,65,112],[x-97,130,16,58,81])
  }
- for(const o of city.piles){
+ for(const o of city.changed){
+  if(o.kind===7){
+   const age=time-o.stamp
+   if(o.hp||age<17)columns.push([o.x+2.5,o.y+5,1.84,o.hp?5:12,o.hp?(o.hp===1?24:13):age<5?33:19])
+   continue
+  }
+  if(o.hp)continue
   if(time-o.stamp<12)columns.push([o.x+o.w/2,o.y+o.h/2,1.6,14,18])
  }
  const depth=a=>(a[0]-camera[0])*fx+(a[1]-camera[1])*fy
@@ -1735,6 +2011,7 @@ uniform vec3 eye;
 uniform vec2 forward;
 uniform highp int pass;
 uniform float seconds,flash;
+uniform vec3 fires[3];
 uniform vec2 viewport;
 out vec4 outColor;
 const vec3 sun=vec3(-1.22,-1.9,1.);
@@ -1875,9 +2152,12 @@ void main(){
   if(m==14)rgb=color*1.48;
   if(m>=15&&m<=17)rgb+=albedo*(.46+.33*(1.-uv.y));
   if(pass!=3){
-   float street=p.x-(p.x<355.?215.:p.x<635.?495.:773.);
-   float hot=min(length(vec3(street+20.,p.y-532.,p.z-2.)),length(vec3(street-22.,p.y-479.,p.z-2.)));
-   rgb+=vec3(1.,.29,.047)*(.8+.12*sin(seconds*14.)+.07*sin(seconds*31.))/(1.+hot*hot*.083);
+   float glow=0.;
+   for(int i=0;i<3;i++){
+    vec3 delta=p-vec3(fires[i].xy,2.);
+    glow+=fires[i].z/(1.+dot(delta,delta)*.083);
+   }
+   rgb+=vec3(1.,.29,.047)*(.8+.12*sin(seconds*14.)+.07*sin(seconds*31.))*glow;
   }
   if(pass!=3){
    vec3 haze=mix(vec3(.61,.72,.81),vec3(1.,.84,.64),pow(towards,6.));
@@ -2053,7 +2333,8 @@ function makeFront(canvas){
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program)
- const U={}
+ const U={},fires=new Float32Array(9)
+ U.fires=gl.getUniformLocation(program,'fires[0]')
  for(const k of ['eye','forward','scale','pitch','seconds','pass','grip','cant','rise','atlas','depthTex','viewport','flash','reflection','wetMirror'])U[k]=gl.getUniformLocation(program,k)
  gl.uniform1i(U.reflection,2);gl.uniform1i(U.atlas,0);gl.uniform1i(U.depthTex,1)
  cityMaterials(gl)
@@ -2137,6 +2418,11 @@ function makeFront(canvas){
   if(flashing)for(const trace of s.shots)mesh.tube([...trace.from,trace.h1??2.6],[...trace.to,trace.h2??2.3],.038,trace.red?0xff862f:0xffe6a3,3,.018,14)
   people.upload(true)
   driftingSmoke(mesh,sites,fx,fy,[x,y],city,s.time);smoke.upload(true)
+  fires.fill(0)
+  const burning=[...city.changed].filter(o=>o.kind===7&&(o.hp===1||!o.hp&&s.time-o.stamp<5))
+  burning.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))
+  burning.slice(0,3).forEach((o,i)=>fires.set([o.x+2.5,o.y+5,o.hp?.45:1.3],3*i))
+  gl.uniform3fv(U.fires,fires)
   gl.uniform3f(U.eye,x,y,eye);gl.uniform2f(U.forward,fx,fy)
   gl.uniform2f(U.scale,2*L/w,2*L/h);gl.uniform1f(U.pitch,pitch)
   gl.uniform1f(U.seconds,clock);gl.uniform1f(U.flash,recoil**3)
@@ -2164,12 +2450,12 @@ function makeFront(canvas){
   if(s.health[s.body]){
    gl.depthRange(0,.16);gl.uniform1i(U.pass,3)
    const load=reloadPose(progress,s.weapon),lift=load.cant
-   const sway=1-ads,tilt=-state.swap*.68-lift*1.15-.046*sway+.032*kick.roll+.023*motion*Math.sin(step)*sway
+   const sway=1-ads,tilt=-state.runPose*.48-state.swap*.68-lift*1.15-.046*sway+.032*kick.roll+.023*motion*Math.sin(step)*sway
    const drop=Math.min(1,1.66*h/w)
    const bob=.009*motion*Math.cos(step*2)+.002*Math.sin(elapsed*2)
    gl.uniform4f(U.grip,(.199+.014*motion*Math.sin(step))*sway-.038*lift+.004*kick.roll,
     -.048*recoil+.173*sway-.035*ads+.04*lift,
-    -.024-state.swap*.26-(.123+bob)*sway*drop+.012*recoil+.055*lift+.012*load.seat,.128*sway)
+    -.024-state.runPose*.072-state.swap*.26-(.123+bob)*sway*drop+.012*recoil+.055*lift+.012*load.seat,.128*sway)
    gl.uniform2f(U.cant,Math.cos(tilt),Math.sin(tilt))
    gl.uniform1f(U.rise,.047*recoil-.019*load.rack)
    guns[s.weapon].draw()
@@ -2237,8 +2523,8 @@ if(typeof module!=='undefined')module.exports={reloadPose,recoilSpring}
 </script><script>
 // Short synthesized samples, no network fetches. Precompute reflections once.
 function soundSample(name,rate,seed=1){
- const report=['rifle','remote','smg','pump','dmr'].includes(name),far=name==='remote'
- const [freq,body,crack,tail]=({smg:[108,.58,1.26,17],pump:[41,1.48,.65,6],dmr:[49,1.16,1.55,5]})[name]||[61,1,1,9]
+ const report=['blast','rifle','remote','smg','pump','dmr'].includes(name),far=name==='remote'
+ const [freq,body,crack,tail]=({blast:[33,2.2,.6,2.2],smg:[108,.58,1.26,17],pump:[41,1.48,.65,6],dmr:[49,1.16,1.55,5]})[name]||[61,1,1,9]
  const data=new Float32Array(Math.ceil(rate*(report?1.12:.25)))
  let bass=0,mid=0,air=0
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2147483648-1)
@@ -2340,7 +2626,7 @@ const fps=(()=>{
   if(index===s.weapon||!s.health[s.body])return
   if(sim.send(token,{type:'weapon',index})!=='OK')return
   s=sim.view(token)
-  swapAt=performance.now();held=false;ads=0;progress=loadEnd=0
+  swapAt=performance.now();held=aiming=false;ads=0;progress=loadEnd=0
   spring=recoilSpring();kick=spring.update(0)
   audio.play('release',.45);audio.play('insert',.26,.1,.11)
  }
@@ -2377,20 +2663,107 @@ const fps=(()=>{
   rect(2,7,5,249,'#504c44')
   return t
  }
+ const bindings=['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','KeyZ','KeyG','KeyR','KeyQ','KeyT','KeyX','KeyF','KeyM','KeyV','KeyB','KeyK','KeyP','Space','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Numpad1','Numpad2','Numpad3','Numpad4']
+ let bufferedUntil=0,eyeLevel=3
+ let doubleRun=false,lastForward=-1000,spent=false,dragOnly=false,runPose=0,keyboardRequested=false
+ let wheel=null
+ const names=['Move here','Suppress','Flank R','Hold fire','Regroup','Auto','Flank L','Ambush']
+ const symbols=['↑','≋','↱','Ⅱ','◎','↻','↰','◇']
+ const wheelOpen=()=>wheel&&performance.now()-wheel.start>=180
+ function openWheel(sticky=false){
+  held=false;drag=null;bufferedUntil=0
+  wheel={sticky,start:sticky?-1000:performance.now(),x:0,y:0,index:-1,base:s.v,body:s.body,yaw:yaw+kick.x,pitch:pitch+kick.y,
+   labels:names.map((n,i)=>i===3&&s.orders[s.body.slice(0,2)].fire===2?'Open fire':n)}
+ }
+ function steer(dx,dy){
+  const a=wheel
+  if(!a)return
+  a.x+=dx;a.y+=dy
+  const d=Math.hypot(a.x,a.y)
+  if(d>112){a.x*=112/d;a.y*=112/d}
+  a.index=d<26?-1:(Math.round(Math.atan2(a.x,-a.y)*4/Math.PI)+8)%8
+ }
+ function releaseWheel(){
+  if(!wheel)return
+  const tap=!wheelOpen(),a=wheel
+  wheel=null
+  if(!active||!run||s.body!==a.body||!s.health[s.body])return
+  const {index,base,yaw,pitch}=a
+  if(!tap&&index<0)return
+  const result=sim.send(token,tap?{type:'spot',yaw,pitch}:{type:'radio',index,base,yaw,pitch})
+  s=sim.view(token)
+  tell(result==='Accepted'?label(a.body.slice(0,2))+' · '+a.labels[index]:result)
+  if(result==='Accepted')audio.play('insert',.32)
+ }
+ function drawWheel(w,h){
+  const a=wheel,k=Math.min(1.35,w/530,h/510),unit=label(a.body.slice(0,2))
+  c.save()
+  rect(0,0,w,h,'#05101859')
+  c.translate(w/2,h/2);c.scale(k,k)
+  const step=Math.PI/4,active=a.index
+  for(let i=0;i<8;i++){
+   const angle=i*step-Math.PI/2,hot=i===active
+   const start=angle-step/2+.011,end=angle+step/2-.011
+   const ink=hot?'#13201b':'#f1f8f6'
+   c.beginPath();c.arc(0,0,hot?207:198,start,end);c.arc(0,0,82,end,start,true);c.closePath()
+   c.fillStyle=hot?'#c8f86d':'#0e2029ef';c.fill()
+   c.strokeStyle=hot?'#e4ffb6':'#85b9c277';c.lineWidth=1.5;c.stroke()
+   const x=Math.cos(angle)*144,y=Math.sin(angle)*144
+   textAt(symbols[i],x,y-3,hot?ink:'#a7e7de',26,'center')
+   textAt(a.labels[i],x,y+19,ink,15,'center')
+  }
+  c.beginPath();c.arc(0,0,76,0,Math.PI*2);c.fillStyle='#0a161de8';c.fill()
+  textAt(unit.toUpperCase(),0,-23,'#9bcec9',12,'center')
+  textAt(active<0?'Cancel':a.labels[active],0,6,'#d3ff8c',18,'center')
+  textAt(a.sticky?'Click to send':'Release Q',0,30,'#d2dee1',13,'center')
+  const d=Math.hypot(a.x,a.y),r=d<26?d:Math.min(186,86+d*.87)
+  if(d>1){
+   c.beginPath();c.arc(a.x*r/d,a.y*r/d,5,0,Math.PI*2)
+   c.fillStyle='#fff';c.fill();c.strokeStyle='#0c191d';c.lineWidth=2;c.stroke()
+  }
+  rect(-182,216,364,29,'#0c191dee')
+  textAt(a.sticky?'Mouse to select   ·   LMB send   ·   RMB cancel':'Mouse to select   ·   Release Q to send   ·   RMB cancel',0,235,'#edf6f1',13,'center')
+  c.restore()
+ }
+ function clearInput(){
+  wheel=null;keys={};held=aiming=doubleRun=false;bufferedUntil=0;drag=null;lastForward=-1000
+ }
+ function fallback(){
+  if(!active||locked)return
+  dragOnly=true
+  tell('Mouse capture unavailable · drag or use arrow keys')
+ }
+ function updateLock(){
+  const kb=navigator.keyboard
+  if(!kb?.lock)return
+  if(active&&run&&locked&&document.fullscreenElement){
+   if(keyboardRequested)return
+   keyboardRequested=true
+   kb.lock(bindings.filter(k=>k!=='Escape'&&!k.startsWith('Shift'))).catch(()=>{keyboardRequested=false})
+  }else if(keyboardRequested){kb.unlock();keyboardRequested=false}
+ }
+ async function fullScreen(){
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen()
+   else await document.documentElement.requestFullscreen()
+  }catch{tell('Fullscreen unavailable · try opening in a separate browser')}
+ }
  function reset(){
+  clearInput();el('full').hidden=true
+
   if(document.pointerLockElement===canvas)document.exitPointerLock()
   audio.enabled(false);el('quality').hidden=true;el('sound').hidden=true
-  active=false;held=false;drag=null;keys={};cancelAnimationFrame(frame)
+  active=false;updateLock();cancelAnimationFrame(frame)
   aiming=false;ads=0;world.hidden=true;canvas.hidden=true;el('mode').textContent='FPS · F';el('mode').classList.remove('on');el('field').classList.remove('live')
  }
  function enter(){
-  clearTool()
+  clearTool();clearInput();spent=dragOnly=false;runPose=0
   const view=sim.view(token)
   const id=Object.keys(view.pos).find(r=>r.startsWith(selected))
   if(!id||sim.send(token,{type:'camera',id})!=='OK')return
   s=sim.view(token)
   const [x,y]=s.pos[id],[a,b]=sites[s.orders[id].z]
-  freeLook=false;camera=[x,y];yaw=Math.atan2(b-66-y,a-x);pitch=0;keys={};held=false;shot=hit=0
+  eyeLevel=s.crouched?1.3:3;freeLook=false;camera=[x,y];yaw=Math.atan2(b-66-y,a-x);pitch=0;keys={};held=false;shot=hit=0
   if(front===undefined){
    try{front=makeFront(world)}catch(err){console.error(err);front=null}
   }
@@ -2399,7 +2772,9 @@ const fps=(()=>{
   spring=recoilSpring();kick=spring.update(0);motion=step=elapsed=loadEnd=progress=0;flashTick=s.time;flashAt=-1000;swapAt=-1000
   audio.unlock();audio.enabled(run);el('sound').hidden=false
   active=true;canvas.hidden=false;el('field').classList.add('live')
-  el('mode').textContent='Map · F';el('mode').classList.add('on')
+  el('full').hidden=!document.fullscreenEnabled
+  canvas.focus({preventScroll:true})
+  el('mode').textContent='Map · M';el('mode').classList.add('on')
   cancelAnimationFrame(frame);last=performance.now();frame=requestAnimationFrame(paint)
  }
  function toggle(){
@@ -2407,10 +2782,12 @@ const fps=(()=>{
   if(active){sim.send(token,{type:'camera',id:null});reset()}else enter()
   render()
  }
+ const explosions=new WeakMap()
  function sync(){
   if(!s.body){reset();return}
   audio.enabled(run)
-  if(!run){held=aiming=false;keys={}}
+  if(!run||!s.health[s.body])clearInput()
+  updateLock()
   if(flashTick!==s.time){
    if(run)audio.volley(s.shots,...s.pos[s.body],Math.cos(yaw),Math.sin(yaw),ray)
    flashTick=s.time;flashAt=performance.now()
@@ -2421,15 +2798,16 @@ const fps=(()=>{
  function fire(){
   const now=performance.now()
   const gun=weapons[s.weapon]
-  if(!active||!run||!s.health[s.body]||now-swapAt<205||s.reload>s.time&&(!gun.shell||!s.ammo)||shot&&now-shot<gun.delay)return
+  if(!active||!run||s.sprint||s.air>0||!s.health[s.body]||now-swapAt<205||s.reload>s.time&&(!gun.shell||!s.ammo)||shot&&now-shot<gun.delay)return
   const result=sim.send(token,{type:'fire',yaw:yaw+kick.x,pitch:clamp(pitch+kick.y,-.55,.8)})
   if(result==='Reloading')return
-  shot=now;s=sim.view(token)
-  audio.play(gun.sound);spring.impulse(ads,s.crouched,motion,gun)
+  bufferedUntil=0;shot=now;s=sim.view(token)
+  audio.play(gun.sound);spring.impulse(ads,s.crouched,motion,s.prone?{...gun,kick:gun.kick*.72}:gun)
   if(gun.shell)audio.play('bolt',.76,-.22,.24)
   else if(s.weapon===2)audio.play('bolt',.46,.17,.31)
   progress=0
   if(s.reload>s.time)reloadTime()
+  if(result==='Exploded'){hit=now;tell('Vehicle exploded · C to crouch behind wreck')}
   if(result==='Blocked by rubble')tell('Rubble blocks fire · C — stand')
   if(result==='Destroyed'||result==='Damaged'){
    hit=now
@@ -2476,47 +2854,132 @@ const fps=(()=>{
   el('sound').onclick=()=>{el('sound').textContent=audio.toggle()?'Muted':'Sound on'}
   document.addEventListener('pointerdown',()=>{if(active)audio.unlock()})
 
+  el('full').onclick=fullScreen
+  document.addEventListener('fullscreenchange',()=>{
+   el('full').textContent=document.fullscreenElement?'Window':'Full'
+   updateLock()
+  })
   document.addEventListener('keydown',e=>{
-   if($('dialog').open||e.target.tagName==='SELECT')return
-   if(e.code==='KeyF'&&!e.repeat){toggle();return}
-   if(!active)return
-   if(e.code==='KeyV'&&!e.repeat&&front){cycleGraphics();return}
-   if(e.code==='KeyM'&&!e.repeat){el('sound').click();return}
+   if($('dialog').open||e.isComposing||e.target.closest?.('select,input,textarea,[contenteditable=true]'))return
+   const code=e.code
+   if(!active&&code!=='KeyF'&&code!=='KeyM')return
+   if(!bindings.includes(code))return
+   if(e.altKey||e.ctrlKey||e.metaKey){
+    if(active&&locked&&e.ctrlKey&&!e.metaKey&&!e.altKey)e.preventDefault()
+    return
+   }
+   e.preventDefault()
+   if(e.repeat)return
+   if(wheel&&(code==='Escape'||code==='KeyT')){wheel=null;return}
+   if(wheel&&!['KeyP','KeyM','KeyF'].includes(code)){
+    if(code.startsWith('Arrow')){
+     const i={ArrowUp:0,ArrowRight:2,ArrowDown:4,ArrowLeft:6}[code]
+     wheel.index=i;wheel.x=wheel.y=0;wheel.start=-1000
+    }
+    return
+   }
+   if(code==='KeyF'||code==='KeyM'){toggle();return}
+   if(code==='Escape'){if(locked)document.exitPointerLock();else if(run)play();return}
+   if(code==='KeyK'){fullScreen();return}
+   if(code==='KeyP'||code==='Space'&&!run){play();return}
+   if(code==='KeyV'&&front){cycleGraphics();return}
+   if(code==='KeyB'){el('sound').click();return}
    audio.unlock()
-   if(/^(Digit|Numpad)[1-4]$/.test(e.code)){if(!e.repeat)equip(+e.code.slice(-1)-1);return}
-   if(e.code.startsWith('Arrow')){freeLook=true;e.preventDefault()}
-   keys[e.code]=true
-   if(e.code==='KeyX'&&!e.repeat&&s.health[s.body]){
+   if(/^(Digit|Numpad)[1-4]$/.test(code)){equip(+code.slice(-1)-1);return}
+   if(code.startsWith('Arrow'))freeLook=true
+   if(!run||!s.health[s.body])return
+   if(code==='KeyW'){
+    const now=performance.now()
+    doubleRun=now-lastForward<290;lastForward=now
+   }
+   keys[code]=true
+   if(code==='KeyX'){
     const [x,y]=s.pos[s.body],dx=Math.cos(yaw),dy=Math.sin(yaw)
     const range=Math.max(0,Math.min(38,ray(x,y,dx,dy).t-2))
     deploySupport('smoke',[x+dx*range,y+dy*range])
    }
-   if(e.code==='KeyC'&&!e.repeat){
-    sim.send(token,{type:'crouch'})
+   if(code==='KeyQ'||code==='KeyT')openWheel(code==='KeyT')
+   const cmd={Space:'jump',KeyC:'crouch',KeyZ:'prone',KeyR:'reload',KeyG:'auto'}[code]
+   if(cmd){
+    if(cmd==='auto'){freeLook=false;clearInput()}
+    if(cmd==='jump'||cmd==='reload')aiming=false
+    sim.send(token,{type:cmd});s=sim.view(token)
+    if(cmd==='reload')reloadTime()
+   }
+  },true)
+  document.addEventListener('keyup',e=>{
+   if(e.code==='KeyQ'&&!wheel?.sticky)releaseWheel()
+   keys[e.code]=false
+   if(e.code==='KeyW')doubleRun=false
+  })
+  function suspend(){
+   clearInput()
+   if(active&&run)play()
+  }
+  window.addEventListener('blur',suspend)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+  document.addEventListener('pointerlockchange',()=>{
+   const wasLocked=locked
+   locked=document.pointerLockElement===canvas
+   if(locked&&!active){document.exitPointerLock();return}
+   if(wasLocked&&!locked)suspend()
+   updateLock()
+  })
+  document.addEventListener('pointerlockerror',fallback)
+  canvas.onpointerdown=e=>{
+   if(!active||e.button!==0&&e.button!==2)return
+   e.preventDefault()
+   if(wheel){
+    if(e.button===2)wheel=null
+    else if(wheel.sticky)releaseWheel()
+    return
+   }
+   canvas.focus({preventScroll:true})
+   const resume=!run
+   if(resume){play();if(!run)return}
+   if(!s.manual&&s.health[s.body]){
+    sim.send(token,{type:'move',dx:0,dy:0})
     s=sim.view(token)
    }
-   if(e.code==='KeyG')sim.send(token,{type:'auto'})
-   if(e.code==='KeyR'&&run&&!e.repeat){sim.send(token,{type:'reload'});s=sim.view(token);reloadTime()}
-   if(e.code==='Escape'&&!locked)toggle()
-  })
-  document.addEventListener('keyup',e=>keys[e.code]=false)
-  window.addEventListener('blur',()=>{keys={};aiming=false;held=false;drag=null})
-  document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;if(!locked){held=aiming=false}})
-  canvas.onpointerdown=e=>{
-   if(!active)return
-   if(e.button===0){held=true;fire()}
-   if(e.button===2)aiming=true
-   drag=[e.clientX,e.clientY]
-   if(e.pointerType==='mouse'&&!locked&&run&&canvas.requestPointerLock){
-    try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
+   freeLook=true
+   if(e.pointerType==='mouse'&&!locked&&!dragOnly&&canvas.requestPointerLock){
+    try{canvas.requestPointerLock()?.catch(fallback)}catch{fallback()}
+    return
    }
+   if(resume)return
+   if(e.button===0){
+    held=true;doubleRun=false
+    if(s.sprint||runPose>.34)bufferedUntil=performance.now()+260
+    else fire()
+   }
+   if(e.button===2){aiming=!aiming;doubleRun=false;freeLook=true}
+   drag=[e.clientX,e.clientY]
   }
-  document.addEventListener('pointerup',e=>{if(e.button===2)aiming=false;if(e.button===0)held=false;drag=null})
-  document.addEventListener('mousemove',e=>{if(locked&&active)look(e.movementX,e.movementY)})
-  canvas.onpointermove=e=>{if(!locked&&drag){look(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]}}
+  document.addEventListener('pointerup',e=>{if(e.button===0)held=false;drag=null})
+  canvas.onpointercancel=clearInput
+  document.addEventListener('mousemove',e=>{if(!active)return
+   if(wheel){
+    if(locked)steer(e.movementX,e.movementY)
+    else{
+     const box=canvas.getBoundingClientRect()
+     wheel.x=wheel.y=0
+     const dx=e.clientX-box.left-box.width/2,dy=e.clientY-box.top-box.height/2
+     const scale=Math.min(1.35,canvas.width/530,canvas.height/510)*box.width/canvas.width
+     if(Math.hypot(dx,dy)<82*scale)wheel.index=-1
+     else steer(dx,dy)
+    }
+    return
+   }
+   if(locked)look(e.movementX,e.movementY)})
+  canvas.onpointermove=e=>{if(!wheel&&!locked&&drag){look(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]}}
   canvas.addEventListener('wheel',e=>{
    if(!active||!e.deltaY)return
    e.preventDefault()
+   if(wheel){
+    wheel.index=(wheel.index<0?0:wheel.index+Math.sign(e.deltaY)+8)%8
+    wheel.x=wheel.y=0;wheel.start=-1000
+    return
+   }
    if(performance.now()-lastWheel<130)return
    lastWheel=performance.now()
    equip((s.weapon+Math.sign(e.deltaY)+weapons.length)%weapons.length)
@@ -2554,10 +3017,10 @@ const fps=(()=>{
   const delta=Math.max(0,Math.min(.2,(now-last)/1000)),dt=Math.min(.05,delta);last=now
   if(run){elapsed+=delta;kick=spring.update(delta)}
   reloadTime()
-  const key=k=>keys[k]?1:0
+  const key=k=>!wheel&&keys[k]?1:0
   yaw+=(key('ArrowRight')-key('ArrowLeft'))*dt*1.9
   pitch=clamp(pitch+(key('ArrowUp')-key('ArrowDown'))*dt*.86,-.55,.8)
-  if(!freeLook&&!s.manual&&s.body){
+  if(!wheel&&!freeLook&&!s.manual&&s.body){
    const [a,b]=sites[s.orders[s.body].z]
    const closest=s.targets.filter(e=>city.dist(camera,e.pos)<140&&!sim.obscured(camera,e.pos)&&ray(...camera,e.pos[0]-camera[0],e.pos[1]-camera[1]).t>1)
     .sort((u,v)=>city.dist(camera,u.pos)-city.dist(camera,v.pos))[0]
@@ -2567,12 +3030,16 @@ const fps=(()=>{
   }
   const fx=Math.cos(yaw),fy=Math.sin(yaw)
   const f=key('KeyW')-key('KeyS'),r=key('KeyD')-key('KeyA')
-  if(run&&(f||r)){
-   let v=dt*(keys.ShiftLeft?52:30)/Math.hypot(f,r)
-   sim.send(token,{type:'move',dx:(fx*f-fy*r)*v,dy:(fy*f+fx*r)*v})
+  if(run&&s.health[s.body]&&dt>0&&(f||r||s.sprint||s.air||s.energy<1)){
+   if(s.energy<=0)spent=true
+   if(s.energy>.28)spent=false
+   const sprint=!!(f>0&&(keys.ShiftLeft||keys.ShiftRight||doubleRun)&&!aiming&&!held&&now>bufferedUntil&&!spent&&now-shot>260)
+   const scale=(f<0?.74:!f?.8:1)/(Math.hypot(f,r)||1)
+   sim.send(token,{type:'move',dt:Math.min(.1,delta),sprint,aim:aiming,dx:(fx*f-fy*r)*scale,dy:(fy*f+fx*r)*scale})
   }
-  if(held||keys.ControlLeft)fire()
   s=sim.view(token)
+  runPose+=((s.sprint?1:0)-runPose)*Math.min(1,dt*11)
+  if((held||now<bufferedUntil)&&runPose<.34)fire()
   if(!s.body)return
   const w=Math.min(front?1920:1280,canvas.clientWidth),h=Math.round(w*canvas.clientHeight/(canvas.clientWidth||1))
   if(!w||!h)return
@@ -2589,9 +3056,11 @@ const fps=(()=>{
  }
  function drawFrame(now,dt,yaw,pitch,w,h,real){
   const fx=Math.cos(yaw),fy=Math.sin(yaw)
-  const eye=city.eye(camera,s.crouched)
+  const stance=s.prone?.72:s.crouched?1.3:3
+  eyeLevel+=(stance-eyeLevel)*(1-Math.exp(-dt*21))
+  const eye=city.floorAt(camera)+eyeLevel+s.lift
   const gun=weapons[s.weapon],swap=1-easeBetween(now-swapAt,0,230)
-  ads+=((aiming&&s.reload<=s.time&&swap<.15?1:0)-ads)*Math.min(1,dt*15)
+  ads+=((aiming&&!s.air&&!s.sprint&&s.reload<=s.time&&swap<.15?1:0)-ads)*Math.min(1,dt*15)
   const [x,y]=camera,z=s.orders[s.body].z,L=w*.72*(1+ads*(gun.zoom-1)),H=h/2+pitch*L,X=w/2,Y=h/2
   const project=(u,v,b=0)=>{
    const d=(u-x)*fx+(v-y)*fy
@@ -2606,7 +3075,7 @@ const fps=(()=>{
   const depths=[]
   c.clearRect(0,0,w,h)
   if(front)try{
-   front({preset:graphicsModes[quality],w,h,x,y,eye,fx,fy,L,pitch,s,contacts,air:on?[u,v,b]:null,now,dt,step,ads,recoil,flashing,run,speed,motion,elapsed,progress,kick,swap,shotAge:(now-flashAt)*speed/1000})
+   front({preset:graphicsModes[quality],w,h,x,y,eye,fx,fy,L,pitch,s,contacts,air:on?[u,v,b]:null,now,dt,step,ads,runPose,recoil,flashing,run,speed,motion,elapsed,progress,kick,swap,shotAge:(now-flashAt)*speed/1000})
   }catch(err){console.error(err);front=null;world.hidden=true;el('quality').hidden=true}
   if(!front){
   const sky=c.createLinearGradient(0,0,0,Math.max(1,H))
@@ -2634,9 +3103,9 @@ const fps=(()=>{
 
   function column(i,b){
    const d=Math.max(.1,b.t)
-   const size=(b.wall===6?5:14+b.wall*3)*L/d,bottom=H+eye*L/d
+   const size=(b.wall===7?3.2:b.wall===6?5:14+b.wall*3)*L/d,bottom=H+eye*L/d
    const src=Math.floor(((b.tex%20+20)%20)*12.8)
-   c.drawImage(textures[b.wall-1],src,0,1,256,i,bottom-size,2,size+1)
+   c.drawImage(textures[Math.min(5,b.wall-1)],src,0,1,256,i,bottom-size,2,size+1)
    if(b.object&&b.object.hp<b.object.max){
     const severity=1-b.object.hp/b.object.max
     rect(i,bottom-size,2,size+1,'rgba(39,23,11,'+severity*.48+')')
@@ -2651,7 +3120,7 @@ const fps=(()=>{
   for(let i=0;i<w;i+=2){
    const a=(i-X)/L,dx=fx-fy*a,dy=fy+fx*a,b=ray(x,y,dx,dy)
    depths[i>>1]=b.t
-   if(b.wall===6)column(i,ray(x,y,dx,dy,true))
+   if(b.wall>=6)column(i,ray(x,y,dx,dy,true))
    column(i,b)
    const spans=[]
    for(const o of city.piles){
@@ -2780,9 +3249,9 @@ const fps=(()=>{
    }
    if(identified){
     const {gear,friend}=identified
-    if(gear.task){
+    if(gear.task||gear.decision||gear.pinned){
      rect(X-94,Y-108,188,20,'#101e25de')
-     textAt(gear.task.role==='cover'?'Covering fire':supportAction[gear.task.action]+' under cover',X,Y-93,'#fff',12,'center')
+     textAt(gear.pinned?'Suppressed':!gear.task?gear.decision:gear.task.role==='cover'?'Covering fire':supportAction[gear.task.action]+' under cover',X,Y-93,'#fff',12,'center')
     }
     rect(X-94,Y-88,188,23,'#101e25de')
     textAt((friend?'Ally':'Enemy')+' · '+weapons[gear.weapon].name+(gear.reloading?' ↻':''),X,Y-72,friend?'#84d6ff':'#ff9679',13,'center')
@@ -2800,8 +3269,25 @@ const fps=(()=>{
   for(const o of city.changed){
    if(o.hp||s.time-o.stamp>1)continue
    const [a,t,d]=project(o.x+o.w/2,o.y+o.h/2,1)
+   if(o.kind===7&&run&&!explosions.has(o)&&s.time===o.stamp){
+    explosions.set(o,now)
+    const dx=o.x+2.5-x,dy=o.y+5-y,r=Math.hypot(dx,dy)||1
+    if(r<200)audio.play('blast',1.8/(1+r/42),(fx*dy-fy*dx)/r)
+   }
    if(d<1||d>155||a<0||a>=w||depths[Math.floor(a/2)]<d)continue
    const age=clamp((s.time-o.stamp+Math.min(1,(now-flashAt)*speed/1000))/2,0,1)
+   if(o.kind===7&&explosions.has(o)){
+    const k=clamp((now-explosions.get(o))*speed/820,0,1),r=(2+8*Math.sqrt(k))*L/d
+    const cy=t-(2+5*k)*L/d
+    const glow=c.createRadialGradient(a,cy,0,a,cy,r)
+    glow.addColorStop(0,'#fffbd9');glow.addColorStop(.33,'#ffb32a');glow.addColorStop(1,'#ff410000')
+    c.globalAlpha=1-k;rect(a-r,cy-r,r*2,r*2,glow)
+    c.fillStyle='#322922'
+    for(let i=0;i<24;i++){
+     const size=(.08+i%4*.09)*L/d
+     c.fillRect(a+Math.sin(i*13)*k*11*L/d,t-(2+k*(16+i%9)-26*k*k)*L/d,size,size)
+    }
+   }
    c.globalAlpha=.6*(1-age)
    for(let n=0;n<14;n++){
     const l=L/d
@@ -2841,13 +3327,13 @@ const fps=(()=>{
   const stopped=city.intercept(x,y,fx,fy,eye,pitch,Math.min(gun.range,sight.t))
   if(stopped&&life&&!sim.obscured(camera,[x+fx*stopped.t,y+fy*stopped.t])&&!contacts.some(e=>city.dist(camera,e.pos)<stopped.t&&Math.abs((e.pos[0]-x)*fy-(e.pos[1]-y)*fx)<1.2)){
    rect(X-99,Y+56,198,30,'#142025df')
-   textAt(s.crouched?'Rubble · C — stand':'Rubble · aim higher',X,Y+76,'#ffcd70',13,'center')
-  }else if(obj&&life&&!sim.obscured(camera,[x+fx*sight.t,y+fy*sight.t])&&sight.t<=gun.range&&eye+pitch*sight.t>=0&&eye+pitch*sight.t<=(obj.kind===6?5:14+obj.kind*3)&&!contacts.some(e=>{
+   textAt((stopped.object.kind===7?'Wreck':'Rubble')+(s.crouched?' · C — stand':' · aim higher'),X,Y+76,'#ffcd70',13,'center')
+  }else if(obj&&life&&!sim.obscured(camera,[x+fx*sight.t,y+fy*sight.t])&&sight.t<=gun.range&&eye+pitch*sight.t>=0&&eye+pitch*sight.t<=(obj.kind===7?3.2:obj.kind===6?5:14+obj.kind*3)&&!contacts.some(e=>{
    const dx=e.pos[0]-x,dy=e.pos[1]-y,d=dx*fx+dy*fy
    return d>0&&d<sight.t&&Math.abs(dx*fy-dy*fx)<1.02+d*.005&&eye+pitch*d<4.2&&eye+pitch*d>=0
   })){
    rect(X-77,Y+56,154,33,'#142025df')
-   textAt((obj.kind===6?'Barrier':'Building')+'  '+obj.hp+' / '+obj.max,X,Y+76,'#ffffff',13,'center')
+   textAt((obj.kind===7?'Vehicle':obj.kind===6?'Barrier':'Building')+'  '+obj.hp+' / '+obj.max,X,Y+76,'#ffffff',13,'center')
    rect(X-70,Y+81,140,3,'#596363')
    rect(X-70,Y+81,140*obj.hp/obj.max,3,obj.hp>obj.max*.4?'#ffcd70':'#ff623f')
   }
@@ -2875,11 +3361,19 @@ const fps=(()=>{
   c.shadowBlur=0
   const closest=contacts.sort((a,b)=>Math.hypot(a.pos[0]-x,a.pos[1]-y)-Math.hypot(b.pos[0]-x,b.pos[1]-y))[0]
   const order=s.orders[s.body],wp=order.via?.[s.cursor[s.body]||0]
-  const [tx,ty]=wp||order.anchor||sites[z],dest=wp||closest?.pos||(on?[u,v]:[tx,ty]),dir=Math.atan2(dest[1]-y,dest[0]-x)-yaw,angle=Math.atan2(Math.sin(dir),Math.cos(dir))
+  const [tx,ty]=wp||order.post||order.anchor||sites[z],dest=wp||closest?.pos||(on?[u,v]:[tx,ty]),dir=Math.atan2(dest[1]-y,dest[0]-x)-yaw,angle=Math.atan2(Math.sin(dir),Math.cos(dir))
+  if(s.spot){
+   const [px,py,depth]=project(...s.spot.p,city.floorAt(s.spot.p)+5.2)
+   if(depth>1&&px>38&&px<w-38&&py>20&&py<h-20){
+    rect(px-36,py-18,72,22,'#25160fde')
+    textAt('Q  ·  '+(s.spot.until-s.time)+' s',px,py-3,'#ffb56a',13,'center')
+   }
+  }
   const bar=Math.min(w-22,394)
   rect(11,h-74,bar,63,'#101e25e8')
   textAt(label(s.body)+'   /   '+(wp?'Waypoint '+(1+(s.cursor[s.body]||0)):letters[z]+' · '+zones[z])+'   '+Math.round(Math.hypot(tx-x,ty-y))+' m',22,h-49,'#fff',14)
-  textAt((s.crouched?'Crouched · C stand':city.floorAt(real)?'On rubble':s.manual?'Manual · C crouch':s.tactics[s.body]?.protected?'In cover':'Auto · '+(s.tactics[s.body]?.title||'Moving'))+'   /   '+(wp?'Route '+(angle<-.12?'◀':angle>.12?'▶':'▲'):closest||on?(closest?'Infantry ':'Drone ')+(angle<-.12?'◀':angle>.12?'▶':'▲'):s.down[z]>s.time?'Drone down':'Connected'),22,h-26,'#c8f86d',13)
+  rect(22,h-18,bar-22,3,'#485259');rect(22,h-18,(bar-22)*s.energy,3,spent?'#ff965b':'#9ae6dd')
+  textAt((s.air?'Jump':s.sprint?'Sprint':s.prone?'Prone · Z stand':s.crouched?'Crouched · C stand':city.floorAt(real)?'On rubble':s.manual?'Manual · C crouch':s.tactics[s.body]?.protected?'In cover':'Auto · '+(s.tactics[s.body]?.title||'Moving'))+'   /   '+(wp?'Route '+(angle<-.12?'◀':angle>.12?'▶':'▲'):closest||on?(closest?'Infantry ':'Drone ')+(angle<-.12?'◀':angle>.12?'▶':'▲'):s.down[z]>s.time?'Drone down':'Connected'),22,h-26,'#c8f86d',13)
   rect(w-145,12,133,50,'#101e25e8');textAt(s.reload>s.time?(gun.shell?'Loading '+s.ammo:'Reloading…'):s.ammo+' / '+gun.size,w-79,43,'#fff',19,'center')
   if(s.reload>s.time){rect(w-140,56,123,3,'#485259');rect(w-140,56,123*progress,3,'#c8f86d')}
   rect(w-145,62,133,40,'#101e25e8')
@@ -2900,8 +3394,17 @@ const fps=(()=>{
    textAt('You are down',X,Y-10,'white',24,'center')
    textAt('Respawn in '+(s.back[s.body]-s.time)+' s  ·  F map',X,Y+20,'#c8f86d',15,'center')
   }
-  if(!run||(!locked&&s.time<8)){
-   const msg=run?'LMB fire  ·  RMB aim  ·  F map':'Paused  ·  Space to play'
+  if(wheelOpen()){drawWheel(w,h);return}
+  if(run&&life&&w>700){
+   rect(11,h-104,237,26,'#101e25db')
+   textAt('Q   Spot   /   Hold Q   Orders   /   T   Menu',22,h-86,'#b3e7e1',13)
+  }
+  if(!run&&w>780){
+   rect(X-238,50,476,29,'#101e25db')
+   textAt('WASD move   Shift sprint   Space jump   C crouch   Z prone   Hold Q orders',X,70,'#c8f86d',13,'center')
+  }
+  if(!run||(!locked&&!dragOnly)){
+   const msg=run?'Click to capture mouse  ·  M map':'Click to play  ·  P resume  ·  K full'
    rect(X-148,15,296,33,'#101e25db');textAt(msg,X,37,'#fff',13,'center')
   }
  }
@@ -2911,15 +3414,15 @@ const fps=(()=>{
 
 
 </script><script>
-let tool='',ghost=null
-const toolsMap={via:'Route',anchor:'Hold',focus:'Priority',smoke:'Smoke',scan:'Recon'}
-const hints={via:'Mark up to 4 waypoints in order',anchor:'Position within 60 m of the flag',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon for 18 s · map only'}
-function clearTool(){tool='';ghost=null}
+let tool='',ghost=null,probe=null
+const toolsMap={via:'Route',anchor:'Hold',focus:'Priority',sight:'Sight',smoke:'Smoke',scan:'Recon'}
+const hints={sight:'Click ground · 155 m view · green: clear shot · red: crouch for cover',via:'Mark up to 4 waypoints in order',anchor:'Position within 60 m of the flag',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon for 18 s · map only'}
+function clearTool(){tool='';ghost=null;probe=null}
 function editOrder(patch){
  const o=s.orders[selected]
  if(!draft||draft.slot!=null){
   const first=Object.keys(s.pos).find(k=>k.startsWith(selected))
-  draft={type:'order',id:selected,z:o.z,base:s.v,mode:o.mode||0,fire:o.fire||0,via:o.via?.slice(s.cursor[first]||0)||[],focus:o.focus,anchor:o.anchor,delay:0}
+  draft={type:'order',id:selected,z:o.z,base:s.v,mode:o.mode||0,drill:o.drill||0,fire:o.fire||0,via:o.via?.slice(s.cursor[first]||0)||[],focus:o.focus,anchor:o.anchor,delay:0}
  }
  Object.assign(draft,patch)
  if(draft.mode!==1)delete draft.anchor
@@ -2929,7 +3432,7 @@ function editOption(k,v){
 }
 function pickTool(key){
  if(fps.active||s.end)return
- tool=tool===key?'':key;ghost=null
+ tool=tool===key?'':key;ghost=null;probe=null
  render()
 }
 function paintTools(){
@@ -3000,6 +3503,7 @@ function installOrders(){
    if(city.dist(q,p)>15){tell('Choose an open path');return}
    p=q
   }
+  if(tool==='sight'){probe=p;render();return}
   if(tool==='via'){
    editOrder({})
    if(draft.via.length>=4){tell('Already marked 4 waypoints');return}
@@ -3015,12 +3519,34 @@ function installOrders(){
  map.oncontextmenu=e=>{if(tool){e.preventDefault();clearTool();render()}}
  document.addEventListener('keydown',e=>{if(e.code==='Escape'&&tool){clearTool();render()}})
 }
+// Geometric preview only. Never fetch unseen enemy positions.
+function sightOverlay(p){
+ const h=city.eye(p,false),dots=[]
+ for(let i=0;i<240;i++){
+  const angle=i*Math.PI/120,dx=Math.cos(angle),dy=Math.sin(angle)
+  let d=Math.min(155,city.ray(...p,dx,dy).t)
+  for(const cloud of s.smoke){
+   const x=cloud.p[0]-p[0],y=cloud.p[1]-p[1],t=x*dx+y*dy
+   const sq=cloud.radius**2-(dx*y-dy*x)**2
+   if(sq>=0&&t+Math.sqrt(sq)>0)d=Math.min(d,Math.max(0,t-Math.sqrt(sq)))
+  }
+  dots.push((p[0]+dx*d).toFixed(1)+','+(p[1]+dy*d).toFixed(1))
+ }
+ let graph='<polygon points="'+dots.join(' ')+'" fill="#0acaaa35" stroke="#006457" stroke-width="2"/>'
+ for(const e of s.targets){
+  const q=e.pos,d=city.dist(p,q),end=city.eye(q,e.low)-.15
+  if(d>155||sim.obscured(p,q)||city.ray(...p,q[0]-p[0],q[1]-p[1]).t<1||city.screen(p,q,h,end))continue
+  const safe=city.screen(q,p,city.eye(q,e.low),city.eye(p,true)-.15)
+  graph+='<path d="M'+p.join(' ')+'L'+q.join(' ')+'" stroke="'+(safe?'#b7351c':'#006954')+'" stroke-width="3" stroke-dasharray="7 3"/>'
+ }
+ return graph+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" stroke="#fff" stroke-width="3" fill="#006457"/>'
+}
 function plotOrders(){
  const o=draft||s.orders[selected],z=o.z
  const people=Object.keys(s.pos).filter(k=>k.startsWith(selected))
  const first=people[0],start=s.pos[first],color=draft?'#ffcd42':'#a0eaff'
  const via=(o.via||[]).slice(draft?0:s.cursor[first]||0)
- let out=''
+ let out=tool==='sight'&&probe?sightOverlay(probe):''
  function ring(p,r,col,fill,title){
   out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="2.6" stroke-dasharray="8 4"/>'
   if(title)badge(r>30?[p[0],Math.max(20,p[1]-r-10)]:p,title,col)
@@ -3029,20 +3555,22 @@ function plotOrders(){
   const w=Math.max(25,11*t.length+10)
   out+='<g transform="translate('+p.join(' ')+')"><rect x="'+(-w/2)+'" y="-13" width="'+w+'" height="26" rx="5" fill="#17242b" stroke="'+col+'" stroke-width="2"/><text y="6" fill="'+col+'" text-anchor="middle" font-size="17" font-weight="bold">'+t+'</text></g>'
  }
+ if(s.spot)ring(s.spot.p,12,'#ba3d14','#ff733c33','! '+(s.spot.until-s.time))
  for(const v of s.smoke)ring(v.p,v.radius,'#fff','#405365c7','SMOKE '+(v.until-s.time))
  for(const v of s.scans)ring(v.p,v.radius,'#086967','#36d6ce24','SCAN '+(v.until-s.time))
- if(o.focus)ring(o.focus,36,'#b53814','#ff733c33','◎')
+ if(o.focus)ring(o.focus,36,'#b53814','#ff733c33',o.drill===1?'TRIGGER':'◎')
+ if(o.drill===1&&!o.focus&&o.fire!==2)for(const id of people)if(s.health[id])ring(s.pos[id],45,'#784820','#ffb5240c')
  if(tool==='anchor')ring(sites[z],60,'#23582b','#97ec5833')
  if(draft||via.length){
   let a=start,pts=[start]
-  for(const p of [...via,o.anchor||sites[z]]){
+  for(const p of [...via,o.post||o.anchor||sites[z]]){
    const path=city.route(a,p);pts.push(...path);a=path.at(-1)||a
   }
   const points=pts.map(p=>p.join(',')).join(' ')
   out+='<polyline points="'+points+'" fill="none" stroke="#1b2b32" stroke-width="6"/><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-dasharray="9 5"/>'
   via.forEach((p,i)=>badge(p,String(i+1),color))
  }
- if(o.anchor)badge(o.anchor,'⚑',color)
+ if(o.anchor||o.post)badge(o.post||o.anchor,'⚑',color)
  if(tool)out+='<circle id="preview" cx="'+(ghost?.[0]??-200)+'" cy="'+(ghost?.[1]??-200)+'" r="'+({smoke:32,scan:94,focus:36}[tool]||9)+'" stroke="#17242b" stroke-width="2" fill="#dcff8466" stroke-dasharray="6 3"/>'
  return out
 }
@@ -3051,6 +3579,8 @@ function optionsPanel(){
  if(draft?.slot!=null)return ''
  const field=(k,title,vals,idx)=>'<label>'+title+'<select aria-label="'+title+'" onchange="this.blur();editOption(\''+k+'\',+this.value)">'+vals.map((n,i)=>'<option value="'+(idx?idx[i]:i)+'" '+((o[k]||0)===(idx?idx[i]:i)?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
  let html='<div class="settings">'+field('mode','Maneuver',stances)+field('fire','Firing',fireRules)+field('delay','Start',['Now','+5 s','+10 s','+20 s'],[0,5,10,20])+'</div>'
+ html+='<div class="drills">'+drills.map((name,i)=>'<button title="'+(drillHelp[i]||'Auto selects ambush, suppression or a flank on contact')+'" class="'+((o.drill||0)===i?'active':'')+'" onclick="editOption(&quot;drill&quot;,'+i+')">'+name+'</button>').join('')+'</div>'
+ if(o.drill)html+='<p class="muted">'+(o.fire===2?'Hold fire overrides this drill.':drillHelp[o.drill])+'</p>'
  const first=Object.keys(s.pos).find(k=>k.startsWith(selected))
  const n=Math.max(0,(o.via?.length||0)-(draft?0:s.cursor[first]||0))
  if(!draft&&o.start>s.time)html+='<p class="lime">Moving out in '+(o.start-s.time)+' s</p>'
@@ -3096,9 +3626,14 @@ function modal(title,text,button='Got it',after=null){
 }
 el('go').onclick=play
 el('speed').onclick=()=>{speed=speed===4?1:speed*2;render()}
-el('help').onclick=()=>modal('City defense',`<p>Hold at least two districts for 2 minutes and 20 seconds. Hold all three for a complete victory. Press Space to start or pause. Opening the radio log pauses play.</p>
+el('help').onclick=()=>modal('City defense',`<p>Hold at least two districts for 2 minutes and 20 seconds. Hold all three for a complete victory. On the map, press Space to start or pause. In FPS, press P. Opening the radio log pauses play.</p>
+<p><b>Adaptive AI</b> · With Standard and Auto selected, bots on both teams share sightings for four seconds. They can wait in cover, pin a threat or take a less exposed flank. Inspect a soldier in FPS to see the current action. Choose a specific drill or maneuver to override automatic decisions.</p>
+<p><b>Drills</b> · Ambush waits for a visible enemy within 45 m or in the Priority circle. The group then engages for 10 seconds. Suppress slows the target for 3 seconds and reduces accuracy. Orange rings mark suppressed contacts. Bounding pairs squadmates for alternating covering bursts. Hold fire overrides all drills.</p>
+<p><b>Sight</b> · Click open ground to preview standing sightlines up to 155 m. Green lines reach known contacts. Red lines show where crouching behind rubble would protect you. Smoke and walls limit the preview.</p>
+<p><b>Vehicles</b> · Four hits trigger a blast within 19 m. Both teams take damage. Press C beside a wreck to duck behind it, then C again to fire over it.</p>
+<p><b>Squad radio</b> · Tap Q to spot. Hold Q and move the mouse or scroll, then release Q to issue an order. Alternatively press T and left click to send. The center or right click cancels. Move here holds the aimed point. Flanks are relative to your view. Regroup calls the squad to your position. Auto restores normal behavior. Soldiers request squad leader approval.</p>
 <p><b>Graphics</b> · Press V in first person to cycle quality. Choose Fast for performance or Ultra for supersampling.</p>
-<p><b>First person</b> · Press F to take the selected unit’s view or return to the map. The soldier follows orders until you move. Use WASD to move, Shift to sprint, the mouse or arrow keys to look, left click to fire, hold right click to aim, R to reload, M to toggle sound and G to resume orders. Orders also resume on the map.</p>
+<p><b>First person</b> · Press F to take the selected unit’s view or return to the map. The soldier follows orders until you move or click the scene. Click to capture the mouse. WASD moves, Shift or double-tap W sprints. Space jumps, C crouches and Z goes prone. Press the same stance key again to stand. Left click fires, right click toggles aim and R reloads. Q marks a visible enemy for 8 seconds, X deploys smoke. Press G to resume orders, M or F for the map, B for sound and K for fullscreen. Esc releases the mouse and pauses. Orders also resume on the map.</p>
 <p>Use 1–4 or the mouse wheel to switch weapons. Each weapon keeps its own ammunition. Switching cancels a reload. An empty weapon starts reloading when selected.</p>
 <p><b>1 · Carbine</b> — 12 rounds, 155 m. Two hits take down infantry. <b>2 · SMG</b> — 30 rounds, 85 m. Fast fire with low recoil. <b>3 · Marksman</b> — 6 rounds, 245 m. High damage with a 3.5× scope. <b>4 · Shotgun</b> — 5 shells, 48 m. Power drops with distance. Fire to interrupt a reload once a shell is ready.</p>
 <p> Shooting down a drone weakens the attack for 12 seconds. You respawn at base after 7 seconds with your orders intact.</p>
@@ -3117,7 +3652,7 @@ function saveLog(){
  const a=document.createElement('a');a.href=url;a.download='mGame-'+seed+'-'+s.time+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 el('journal').onclick=()=>modal('Radio log',(s.player?'':'<button onclick="saveLog()">Download log JSON</button>')+entries(60))
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('dialog').open&&e.target.tagName!=='SELECT'){e.preventDefault();play()}})
+document.addEventListener('keydown',e=>{if(!fps.active&&!e.defaultPrevented&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='Space'&&!$('dialog').open&&e.target.tagName!=='SELECT'){e.preventDefault();play()}})
 function choose(id){clearTool();selected=id;draft=null;if(fps.active)fps.enter();render()}
 function aim(z){clearTool();editOrder(z===(draft?.z??s.orders[selected].z)?{z}:{z,anchor:null});render()}
 function slot(n){clearTool();draft={type:'order',id:selected,z:s.orders[selected].z,slot:n,base:s.v};render()}
@@ -3146,7 +3681,7 @@ function draw(){
   path(o.x-1,o.y-3,o.x+o.w+1,o.y-3,'#242e33',4)
   path(o.x,o.y-3,o.x+o.w*o.hp/o.max,o.y-3,'#ff773a',2)
  }
- for(const b of s.shots)path(...b.from,...b.to,b.red?'#d04420':'#1357b2',2.4,'stroke-dasharray="6 4"')
+ for(const b of s.shots)path(...b.from,...b.to,b.red?'#d04420':b.suppress?'#037968':'#1357b2',b.suppress?4:2.4,'stroke-dasharray="6 4"')
  function link(a,b,color){
   if(!a||!b)return
   path(...a,...b,'#fffa',5)
@@ -3159,6 +3694,7 @@ function draw(){
  for(const e of s.targets)if(e.task?.role==='cover')link(e.pos,s.targets.find(a=>a.id===e.task.partner)?.pos,'#c84c06')
  for(const e of s.targets){
   const [x,y]=e.pos
+  if(e.pinned)circle(x,y,15,'#ffb12642','#ac5200',3)
   if(e.scanned)circle(x,y,13,'none','#0d938a',2)
   if(e.tactic==='relocate')circle(x,y,11,'none','#ed861e',3)
   if(e.protected)circle(x,y,10,'none',e.low?'#764dab':'#75382a',2)
@@ -3176,6 +3712,7 @@ function draw(){
     let a=[u,v]
     for(const b of ai.path){path(...a,...b,flank?'#00585b':'#1956a8',3,'stroke-dasharray="6 4"');a=b}
    }
+   if(s.loadouts[r]?.pinned)circle(u,v,15,'#ffb12642','#ac5200',3)
    if(ai?.state==='relocate')circle(u,v,11,'none','#ed861e',3)
    if(ai?.protected)circle(u,v,11,'none',ai.low?'#764dab':'#064536',3)
    circle(u,v,s.wave?6:8,s.health[r]<35?'#643ea2':'#1456ae','white',2.5)
@@ -3187,12 +3724,15 @@ function draw(){
  })
  $('svg').innerHTML=g+plotOrders();el('marks').innerHTML=m
 }
-const supportAction={flank:'Flanking',move:'Moving',relocate:'Relocating',reload:'Reloading'}
+const supportAction={bound:'Bounding',flank:'Flanking',move:'Moving',relocate:'Relocating',reload:'Reloading'}
 function teamStatus(id){
  const ai=s.tactics[id],gear=s.loadouts[id],order=s.orders[id]
  const code=r=>r.split('').map(n=>Number(n)+1).join('.')
  if(!s.health[id])return code(id)+' · Down'
  let status=order.start>s.time?'Waiting':s.cursor[id]<order.via?.length?'Route '+(s.cursor[id]+1):ai?.low?'Behind rubble':ai?.protected?'In cover':ai?.title||'Manual'
+ if(gear.decision)status=gear.decision
+ if(gear.pinned)status='Suppressed'
+ if(gear.burst!=null&&order.fire!==2&&order.start<=s.time)status=gear.burst?'Engage · '+gear.burst+' s':'Ambush ready'
  if(gear.reloading)status='Reloading'
  if(gear.task){
   const {role,partner,action}=gear.task
