@@ -333,7 +333,9 @@ function game(seed=28,coop=false,duel=null){
   for(let r of troops){
    if(!battle.health[r])continue
    const {z,slot}=plan.orders[r],a=slot*Math.PI/3+(Number(r[0])-z)*.31
-   const x=sites[z][0]+Math.cos(a)*44,y=sites[z][1]+Math.sin(a)*44
+   const facing=duel?.side?-1:1
+   const x=sites[z][0]+(duel?(slot-1.5)*17*facing:Math.cos(a)*44)
+   const y=sites[z][1]+(duel?facing*(21+12*(slot%2)):Math.sin(a)*44)
    const p=pos[r],center=sites[z]
    if(!control(r)){
     const order=plan.orders[r],phase=tactics.stage(r,order,time)
@@ -347,11 +349,11 @@ function game(seed=28,coop=false,duel=null){
     }else if(order.mode===1){
      const point=order.post||order.anchor||center
      const offset=order.post||order.anchor?(+r[2]*2-1)*4:Math.cos(a)*25
-     const line=city.free([point[0]+offset,point[1]+(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
+     const line=city.free([point[0]+offset*facing,point[1]+facing*(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
      nav.move(r,p,line,z,time,close?9:pace,threat,false,1,battle.hurt[r],true,1,gear)
     }else if(order.mode>=2){
      const sign=order.mode===2?-1:1
-     nav.move(r,p,[center[0]+sign*35,center[1]+(slot-1.5)*9],z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
+     nav.move(r,p,[center[0]+facing*sign*35,center[1]+facing*(slot-1.5)*9],z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
     }else nav.move(r,p,[x,y],z,time,close?9:pace,threat,
       r[2]==='1'&&(r[1]==='1'||plan.profile===1),r[1]==='0'?-1:1,battle.hurt[r],true,0,gear)
    }
@@ -407,8 +409,6 @@ function game(seed=28,coop=false,duel=null){
  }
  if(duel){
   duel.destroy=o=>nav.destroy(o)
-  duel.smoke=tactics.smoke
-  duel.time=()=>time
   duel.reserve=z=>time<until&&boost===z?2:0
   duel.shots=()=>battle.shots()
   duel.arm=()=>battle.link(duel.foes=duel.other.units)

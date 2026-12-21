@@ -1,5 +1,5 @@
 // Five metre cells. The same solid cells drive rendering, navigation and shots.
-function makeCity(sites){
+function makeCity(sites,balanced=false){
  const W=200,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const cell=(i,j)=>i<0||j<0||i>=W||j>=H?1:grid[j*W+i]
@@ -21,6 +21,15 @@ function makeCity(sites){
  sites.forEach(([x,y],z)=>{
   for(let sign of [-1,1]){
    const place=(offset,dy,w,h,k)=>add(x+sign*offset-(sign<0?w:0),y+dy,w,h,k,z)
+   if(balanced){
+    for(const dir of [-1,1]){
+     const mirror=(offset,dy,w,h,k)=>place(offset,dir>0?dy:-dy-h,w,h,k)
+     mirror(44,23,15,20,2+z)
+     mirror(16,14,10,5,6)
+     mirror(30,46,15,5,6)
+    }
+    continue
+   }
    place(39,-32,15,20,2+z)
    place(10,-48,15,5,6)
    place(15,-13,10,5,6)
@@ -31,6 +40,7 @@ function makeCity(sites){
  // Cars occupy one by two cells. Keep the centre lanes clear.
  sites.forEach(([x,y],z)=>{
   for(const [a,b] of [[-20,532],[22,479],[25,417],[-62,y+4],[62,y+4]]){
+   if(balanced&&Math.abs(b-y)<110&&Math.abs(a)!==62)continue
    add(x+a-2.5,b-5,5,10,7,z)
   }
  })

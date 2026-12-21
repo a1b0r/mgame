@@ -319,50 +319,50 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  function advance(time,main,donor,body,hp){
   now=time;shots=[];contacts.clear();tasks.clear()
   if(!duel){
-  if(time<20)return
-  if((time-20)%40===0){
-   for(const e of units){nav.forget(e.id);loadouts.delete(e.id)}
-   units=[];plans.clear();reports.clear();rest.clear();pinned.clear();pressure.clear();lastCover.clear()
-   for(let z=0;z<3;z++){
-    const count=z===main?7:z===donor?2:4
-    if(!hp[z])continue
-    for(let i=0;i<count;i++){
-     const e={id:++next,z,lane:i-(count-1)/2}
-     spawn(e,time);units.push(e)
+   if(time<20)return
+   if((time-20)%40===0){
+    for(const e of units){nav.forget(e.id);loadouts.delete(e.id)}
+    units=[];plans.clear();reports.clear();rest.clear();pinned.clear();pressure.clear();lastCover.clear()
+    for(let z=0;z<3;z++){
+     const count=z===main?7:z===donor?2:4
+     if(!hp[z])continue
+     for(let i=0;i<count;i++){
+      const e={id:++next,z,lane:i-(count-1)/2}
+      spawn(e,time);units.push(e)
+     }
     }
+    record('','Ground assault · main push — '+['Depot','Square','Port'][main])
    }
-   record('','Ground assault · main push — '+['Depot','Square','Port'][main])
-  }
-  for(const e of units){
-   if(!hp[e.z]){nav.forget(e.id);e.life=0;continue}
-   if(!e.life){if(time>=e.returnAt)spawn(e,time);else continue}
-  }
-  assess(true,time,body,hp)
-  support(true,time,body,hp)
-  for(const e of units){
-   if(!e.life)continue
-   const task=tasks.get(e.id)
-   if(task?.role==='cover'){e.mode='fire';nav.hold(e.id,e.pos);continue}
-   let victim=null,min=Infinity
-   for(const r of troops){
-    if(!health[r]||!sees(e.pos,pos[r],155)||screened(e.pos,pos[r],e.id,r))continue
-    const finish=plans.get(e.id)?.kind==='Suppress'?0:1-health[r]/100
-    const score=distance(e.pos,pos[r])-finish*28-(marked(r)?12:0)-(e.focus===r&&e.until>time?50:0)
-    if(score<min){min=score;victim=r}
+   for(const e of units){
+    if(!hp[e.z]){nav.forget(e.id);e.life=0;continue}
+    if(!e.life){if(time>=e.returnAt)spawn(e,time);else continue}
    }
-   const contact=victim||troops.filter(r=>health[r]&&!tactics?.obscured(e.pos,pos[r])&&distance(pos[r],sites[e.z])<70).sort((a,b)=>distance(pos[a],e.pos)-distance(pos[b],e.pos))[0]
-   const bot=loadouts.get(e.id)
-   if(task?.action!=='reload')kit.choose(bot,contact?distance(e.pos,pos[contact]):Infinity,time)
-   const ready=plans.get(e.id)?.kind!=='Ambush'&&!task&&!low(e.id)&&time>e.born&&(bot.ready?time>=bot.ready:(time+e.id)%3===0)
-   const amount=ready&&victim?shootAt(e.id,victim,e.pos,pos[victim],true,e.z,time):null
-   const shoot=amount!==null,d=distance(e.pos,e.goal)
-   e.mode=shoot?'fire':d<1?'hold':'advance'
-   wound(victim,amount,time)
-   if(!victim&&contact&&ready)strike(e.pos,pos[contact],contact,true,e.z,e.id,time)
-   if(!e.life)continue
-   nav.move(e.id,e.pos,e.goal,e.z,time,7,contact?pos[contact]:null,Math.abs(e.lane)>=1.5||e.lane===.5,e.lane<0?-1:1,e.hurt,!shoot,0,profile(e.id))
-   if(!shoot)e.mode=nav.info(e.id).state
-  }
+   assess(true,time,body,hp)
+   support(true,time,body,hp)
+   for(const e of units){
+    if(!e.life)continue
+    const task=tasks.get(e.id)
+    if(task?.role==='cover'){e.mode='fire';nav.hold(e.id,e.pos);continue}
+    let victim=null,min=Infinity
+    for(const r of troops){
+     if(!health[r]||!sees(e.pos,pos[r],155)||screened(e.pos,pos[r],e.id,r))continue
+     const finish=plans.get(e.id)?.kind==='Suppress'?0:1-health[r]/100
+     const score=distance(e.pos,pos[r])-finish*28-(marked(r)?12:0)-(e.focus===r&&e.until>time?50:0)
+     if(score<min){min=score;victim=r}
+    }
+    const contact=victim||troops.filter(r=>health[r]&&!tactics?.obscured(e.pos,pos[r])&&distance(pos[r],sites[e.z])<70).sort((a,b)=>distance(pos[a],e.pos)-distance(pos[b],e.pos))[0]
+    const bot=loadouts.get(e.id)
+    if(task?.action!=='reload')kit.choose(bot,contact?distance(e.pos,pos[contact]):Infinity,time)
+    const ready=plans.get(e.id)?.kind!=='Ambush'&&!task&&!low(e.id)&&time>e.born&&(bot.ready?time>=bot.ready:(time+e.id)%3===0)
+    const amount=ready&&victim?shootAt(e.id,victim,e.pos,pos[victim],true,e.z,time):null
+    const shoot=amount!==null,d=distance(e.pos,e.goal)
+    e.mode=shoot?'fire':d<1?'hold':'advance'
+    wound(victim,amount,time)
+    if(!victim&&contact&&ready)strike(e.pos,pos[contact],contact,true,e.z,e.id,time)
+    if(!e.life)continue
+    nav.move(e.id,e.pos,e.goal,e.z,time,7,contact?pos[contact]:null,Math.abs(e.lane)>=1.5||e.lane===.5,e.lane<0?-1:1,e.hurt,!shoot,0,profile(e.id))
+    if(!shoot)e.mode=nav.info(e.id).state
+   }
   }
   assess(false,time,body,hp)
   trigger(time,body)
@@ -419,7 +419,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(gear.task&&!visible(gear.task.partner))gear.task={...gear.task,partner:null}
    return gear
   }
-  return {loadouts:select(Object.fromEntries(troops.map(id=>[id,report(id)]))),tactics:select(Object.fromEntries(troops.map(r=>[r,nav.info(r)]))),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
+  return {loadouts:select(Object.fromEntries(troops.map(id=>[id,report(id)]))),tactics:select(Object.fromEntries(troops.map(r=>[r,nav.info(r)]))),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:rival(id)?.gear.protected??nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
  }
  function link(foes){units=foes}
  function suppress(id,t){pinned.set(id,t+3);pressure.set(id,t+2)}
