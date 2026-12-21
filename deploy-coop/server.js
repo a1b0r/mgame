@@ -5,7 +5,7 @@ const {game,roles,weapons}=require('./core')
 const slots=roles.filter(r=>r.length===3)
 const allowed=new Set('camera prone jump spot crouch move auto fire reload weapon radio order decide support style reserve'.split(' '))
 function createRoom(){
- const key=randomUUID(),players=new Map()
+ const key=process.env.COOP_KEY||randomUUID(),players=new Map()
  let bursts=[],serial=0
  let round=0,model,running,progress,last=performance.now(),finished
  function reset(){
