@@ -1,0 +1,7 @@
+{
+  "name": "mgame-coop",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node cloud.js", "test": "node test-coop.js" }
+}

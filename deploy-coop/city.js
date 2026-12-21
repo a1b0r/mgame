@@ -1,0 +1,206 @@
+// Five metre cells. The same solid cells drive rendering, navigation and shots.
+function makeCity(sites){
+ const W=200,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const cell=(i,j)=>i<0||j<0||i>=W||j>=H?1:grid[j*W+i]
+ const solid=(x,y)=>cell(Math.floor(x/5),Math.floor(y/5))
+ function add(x,y,w,h,kind,z=-1){
+  x=Math.round(x/5)*5;y=Math.round(y/5)*5
+  const max=kind===7?4:kind===6?6:24,id=objects.length
+  objects.push({id,x,y,w,h,kind,z,max,hp:max,stamp:-1})
+  for(let j=y/5;j<(y+h)/5;j++)for(let i=x/5;i<(x+w)/5;i++){grid[j*W+i]=kind;owners[j*W+i]=id+1}
+ }
+ // Leave streets between blocks and clear courtyards around each objective.
+ for(let i=0;i<50;i++)for(let j=0;j<35;j++){
+  const x=i*20+10,y=j*20+10
+  if(sites.some(([a,b])=>Math.abs(x-a)<90&&y>b-105))continue
+  if((j>=20&&j<=26)||j===28||j===29||i%7===0||j%6===0)continue
+  if(y>145&&y<410&&(i%4>1||j%4>1))continue
+  add(x-10,y-10,20,20,1+((i>>1)*17+(j>>1)*31)%5)
+ }
+ sites.forEach(([x,y],z)=>{
+  for(let sign of [-1,1]){
+   const place=(offset,dy,w,h,k)=>add(x+sign*offset-(sign<0?w:0),y+dy,w,h,k,z)
+   place(39,-32,15,20,2+z)
+   place(10,-48,15,5,6)
+   place(15,-13,10,5,6)
+   place(28,14,15,5,6)
+   place(55,30,15,20,1+z)
+  }
+ })
+ // Cars occupy one by two cells. Keep the centre lanes clear.
+ sites.forEach(([x,y],z)=>{
+  for(const [a,b] of [[-20,532],[22,479],[25,417],[-62,y+4],[62,y+4]]){
+   add(x+a-2.5,b-5,5,10,7,z)
+  }
+ })
+ function ray(x,y,dx,dy,skipBarriers=false){
+  let i=Math.floor(x/5),j=Math.floor(y/5),a=dx<0?-1:1,b=dy<0?-1:1
+  const u=5/Math.abs(dx),v=5/Math.abs(dy)
+  let h=dx?(5*(i+(a>0))-x)/dx:Infinity,k=dy?(5*(j+(b>0))-y)/dy:Infinity
+  for(let n=0;n<W+H;n++){
+   let t,side
+   if(h<k){i+=a;t=h;h+=u;side=0}else{j+=b;t=k;k+=v;side=1}
+   const wall=cell(i,j)
+   if(wall&&(!skipBarriers||wall<6))return {t,wall,side,object:i>=0&&j>=0&&i<W&&j<H?objects[owners[j*W+i]-1]:null,tex:side?x+t*dx:y+t*dy}
+  }
+  return {t:2000,wall:1,side:0,tex:0}
+ }
+ function open(x,y){
+  for(const a of [-1,1])for(const b of [-1,1])if(solid(x+a,y+b))return false
+  return true
+ }
+ function clear(p,q){
+  const dx=q[0]-p[0],dy=q[1]-p[1]
+  if(!dx&&!dy)return open(...p)
+  for(const a of [-1,1])for(const b of [-1,1])if(ray(p[0]+a,p[1]+b,dx,dy).t<=1)return false
+  return open(...q)
+ }
+ // Traversable rubble has a separate vertical collision volume.
+ const piles=[]
+ function interval(o,x,y,dx,dy,limit){
+  if(!dx&&(x<o.x||x>o.x+o.w)||!dy&&(y<o.y||y>o.y+o.h))return null
+  let a=dx?(o.x-x)/dx:-Infinity,b=dx?(o.x+o.w-x)/dx:Infinity
+  let c=dy?(o.y-y)/dy:-Infinity,d=dy?(o.y+o.h-y)/dy:Infinity
+  const enter=Math.max(0,Math.min(a,b),Math.min(c,d)),exit=Math.min(limit,Math.max(a,b),Math.max(c,d))
+  return exit>enter?[enter,exit]:null
+ }
+ function floorAt([x,y]){
+  return piles.find(o=>x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)?.top||0
+ }
+ const eye=(p,low)=>floorAt(p)+(low?1.3:3)
+ function intercept(x,y,dx,dy,height,slope,limit){
+  let best=limit,object=null
+  for(const o of piles){
+   const section=interval(o,x,y,dx,dy,best)
+   if(!section)continue
+   const [a,b]=section
+   let t=a
+   if(height+slope*a>o.top){
+    if(slope>=0)continue
+    t=(o.top-height)/slope
+   }
+   if(t<b&&t<best){best=t;object=o}
+  }
+  return object?{t:best,object}:null
+ }
+ function screen(p,q,from,to){
+  return intercept(...p,q[0]-p[0],q[1]-p[1],from,to-from,1)
+ }
+ function travel(p,q){
+  let factor=1
+  for(const o of piles){
+   const span=interval(o,...p,q[0]-p[0],q[1]-p[1],1)
+   if(span)factor+=1.4*(span[1]-span[0])
+  }
+  return dist(p,q)*factor
+ }
+ function fraction(p,q,budget){
+  const length=dist(p,q)
+  if(length<=budget&&travel(p,q)<=budget)return 1
+  if(!piles.length||travel(p,q)===length)return budget/length
+  let a=0,b=1
+  for(let i=0;i<14;i++){
+   const k=(a+b)/2
+   if(travel(p,[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k])<=budget)a=k
+   else b=k
+  }
+  return a
+ }
+ const index=([x,y])=>Math.floor(x/5)+W*Math.floor(y/5)
+ const point=i=>[(i%W+.5)*5,(Math.floor(i/W)+.5)*5]
+ function free(p){
+  if(open(...p))return p.slice()
+  const at=index(p)
+  for(let n=1;n<40;n++)for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){
+   const q=point(at+j*W+i)
+   if(open(...q))return q
+  }
+  throw Error('No free cell')
+ }
+ const cost=new Float64Array(grid.length),parent=new Int32Array(grid.length)
+ function route(p,goal){
+  const q=free(goal)
+  if(clear(p,q)&&travel(p,q)<=dist(p,q)+.01)return [q]
+  const start=index(p),end=index(q),heap=[]
+  cost.fill(Infinity);cost[start]=0
+  function push(i,g){
+   const item=[i,g,g+Math.hypot(i%W-end%W,Math.floor(i/W)-Math.floor(end/W))]
+   let k=heap.length
+   while(k&&heap[(k-1)>>1][2]>item[2]){heap[k]=heap[(k-1)>>1];k=(k-1)>>1}
+   heap[k]=item
+  }
+  function pop(){
+   const first=heap[0],last=heap.pop()
+   if(heap.length){
+    let k=0
+    while(k*2+1<heap.length){
+     let a=k*2+1
+     if(a+1<heap.length&&heap[a+1][2]<heap[a][2])a++
+     if(heap[a][2]>=last[2])break
+     heap[k]=heap[a];k=a
+    }
+    heap[k]=last
+   }
+   return first
+  }
+  push(start,0)
+  while(heap.length){
+   const [i,g]=pop()
+   if(g>cost[i])continue
+   if(i===end){
+    let raw=[q]
+    for(let n=i;n!==start;n=parent[n])raw.push(point(n))
+    raw.push(point(start))
+    let out=[],a=p
+    while(raw.length){
+     let n=-1,via=0,last=a
+     for(let j=raw.length-1;j>=0;j--){
+      via+=travel(last,raw[j]);last=raw[j]
+      if(clear(a,last)&&travel(a,last)<=via+.01)n=j
+     }
+     if(n<0)return []
+     a=raw[n];out.push(a);raw.length=n
+    }
+    return out
+   }
+   const x=i%W,y=Math.floor(i/W)
+   for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+    if(cell(x+k,y+j)||cell(x+k,y)||cell(x,y+j))continue
+    const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(floorAt(point(n))?2.4:1)
+    if(l>=cost[n])continue
+    cost[n]=l;parent[n]=i;push(n,l)
+   }
+  }
+  return []
+ }
+ for(const o of objects){
+  if(o.z<0)continue
+  for(const sign of [-1,1])for(const axis of [0,1]){
+   const size=[o.w,o.h],mid=[o.x+o.w/2,o.y+o.h/2]
+   mid[axis]+=sign*(size[axis]/2+3)
+   for(const side of [-1,1]){
+    let peek=mid.slice();peek[1-axis]+=side*(size[1-axis]/2+3)
+    if(open(...mid)&&open(...peek)&&clear(mid,peek)&&(o.kind===7||dist(peek,sites[o.z])<66))
+     spots[o.z].push({hide:mid,peek,object:o})
+   }
+  }
+ }
+ let revision=0
+ function damage(o,time){
+  if(!o||objects[o.id]!==o||!o.hp)return false
+  o.hp--;o.stamp=time;changed.add(o);revision++
+  if(o.hp)return false
+  o.top=o.kind===7?2.1:o.kind===6?2.15:2.4
+  piles.push(o)
+  for(let j=o.y/5;j<(o.y+o.h)/5;j++)for(let i=o.x/5;i<(o.x+o.w)/5;i++){
+   const k=j*W+i
+   if(owners[k]===o.id+1){grid[k]=0;owners[k]=0}
+  }
+  return true
+ }
+ function snapshot(){return Array.from(changed,o=>({id:o.id,hp:o.hp,stamp:o.stamp}))}
+ return {piles,interval,intercept,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,dist,route,damage,snapshot,changed,get revision(){return revision}}
+}
+if(typeof module!=='undefined')module.exports=makeCity
+

@@ -1,0 +1,53 @@
+const assert=require('node:assert/strict')
+const createRoom=require('./server')
+async function test(){
+ const {server,key}=createRoom()
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+ try{
+  const url='http://127.0.0.1:'+server.address().port
+  const call=async data=>{
+   const response=await fetch(url+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,...data})})
+   assert.equal(response.status,200)
+   return response.json()
+  }
+  assert.ok((await call({join:true,key:'wrong'})).error)
+  const players=[]
+  for(let i=0;i<12;i++)players.push(await call({join:true}))
+  assert.equal(new Set(players.map(a=>a.slot)).size,12)
+  assert.equal((await call({join:true})).error,'Room full')
+  const [a,b]=players
+  const send=(p,...commands)=>call({id:p.id,round:p.round,commands})
+  const camera=p=>({type:'camera',id:p.slot})
+  assert.equal((await send(b,{type:'play'},camera(a))).state.body,null)
+  assert.equal((await send(a)).running,false)
+  const x=await send(a,{type:'play'},camera(a),{type:'prone'},{type:'weapon',index:1},{type:'fire',yaw:0,pitch:0},{type:'reload'})
+  assert.ok(x.running&&x.state.prone&&x.state.reload)
+  const y=await send(b,camera(b),{type:'move',dx:0,dy:-1,dt:.05},{type:'support',kind:'scan',point:[215,255]})
+  assert.equal(y.state.weapon,0)
+  assert.equal(y.state.loadouts[a.slot].pose,2)
+  assert.equal(y.state.bursts[0].shooter,a.slot)
+  assert.ok(y.state.pos[b.slot][1]<b.state.pos[b.slot][1])
+  assert.ok(!y.state.prone)
+  const z=await send(a)
+  assert.equal(z.state.stock.scan,1)
+  assert.deepEqual(z.state.pos[b.slot],y.state.pos[b.slot])
+  await new Promise(resolve=>setTimeout(resolve,1100))
+  const next=await send(b)
+  assert.ok(next.state.time>0)
+  assert.deepEqual(next.state.pos[a.slot],x.state.pos[a.slot])
+  assert.deepEqual(next.state.pos[b.slot],y.state.pos[b.slot])
+  await call({id:a.id,leave:true})
+  assert.equal((await send(b)).host,true)
+  const replacement=await call({join:true})
+  assert.equal(replacement.slot,a.slot)
+  assert.equal(replacement.state.body,null)
+  const restart=await send(b,{type:'reset'})
+  assert.equal(restart.state.time,0)
+  assert.equal(restart.running,false)
+  assert.equal(restart.state.stock.scan,2)
+  assert.equal(restart.state.body,null)
+  assert.equal((await send(a)).error,'Session expired')
+  console.log('OK: 12 LAN clients, shared world, individual controls, host transfer and restart')
+ }finally{server.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})

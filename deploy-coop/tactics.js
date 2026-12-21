@@ -1,0 +1,61 @@
+const stances=['Auto','Hold','Flank left','Flank right']
+const drills=['Standard','Ambush','Suppress','Bounding']
+const drillHelp=['','Wait for contact within 45 m or inside Priority. The unit opens fire together for 10 s.','Spend extra rounds to slow enemies and disrupt their aim.','Squadmates take turns firing and moving on contact. Plot a route or choose a flank.']
+const fireRules=['Fire at will','Close','Hold fire']
+function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[]){
+ const cursor={},stock={smoke:3,scan:2},scans=[]
+ function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=998&&p[1]>=2&&p[1]<=698}
+ function validOrder(c){
+  if(![0,1,2,3].includes(c.drill??0)||![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
+  if(c.via!=null&&(!Array.isArray(c.via)||c.via.length>4||!c.via.every(p=>valid(p)&&city.open(...p))))return false
+  return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&city.dist(c.anchor,sites[c.z])<=60)&&(c.focus==null||valid(c.focus))
+ }
+ function assign(orders,cmd,t){
+  for(const id of Object.keys(orders)){
+   if(!id.startsWith(cmd.id))continue
+   const o=orders[id]
+   if(cmd.drill){o.drill=cmd.drill;o.group=cmd.n}
+   o.mode=cmd.mode??0;o.fire=cmd.fire??0;o.via=structuredClone(cmd.via||[])
+   o.focus=cmd.focus?.slice();o.anchor=cmd.anchor?.slice();o.start=t+(cmd.delay||0)
+   if(id.length===3){cursor[id]=0;nav.forget(id)}
+  }
+ }
+ function support(c,r,t,body,orders){
+  const kind=c.kind,p=c.point
+  if(!['scan','smoke'].includes(kind)||!valid(p))return 'Invalid location'
+  if(!stock[kind])return 'Out of supplies'
+  if(kind==='scan'&&r.length>1)return 'Recon requires platoon command or higher'
+  if(r&&city.dist(sites[orders[r].z],p)>110&&!(body&&kind==='smoke'&&city.dist(pos[body],p)<=50))return 'Outside your sector'
+  const isSmoke=kind==='smoke'
+  stock[kind]--
+  ;(isSmoke?smoke:scans).push({p:p.slice(),radius:isSmoke?32:94,until:t+(isSmoke?14:18)})
+  record(r,isSmoke?'Smoke screen · 14 s':'Area recon · 18 s')
+  return 'Accepted'
+ }
+ function tick(t){
+  for(const arr of [smoke,scans])for(let i=arr.length-1;i>=0;i--)if(arr[i].until<=t)arr.splice(i,1)
+ }
+ function obscured(a,b){
+  if(!smoke.length)return false
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy
+  if(l<64)return false
+  return smoke.some(({p,radius})=>{
+   const f=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l))
+   return (p[0]-a[0]-dx*f)**2+(p[1]-a[1]-dy*f)**2<radius*radius
+  })
+ }
+ function scanned(p){return scans.some(s=>city.dist(p,s.p)<=s.radius)}
+ function stage(r,o,t){
+  if(o.start>t)return {wait:o.start-t}
+  if(!o.via?.length)return null
+  let i=cursor[r]||0
+  while(i<o.via.length&&city.dist(pos[r],o.via[i])<3)i++
+  cursor[r]=i
+  return i<o.via.length?{goal:o.via[i],number:i+1}:null
+ }
+ function view(allowed){
+  return {smoke,scans,stock,cursor:Object.fromEntries(Object.entries(cursor).filter(([id])=>allowed(id)))}
+ }
+ return {validOrder,assign,support,tick,obscured,scanned,stage,view,smoke}
+}
+if(typeof module!=='undefined')module.exports=tacticalLayer
