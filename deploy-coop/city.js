@@ -56,6 +56,23 @@ function makeCity(sites,balanced=false){
   }
   return {t:2000,wall:1,side:0,tex:0}
  }
+ // Pick the first visible surface under the centre of the game's camera.
+ function pickSurface([x,y],height,yaw,pitch){
+  if(!(pitch<0))return null
+  const dx=Math.cos(yaw),dy=Math.sin(yaw),drop=-Math.tan(pitch)
+  let t=height/drop
+  for(const o of objects){
+   if(!o.hp)continue
+   const span=interval(o,x,y,dx,dy,t)
+   if(!span)continue
+   const top=o.kind===7?3.2:o.kind===6?5:14+3*o.kind
+   const hit=Math.max(span[0],(height-top)/drop)
+   if(hit<span[1])t=hit
+  }
+  t=intercept(x,y,dx,dy,height,-drop,t)?.t??t
+  const u=x+t*dx,v=y+t*dy
+  return u>=0&&u<=1000&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
+ }
  function open(x,y){
   for(const a of [-1,1])for(const b of [-1,1])if(solid(x+a,y+b))return false
   return true
@@ -97,8 +114,50 @@ function makeCity(sites,balanced=false){
  function screen(p,q,from,to){
   return intercept(...p,q[0]-p[0],q[1]-p[1],from,to-from,1)
  }
+ // The map and navigation share the same piecewise-linear river bed.
+ const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411]]
+ const crossings=[205,480,770,355,645]
+ let broken=0,flood=false,bridges=0,terrainVersion=0,strips=[]
+ function riverAt(x){
+  const i=banks.findIndex(([u],i)=>i&&u>=x)
+  if(i<0)return banks.at(-1)[1]
+  const [a,b]=banks[i-1],[u,v]=banks[i]
+  return b+(x-a)*(v-b)/(u-a)
+ }
+ function built(i){return flood&&i>=0&&i<5&&(i<3||!!(bridges&(1<<(i-3))))}
+ function intact(i){return built(i)&&!(broken&(1<<i))}
+ function crossing(x){return crossings.some((u,i)=>intact(i)&&Math.abs(u-x)<15)}
+ function water([x,y]){return flood&&Math.abs(y-riverAt(x))<25&&!crossing(x)}
+ function setRiver(on,mask=0,damage=on?broken:0){
+  if(on===flood&&mask===bridges&&damage===broken)return
+  broken=damage
+  flood=on;bridges=mask;terrainVersion++;revision++
+  const edges=[...banks.map(p=>p[0]),...crossings.flatMap(x=>[x-15,x+15])].sort((a,b)=>a-b)
+  strips=[]
+  for(let i=1;i<edges.length;i++){
+   const x=edges[i-1],w=edges[i]-x
+   if(!w||crossing(x+w/2))continue
+   const y=riverAt(x)-25
+   strips.push({x,w,y,h:50,slope:(riverAt(x+w)-25-y)/w})
+  }
+ }
+ function riverShare([x,y],[u,v]){
+  if(!flood||Math.max(y,v)<387||Math.min(y,v)>531)return 0
+  if(x===u){
+   if(crossing(x))return 0
+   const a=riverAt(x)-25
+   return y===v?Number(y>a&&y<a+50):Math.max(0,Math.min(Math.max(y,v),a+50)-Math.max(Math.min(y,v),a))/Math.abs(v-y)
+  }
+  let sum=0
+  for(const s of strips){
+   if(s.x>=Math.max(x,u)||s.x+s.w<=Math.min(x,u))continue
+   const span=interval(s,x,y-s.slope*(x-s.x),u-x,v-y-s.slope*(u-x),1)
+   if(span)sum+=span[1]-span[0]
+  }
+  return sum
+ }
  function travel(p,q){
-  let factor=1
+  let factor=1+2*riverShare(p,q)
   for(const o of piles){
    const span=interval(o,...p,q[0]-p[0],q[1]-p[1],1)
    if(span)factor+=1.4*(span[1]-span[0])
@@ -108,7 +167,7 @@ function makeCity(sites,balanced=false){
  function fraction(p,q,budget){
   const length=dist(p,q)
   if(length<=budget&&travel(p,q)<=budget)return 1
-  if(!piles.length||travel(p,q)===length)return budget/length
+  if(!flood&&!piles.length||travel(p,q)===length)return budget/length
   let a=0,b=1
   for(let i=0;i<14;i++){
    const k=(a+b)/2
@@ -119,6 +178,23 @@ function makeCity(sites,balanced=false){
  }
  const index=([x,y])=>Math.floor(x/5)+W*Math.floor(y/5)
  const point=i=>[(i%W+.5)*5,(Math.floor(i/W)+.5)*5]
+ function nearby(p){
+  const clamp=(v,max)=>Math.min(max-3,Math.max(3,v))
+  const x=clamp(p[0],1000),y=clamp(p[1],700)
+  if(open(x,y))return [x,y]
+  // Search in map coordinates so a blocked edge cannot wrap to the opposite bank.
+  for(let n=1;n<40;n++){
+   let best=null,score=Infinity
+   for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
+    if(Math.max(Math.abs(i),Math.abs(j))!==n)continue
+    const a=clamp(x+i*5,1000),b=clamp(y+j*5,700)
+    const d=(x-a)**2+(y-b)**2
+    if(d<score&&open(a,b)){best=[a,b];score=d}
+   }
+   if(best)return best
+  }
+  return free([x,y])
+ }
  function free(p){
   if(open(...p))return p.slice()
   const at=index(p)
@@ -172,12 +248,17 @@ function makeCity(sites,balanced=false){
      if(n<0)return []
      a=raw[n];out.push(a);raw.length=n
     }
+    if(flood&&clear(p,q)){
+     let last=p,total=0
+     for(const step of out){total+=travel(last,step);last=step}
+     if(travel(p,q)<=total)return [q]
+    }
     return out
    }
    const x=i%W,y=Math.floor(i/W)
    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
     if(cell(x+k,y+j)||cell(x+k,y)||cell(x,y+j))continue
-    const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(floorAt(point(n))?2.4:1)
+    const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(1+(floorAt(point(n))?1.4:0)+(flood&&water(point(n))?2:0))
     if(l>=cost[n])continue
     cost[n]=l;parent[n]=i;push(n,l)
    }
@@ -210,7 +291,7 @@ function makeCity(sites,balanced=false){
   return true
  }
  function snapshot(){return Array.from(changed,o=>({id:o.id,hp:o.hp,stamp:o.stamp}))}
- return {piles,interval,intercept,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,dist,route,damage,snapshot,changed,get revision(){return revision}}
+ return {built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
 }
 if(typeof module!=='undefined')module.exports=makeCity
 

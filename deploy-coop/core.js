@@ -3,9 +3,13 @@ function drone(z,t){
  const [x,y]=sites[z]
  return [x+22*Math.sin(t*.23+z),y-66,8+Math.sin(t*.32)]
 }
+function bridgeName(i){return i<3?'BR '+(i+1):'Pontoon C'+(i-2)}
 function friendlyDrone(scan,t){
+ if(scan.alt)return [scan.p[0],scan.p[1],scan.alt]
  const a=(t-scan.until)*.42
- return [scan.p[0]+24*Math.cos(a),scan.p[1]+24*Math.sin(a),26+Math.sin(a)]
+ const f=t-Math.floor(t),p=scan.prev?scan.p.map((v,i)=>scan.prev[i]+(v-scan.prev[i])*f):scan.p
+ const radius=scan.kind==='medic'?9:24
+ return [p[0]+radius*Math.cos(a),p[1]+radius*Math.sin(a),26+Math.sin(a)]
 }
 function pulseIn(t){return (9-(t+4)%9)%9}
 function droneSees(city,obscured,air,p,pose){
@@ -21,11 +25,160 @@ const roles=[''], kids=r=>roles.filter(x=>x&&x.slice(0,-1)===r)
 for(let i of '012'){roles.push(i);for(let j of '01')roles.push(i+j,i+j+'0',i+j+'1')}
 function label(r){return !r?'Company commander':r.length===1?'Platoon '+names[r]+'':(r.length===2?'Squad ':'Soldier ')+[...r].map(i=>+i+1).join('.')}
 const troops=roles.filter(r=>r.length===3), copy=structuredClone, clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+const depots=[[355,382],[645,382]]
+function marchEstimate(o,s,city){
+ const id=Object.keys(s.pos).find(k=>k.startsWith(o.id)&&s.health[k])
+ if(!id)return null
+ let a=s.pos[id],metres=0,wet=0,seconds=o.delay||0
+ const visited=new Set()
+ for(const b of [...(o.via||[]),o.anchor||sites[o.z]]){
+  const path=city.route(a,b)
+  if(!path.length&&city.dist(a,b)>3)return null
+  let cost=0
+  for(const p of path){cost+=city.travel(a,p);wet+=city.riverShare(a,p)*city.dist(a,p);metres+=city.dist(a,p);a=p}
+  seconds+=Math.ceil(cost/[34,43,30][s.profile])
+  const i=depots.findIndex(p=>city.dist(p,b)<1)
+  if(i>=0&&!visited.has(i)&&s.stores[i].until<=s.time+seconds){seconds+=2;visited.add(i)}
+ }
+ return {metres:Math.round(metres),seconds,wet:Math.round(wet),bonus:4*visited.size}
+}
+function alignOrders(orders,s,city){
+ const timings=orders.map(o=>marchEstimate(o,s,city)?.seconds)
+ const target=Math.max(0,...timings.filter(Number.isFinite))
+ return orders.map((o,i)=>({...o,delay:(o.delay||0)+(timings[i]==null?0:target-timings[i])}))
+}
+function depotState(){
+ return depots.map(()=>({until:0,team:-1,progress:0,blocked:false}))
+}
+function updateDepots(states,teams,time){
+ states.forEach((d,i)=>{
+  if(d.until>time)return
+  const present=teams.map(t=>t.atDepot(i))
+  d.blocked=present.every(Boolean)&&present.length===2
+  const team=d.blocked?-1:present.findIndex(v=>v===2)
+  if(d.team!==team||team<0)d.progress=0
+  d.team=team
+  if(team<0||++d.progress<3)return
+  teams[team].collect(i)
+  d.until=time+40;d.progress=0;d.team=-1
+ })
+}
+// Both commanders receive district totals and their own team's status only.
+function chooseSupport(rows,bank){
+ const choices=[]
+ for(const row of rows){
+  const {z,ours,theirs,wounded,marked,occupied}=row
+  if(!ours&&!theirs)continue
+  const gap=theirs-ours
+  const add=(action,score,reason)=>choices.push({action,z,score,reason})
+  if(bank.arty&&gap>0&&theirs>=2&&!occupied&&!row.warning)
+   add('arty',70+gap*5,'District slipping')
+  if(bank.medic&&wounded)add('medic',50+12*wounded,'Wounded allies')
+  if(bank.jam&&marked)add('jam',60+10*marked,'Drone marks')
+  if(bank.scan&&theirs&&(!ours||theirs>=ours||row.unknown))
+   add('scan',30+Math.max(0,gap)*3,'Check district')
+ }
+ return choices.sort((a,b)=>b.score-a.score||a.z-b.z)[0]
+}
 function game(seed=28,coop=false,duel=null){
  const city=duel?.city||newCity(sites),ray=city.ray
  let time=0,player='',epoch=0,end='',log=[],inputs=[],pending=[],history=[],seq=0,profile=seed%3,charges=2,boost=-1,until=0
  let relief=null,body=null,crouched=false,manual=false,weapon=0,reload=0
  let lastRadio=null
+ let watch=-1
+ let supply=4,income=1,secure=[false,false,false]
+ const aid=[0,0,0],withdrawing=new Set()
+ const prices={smoke:3,scan:5,reserve:8,aid:5,bridge:3}
+ const stores=duel?.stores||depotState()
+ const storeTeam={
+  atDepot(i){
+   let present=0
+   for(const id of troops){
+    if(!battle.health[id]||city.dist(pos[id],depots[i])>18)continue
+    present=1
+    const order=plan.orders[id],p=order.via?.[tactics.cursor[id]||0]
+    if(control(id)||(!withdrawing.has(id)&&!(order.start>time)&&p&&city.dist(p,depots[i])<1))return 2
+   }
+   return present
+  },
+  collect(i){
+   const gain=Math.min(16-supply,4)
+   supply+=gain
+   record('','Cache '+(i+1)+' collected · +'+gain+' SP')
+  }
+ }
+ if(duel)duel.storeTeam=storeTeam
+ const plans=[]
+ let planNumber=0
+ const reserved=id=>plans.some(p=>p.orders.some(q=>q.id.startsWith(id)||id.startsWith(q.id)))
+ function release(p,reason){
+  plans.splice(plans.indexOf(p),1)
+  record('', 'Plan #'+p.n+' · '+reason)
+ }
+ function supersede(ids){
+  for(const p of [...plans])if(p.orders.some(q=>ids.some(id=>id.startsWith(q.id)||q.id.startsWith(id))))release(p,'Cancelled · unit reassigned')
+ }
+ function runPlan(p){
+  release(p,'Launch · '+letters[p.zone]+' '+p.when)
+  const result=operation('',{base:plan.v,orders:p.orders,sync:p.sync})
+  if(result!=='Accepted')record('','Plan #'+p.n+' · '+result)
+  return result
+ }
+ function logistics(held,ours=power,theirs=enemy){
+  for(const p of [...plans]){
+   const z=p.zone
+   if(!duel&&!hp[z]){release(p,'District lost');continue}
+   if(p.when!=='intercept'){
+    const match=p.when==='secure'?held[z]:ours[z]<theirs[z]
+    p.streak=match?p.streak+1:0
+   }
+  }
+  secure=held
+  income=1+held.filter(Boolean).length+Number(held[0]&&held[1])+Number(held[1]&&held[2])
+  if(time%15===0&&supply<16){
+   const gain=Math.min(16-supply,income)
+   supply+=gain
+   record('','Supply delivery +'+gain+' · '+supply+'/16')
+  }
+  for(const r of troops){
+   if(!battle.health[r]||battle.health[r]>=100||time-battle.hurt[r]<2)continue
+   if(sites.some((p,z)=>held[z]&&aid[z]>time&&city.dist(pos[r],p)<=38))
+    battle.health[r]=Math.min(100,battle.health[r]+10)
+  }
+  assessBridges(ours,theirs)
+  coordinate(ours,theirs)
+  if(!duel)coordinate(theirs,ours,true)
+ }
+ function respond(ours,theirs){
+  if(watch<0)return
+  if(!duel&&!hp[watch]){watch=-1;return}
+  if(charges&&time>=until&&theirs[watch]>ours[watch]){
+   const z=watch;watch=-1
+   command('',{type:'reserve',z})
+  }
+ }
+ function spend(r,c){
+  if(r!==''||typeof c.item!=='string'||!Object.hasOwn(prices,c.item))return 'Not authorized'
+  const cost=prices[c.item],z=c.z
+  if(supply<cost)return 'Not enough supply'
+  if(c.item==='bridge'){
+   if(!city.flood||![0,1].includes(z)||city.bridges&(1<<z))return 'Crossing unavailable'
+   city.setRiver(true,city.bridges|(1<<z))
+  }else if(c.item==='aid'){
+   if(!Number.isInteger(z)||!secure[z])return 'Secure the district first'
+   if(aid[z]>time)return 'Aid station already deployed'
+   aid[z]=time+30
+  }else if(c.item==='reserve'){
+   if(charges>=2)return 'Reserve full'
+   charges++
+  }else{
+   if(tactics.stock[c.item]>=(c.item==='scan'?2:3))return 'Stock full'
+   tactics.stock[c.item]++
+  }
+  supply-=cost
+  record('','Supply −'+cost+' · '+(c.item==='aid'?'Aid station · '+zones[z]:c.item==='bridge'?'Pontoon C'+(z+1):c.item+' +1'))
+  return 'Accepted'
+ }
  let prone=false,air=0,sprint=false,spot=null
  const energy=Object.fromEntries(troops.map(id=>[id,1]))
  const lift=()=>air>0?1.55*4*air*(.72-air)/(.72*.72):0
@@ -41,11 +194,13 @@ function game(seed=28,coop=false,duel=null){
  // Only the FPS controls are private. All seats share the same world and command plan.
  function saveSeat(){return {body,manual,weapon,mags,reload,prone,crouched,air,sprint}}
  function loadSeat(f){({body,manual,weapon,mags,reload,prone,crouched,air,sprint}=f)}
+ let seat='local'
  function withSeat(id,fn){
-  const outer=saveSeat()
+  const outer=saveSeat(),previousSeat=seat
+  seat=id
   if(!seats.has(id))seats.set(id,{...outer,mags:weapons.map(w=>w.size)})
   loadSeat(seats.get(id))
-  try{return fn()}finally{seats.set(id,saveSeat());loadSeat(outer)}
+  try{return fn()}finally{seats.set(id,saveSeat());loadSeat(outer);seat=previousSeat}
  }
  function eachSeat(fn){
   if(coop){for(const id of seats.keys())withSeat(id,fn)}
@@ -53,7 +208,7 @@ function game(seed=28,coop=false,duel=null){
  }
  function remote(id,c){
   if(!coop||!troops.includes(id))throw Error('Invalid seat')
-  if(c?.type==='leave'){seats.delete(id);return}
+  if(c?.type==='leave'){releaseFlight(id);seats.delete(id);return}
   if(c&&(['step','claim'].includes(c.type)||c.type==='camera'&&c.id!==null&&c.id!==id))return 'Not authorized'
   return withSeat(id,()=>c?send(0,c):view(0))
  }
@@ -70,10 +225,65 @@ function game(seed=28,coop=false,duel=null){
      ray(x,y,dx,dy).t>d&&!tactics.obscured([x,y],e.pos)&&!city.screen([x,y],e.pos,origin,h-.1)
    }).sort((a,b)=>city.dist([x,y],a.pos)-city.dist([x,y],b.pos))[0]
  }
+ function releaseFlight(owner=seat){
+  for(const d of tactics.scans)if(d.pilot===owner){
+   delete d.pilot;delete d.prev;opsVersion++
+  }
+ }
+ function flightOrder(c,d){
+  if(c.action==='spot'){
+   const allowed=id=>visible(player,id)
+   const target=battle.view(allowed,player?plan.orders[player].z:null,null).targets.find(e=>e.id===c.contact)
+   if(!target||city.dist(d.p,target.pos)>=245||tactics.obscured(d.p,target.pos))return 'Contact lost'
+   spot={p:target.pos.slice(),until:time+8,by:player,drone:d.id}
+   opsVersion++
+   record(player,'UAV contact · '+zones[target.z])
+   return 'Enemy spotted · 8 s'
+  }
+  const {unit:id,base,index,point}=c
+  let z=c.z
+  if(point!==undefined){
+   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<0||point[0]>1000||point[1]<0||point[1]>700)return 'Invalid location'
+   // District is only the strategic assignment. Preserve the actual click.
+   z=sites.reduce((best,p,i)=>city.dist(point,p)<city.dist(point,sites[best])?i:best,0)
+  }
+  if(!Number.isInteger(z)||!sites[z])return 'Invalid district'
+  if(c.action==='arty')return fieldOps(player,{action:'arty',point:point??sites[z]})
+  if(c.action!=='order'||typeof id!=='string'||id.length!==2||!roles.includes(id)||!id.startsWith(player))return 'Not authorized'
+  if(!Number.isInteger(index)||index<0||index>7)return 'Invalid order'
+  if(base!==plan.v)return 'Plan version conflict'
+  const current=plan.orders[id]
+  if(index===3)return apply({r:player,id,base,radio:3,fire:current.fire===2?0:2})
+  const mode=[1,1,3,0,1,0,2,1][index],drill=index===1?2:index===7?1:0
+  const home=index===4||index===5
+  const anchor=!home&&point?city.nearby(point):undefined
+  return command(player,{type:'order',id,z:home?current.z:z,mode,drill,base,fire:current.fire||0},false,anchor)
+ }
+ function controlFlight(c){
+  if(player.length>1)return 'Not authorized'
+  const d=tactics.scans.find(v=>v.id===c.id)
+  if(!d)return 'Flight ended'
+  if(c.type==='pilot'){
+   if(d.pilot&&d.pilot!==seat)return 'Drone in use'
+   releaseFlight()
+   body=null;stand();manual=false
+   d.pilot=seat;d.alt??=40;delete d.prev
+   opsVersion++
+   return 'OK'
+  }
+  if(d.pilot!==seat)return 'Not pilot'
+  if(c.type==='uavOrder')return flightOrder(c,d)
+  const {dx,dy,dz,dt}=c
+  if(![dx,dy,dz,dt].every(Number.isFinite)||dt<=0||dt>.1||Math.hypot(dx,dy)>1.001||Math.abs(dz)>1)return 'Invalid flight'
+  const limit=(v,min,max)=>Math.max(min,Math.min(max,v))
+  d.p=[limit(d.p[0]+dx*dt*55,2,998),limit(d.p[1]+dy*dt*55,2,698)]
+  d.alt=limit(d.alt+dz*dt*22,36,95)
+  return 'OK'
+ }
  function field(c){
   if(c.type==='camera'){
    if(c.id!==null&&(!troops.includes(c.id)||!c.id.startsWith(player)))return 'Not authorized'
-   body=c.id;stand();manual=false;return 'OK'
+   releaseFlight();body=c.id;stand();manual=false;return 'OK'
   }
   if(!body)return 'No soldier selected'
   if(!battle.health[body])return 'Down'
@@ -168,14 +378,213 @@ function game(seed=28,coop=false,duel=null){
   for(const id of displaced)if(typeof id==='string')record(id,label(id)+' changing cover')
   return true
  }
- const tactics=(typeof module==='undefined'?tacticalLayer:require('./tactics'))(city,sites,troops,pos,nav,record,duel?.smoke)
+ const tactics=(typeof module==='undefined'?tacticalLayer:require('./tactics'))(city,sites,troops,pos,nav,record,duel?.smoke,(p,t)=>{
+  const i=depots.findIndex(a=>city.dist(a,p)<1)
+  return i<0?null:stores[i].until<=t
+ })
  const isLow=id=>id===body&&manual?crouched:!!nav.info(id)?.low
  const battle=(typeof module==='undefined'?combat:require('./combat'))(seed,sites,troops,pos,ray,record,label,nav,impact,city,id=>control(id)?.crouched??null,tactics,r=>plan.orders[r],offset,()=>spot,id=>tags[id]>time,duel)
+ const engineers=['001','101','201'],jobs=[],events=duel?.events||[]
+ let autoRepair=false,artyReady=0,opsVersion=0
+ const director={enabled:true,reserve:4,next:0,last:null,crew:true}
+ const raiders={points:4,next:0,ready:0,flights:[]}
+ const brokenSince=Array(5).fill(null)
+ const hostileEffect=(kind,p)=>raiders.flights.some(d=>d.kind===kind&&city.dist(p,d.p)<=d.radius)
+ const redScan=p=>hostileEffect('scan',p)&&!tactics.jammed(p)
+ if(!duel)tactics.setBlock(p=>hostileEffect('jam',p))
+ function announce(action,z,reason){
+  director.last={action,z,reason,time}
+  record('','AI · '+action+' · '+zones[z]+' · '+reason)
+  opsVersion++
+ }
+ function coordinate(ours,theirs,red=false){
+  if(time<(duel?15:40)||time>=137||(!red&&!director.enabled))return
+  const desk=red?raiders:director
+  if(time<desk.next)return
+  const flights=red?raiders.flights:tactics.scans
+  const available=kind=>!flights.some(d=>d.kind===kind)
+  const funds=red?raiders.points:supply-director.reserve
+  const friendly=red?battle.raiders().filter(e=>e.life).map(e=>({p:e.pos,hp:e.life*20})):
+   troops.filter(id=>battle.health[id]).map(id=>({p:pos[id],hp:battle.health[id],id}))
+  const rows=[]
+  for(const [z,center] of sites.entries()){
+   if(!duel&&!hp[z])continue
+   const local=friendly.filter(a=>city.dist(a.p,center)<=94)
+   const injured=local.filter(a=>a.hp<=65).sort((a,b)=>a.hp-b.hp)
+   const marks=local.filter(a=>red?tactics.scanned(a.p):duel?duel.other.scanned(a.p):tags[a.id]>time)
+   rows.push({z,ours:ours[z],theirs:theirs[z],wounded:injured.length,marked:marks.length,
+    woundedUnit:injured[0],signal:marks[0],occupied:local.some(a=>city.dist(a.p,center)<=32),
+    warning:events.some(a=>a.due>=time&&city.dist(a.p,center)<32),
+    unknown:!local.length||local.every(a=>a.hp<50)})
+  }
+  const pick=chooseSupport(rows,{
+   arty:funds>=4&&time>=(red?raiders.ready:artyReady),
+   medic:funds>=3&&available('medic'),jam:funds>=3&&available('jam'),
+   scan:available('scan')&&(red?funds>=5:tactics.stock.scan>1||funds>=5)
+  })
+  if(!pick)return
+  const {action,z,reason}=pick,row=rows.find(a=>a.z===z)
+  const unit=action==='medic'?row.woundedUnit:action==='jam'?row.signal:null
+  const point=unit?unit.p.slice():sites[z].slice()
+  if(red){
+   raiders.points-=action==='scan'?5:action==='arty'?4:3
+   if(action==='arty'){
+    events.push({p:point,side:1,due:time+4,ai:true})
+    raiders.ready=time+25
+    record('','Incoming artillery · '+zones[z]+' · 4s')
+   }else{
+    flights.push({p:point,kind:action,until:time+18,radius:action==='scan'?94:action==='jam'?74:36})
+    record('','Hostile '+action+' drone · '+zones[z])
+   }
+  }else{
+   if(action==='scan'){
+    if(tactics.stock.scan<=1&&spend('',{item:'scan'})!=='Accepted')return
+    if(tactics.support({kind:'scan',point},'',time,body,plan.orders)!=='Accepted')return
+   }else if(fieldOps('',{action,point})!=='Accepted')return
+   if(action!=='arty'){
+    const d=flights.at(-1)
+    d.ai=true
+    if(unit)d.follow=unit.id
+   }else events.at(-1).ai=true
+   announce(action,z,reason)
+  }
+  desk.next=time+8
+ }
+ function raiderTick(){
+  if(duel)return
+  if(time%15===0)raiders.points=Math.min(16,raiders.points+4)
+  raiders.flights=raiders.flights.filter(d=>d.until>time)
+  for(const e of battle.raiders()){
+   if(e.life&&time%3===0&&hostileEffect('medic',e.pos))e.life=Math.min(5,e.life+1)
+   if(!e.job)continue
+   const j=e.job
+   if(!e.life||city.intact(j.i)||!hp[e.z]){delete e.job;continue}
+   j.progress=city.dist(e.pos,j.goal)<9?j.progress+1:0
+   if(j.progress>=5){
+    city.setRiver(true,city.bridges,city.broken&~(1<<j.i))
+    record('','Enemy engineer restored '+bridgeName(j.i))
+    delete e.job
+   }
+  }
+ }
+ function assessBridges(ours,theirs){
+  if(!city.flood)return
+  for(let i=0;i<5;i++){
+   if(!(city.broken&(1<<i))){brokenSince[i]=null;continue}
+   brokenSince[i]??=time
+   if(time-brokenSince[i]<5||events.some(a=>a.due>=time&&city.dist(a.p,[city.crossings[i],city.riverAt(city.crossings[i])])<=32))continue
+   const x=city.crossings[i],y=city.riverAt(x)
+   const z=i<3?i:ours[i-3]-theirs[i-3]<=ours[i-2]-theirs[i-2]?i-3:i-2
+   const crossing=troops.some(id=>battle.health[id]&&Math.abs(pos[id][0]-x)<140&&pos[id][1]>y&&sites[plan.orders[id].z][1]<y)
+   if(!duel&&battle.raiders().some(e=>e.life&&e.job?.i===i))continue
+   if(director.enabled&&director.crew&&!autoRepair&&!jobs.length&&(crossing||theirs[z]>=ours[z]&&theirs[z]>0)){
+    if(dispatch(i,true)==='Accepted')announce('repair',z,bridgeName(i))
+   }
+   if(duel||time<20||time%40>=10&&time%40<20||jobs.some(j=>j.i===i))continue
+   const units=battle.raiders()
+   if(units.some(e=>e.job)||!hp[z]||theirs[z]<2)continue
+   const goal=city.free([x,y-31])
+   const actor=units.filter(e=>e.life>=3&&e.z===z).sort((a,b)=>city.dist(a.pos,goal)-city.dist(b.pos,goal))[0]
+   if(actor){actor.job={i,goal,progress:0};record('','Enemy repair team · '+bridgeName(i))}
+  }
+ }
+ function dispatch(i,automatic=false){
+  if(!Number.isInteger(i)||!city.built(i)||city.intact(i))return 'No damage'
+  if(jobs.some(j=>j.i===i))return 'Repair underway'
+  const x=city.crossings[i],y=city.riverAt(x)
+  let best=null
+  for(const id of engineers){
+   if(automatic&&(reserved(id)||plan.orders[id].start>time||withdrawing.has(id)))continue
+   if(battle.health[id]<=35||control(id)||jobs.some(j=>j.id===id)||body===id||seats.get(id)?.body)continue
+   for(const dir of [-1,1]){
+    const goal=city.free([x,y+dir*31]),path=city.route(pos[id],goal)
+    if(!path.length)continue
+    let cost=0,last=pos[id]
+    for(const p of path){cost+=city.travel(last,p);last=p}
+    if(!best||best.cost>cost)best={id,i,goal,cost,progress:0}
+   }
+  }
+  if(!best)return 'No engineer available'
+  jobs.push(best);opsVersion++
+  record('',label(best.id)+' · Engineer → '+bridgeName(i))
+  return 'Accepted'
+ }
+ function fieldOps(r,c){
+  if(r)return 'Not authorized'
+  if(c.action==='director'){
+   if(typeof c.on!=='boolean'||![0,4,8].includes(c.reserve))return 'Invalid support policy'
+   director.enabled=c.on;director.reserve=c.reserve;opsVersion++
+   record('',c.on?'AI support · keep '+c.reserve+' SP':'Manual support')
+   return 'Accepted'
+  }
+  if(c.action==='crew'&&city.flood){director.crew=!director.crew;autoRepair=false;opsVersion++;return 'Accepted'}
+  if(c.action==='repair')return dispatch(c.i)
+  if(c.action==='auto'&&city.flood&&typeof c.on==='boolean'){director.crew=false;autoRepair=c.on;opsVersion++;return 'Accepted'}
+  if(c.action==='cancel'){
+   const k=jobs.findIndex(j=>j.i===c.i)
+   if(k<0)return 'No active job'
+   jobs.splice(k,1);director.crew=false;autoRepair=false;opsVersion++;return 'Accepted'
+  }
+  const p=c.point
+  if(['arty','medic','jam','move'].includes(c.action)&&(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>1000||p[1]<0||p[1]>700))return 'Invalid location'
+  if(c.action==='arty'){
+   if(artyReady>time)return 'Artillery cooling down'
+   if(supply<4)return 'Not enough supply'
+   supply-=4;artyReady=time+25
+   events.push({p:p.slice(),due:time+4,side:duel?.side||0})
+   record('','Artillery · 4s');opsVersion++;return 'Accepted'
+  }
+  if(['medic','jam'].includes(c.action)){
+   if(supply<3)return 'Not enough supply'
+   if(tactics.scans.some(d=>d.kind===c.action))return 'Drone already active'
+   supply-=3;tactics.launch(c.action,p,time);opsVersion++
+   record('',c.action==='medic'?'Medical drone launched':'Jammer launched')
+   return 'Accepted'
+  }
+  const d=tactics.scans.find(a=>a.id===c.id)
+  if(!d)return 'No active drone'
+  if(d.pilot)return 'Drone in use'
+  if(c.action==='move'){d.to=p.slice();delete d.follow}
+  else if(c.action==='follow'&&troops.includes(c.unit)&&battle.health[c.unit]){
+   d.follow=c.unit;delete d.to
+  }else if(c.action==='recall')tactics.scans.splice(tactics.scans.indexOf(d),1)
+  else return 'Invalid drone command'
+  d.ai=false
+  opsVersion++;return 'Accepted'
+ }
+ function resolveSupport(t){
+  for(const a of events){
+   if(a.due!==t||duel&&a.side!==duel.side)continue
+   battle.areaEvent(a.p,t,!a.ai)
+   for(const [i,x] of city.crossings.entries()){
+    if(!city.intact(i)||city.dist(a.p,[x,city.riverAt(x)])>32)continue
+    city.setRiver(true,city.bridges,city.broken|(1<<i))
+    record('',bridgeName(i)+' destroyed')
+   }
+  }
+  for(let i=events.length-1;i>=0;i--)if(events[i].due+2<=t)events.splice(i,1)
+ }
+ function workCrews(){
+  for(const j of [...jobs]){
+   const {i,id,goal}=j
+   if(city.intact(i)||!battle.health[id]||control(id)||body===id||seats.get(id)?.body||withdrawing.has(id)){
+    jobs.splice(jobs.indexOf(j),1);opsVersion++;continue
+   }
+   j.progress=city.dist(pos[id],goal)<9?j.progress+1:0
+   if(j.progress>=5){
+    city.setRiver(true,city.bridges,city.broken&~(1<<i))
+    jobs.splice(jobs.indexOf(j),1);record('',bridgeName(i)+' restored');opsVersion++
+   }
+  }
+  if(autoRepair)for(let i=0;i<5;i++)if(city.broken&(1<<i))dispatch(i)
+ }
  function sweep(){
   for(const r of troops){
    const f=control(r),pose=f?(f.prone?2:+f.crouched):battle.posture(r)
    const z=plan.orders[r].z
+   if(tactics.jammed(pos[r])){delete tags[r];continue}
    if(tags[r]&&(!battle.health[r]||tags[r]<=time||pose===2||tactics.obscured(drone(sourceZone[r],time),pos[r])))delete tags[r]
+   if(redScan(pos[r])){tags[r]=time+2;sourceZone[r]=z}
    if(time<23||pulseIn(time)||!battle.health[r]||!enemy[z]||down[z]>time)continue
    if(droneSees(city,tactics.obscured,drone(z,time),pos[r],pose)){
     tags[r]=time+3;sourceZone[r]=z
@@ -233,6 +642,7 @@ function game(seed=28,coop=false,duel=null){
  function apply(q){
   if(q.base!==plan.v)return finish(q,'Plan version conflict')
   const o=copy(plan.orders)
+  if(q.radio!==3&&q.slot==null)supersede(q.recall?[q.id,q.recall]:[q.id])
   if(q.recall){
    deploy(q.recall,plan.orders[q.recall[0]].z,o,plan.profile)
    record(q.recall,label(q.recall)+' returning to platoon')
@@ -259,7 +669,73 @@ function game(seed=28,coop=false,duel=null){
   for(const a of [...pending])finish(a,'Plan version conflict')
   return 'Accepted'
  }
- function command(r,c,rotation=false){
+ // Validate every order before mutating navigation or publishing the new plan.
+ function operation(r,c){
+  if(r.length>1)return 'Not authorized'
+  if(c.base!==plan.v)return 'Plan version conflict'
+  if(!Array.isArray(c.orders)||!c.orders.length||c.orders.length>6)return 'Invalid operation'
+  const ids=[],batch=[]
+  for(const q of c.orders){
+   if(!q||!roles.includes(q.id)||!q.id||q.id.length>2||!q.id.startsWith(r)||q.slot!=null)return 'Not authorized'
+   if(!Number.isInteger(q.z)||!sites[q.z]||!tactics.validOrder(q))return 'Check route and position'
+   if(r&&(q.z!==plan.orders[r].z||q.via?.some(p=>city.dist(p,sites[q.z])>120)))return 'Outside your sector'
+   if(ids.some(id=>id.startsWith(q.id)||q.id.startsWith(id)))return 'Overlapping units'
+   ids.push(q.id)
+   const {id,z,mode,fire,drill,delay,anchor,via,focus,rally}=q
+   batch.push({id,z,mode,fire,drill,delay,anchor,via,focus,rally})
+  }
+  if(c.when!=null){
+   if(r)return 'Not authorized'
+   const {when,zone}=c
+   if(!Number.isInteger(zone)||!sites[zone]||!duel&&!hp[zone]||
+      !['secure','pressure','intercept'].includes(when)||when==='intercept'&&(duel||time>=100))return 'Invalid trigger'
+   if(ids.some(reserved))return 'Unit already committed'
+   plans.push({n:++planNumber,when,zone,sync:c.sync===true,orders:copy(batch),streak:0})
+   record('','Plan #'+planNumber+' armed · '+letters[zone]+' '+when)
+   return 'Armed'
+  }
+  if(c.sync===true&&batch.length>1){
+   const timed=alignOrders(batch,{pos,health:battle.health,profile:plan.profile,stores,time},city)
+   batch.forEach((q,i)=>q.delay=timed[i].delay)
+  }
+  supersede(ids)
+  const o=copy(plan.orders)
+  for(const q of batch){
+   q.n=++seq
+   if(relief?.startsWith(q.id))relief=null
+   deploy(q.id,q.z,o,plan.profile)
+   tactics.assign(o,q,time)
+  }
+  activate(r,o,'Operation · '+batch.map(q=>label(q.id)+' → '+letters[q.z]+(q.delay?' +'+q.delay+'s':'')).join(' / '))
+  for(const request of [...pending])finish(request,'Plan version conflict')
+  return 'Accepted'
+ }
+ function command(r,c,rotation=false,flightAnchor){
+  if(c.type==='contingency'){
+   if(r)return 'Not authorized'
+   const p=plans.find(p=>p.n===c.n)
+   if(!p)return 'Plan no longer active'
+   if(c.action==='launch')return runPlan(p)
+   if(c.action!=='cancel')return 'Invalid action'
+   release(p,'Cancelled')
+   return 'Accepted'
+  }
+  if(c.type==='operation')return operation(r,c)
+  if(c.type==='watch'){
+   if(r!=='')return 'Not authorized'
+   if(!Number.isInteger(c.z)||c.z< -1||c.z>2||!duel&&c.z>=0&&!hp[c.z])return 'Unavailable'
+   watch=c.z
+   record('',watch<0?'Reserve on manual':'Auto reserve · '+zones[watch])
+   return 'Accepted'
+  }
+  if(c.type==='river'){
+   if(r||time||city.bridges||typeof c.on!=='boolean')return 'Map locked'
+   city.setRiver(c.on)
+   record('',c.on?'High water · crossings active':'Low water · free movement')
+   return 'Accepted'
+  }
+  if(c.type==='fieldOps')return fieldOps(r,c)
+  if(c.type==='supply')return spend(r,c)
   if(c.type==='support')return tactics.support(c,r,time,body,plan.orders)
   if(c.type==='decide'){
    const q=pending.find(q=>q.n===c.n)
@@ -276,6 +752,7 @@ function game(seed=28,coop=false,duel=null){
   if(!Number.isInteger(z)||z<0||z>2)return 'Unknown district'
   if(c.type==='reserve'){
    if(r!==''||!charges||time<until||hp[z]<=0)return 'Reserve unavailable'
+   if(watch===z)watch=-1
    charges--;boost=z;until=time+24;record('','Reserve → '+zones[z]);return 'Accepted'
   }
   if(c.type!=='order'||!id||!roles.includes(id)||!id.startsWith(r))return 'Not authorized'
@@ -291,7 +768,7 @@ function game(seed=28,coop=false,duel=null){
    else if(r.length===3&&slot===5)owner=r.slice(0,2)
   }else if(r&&z!==plan.orders[r].z)owner=''
   else if(r===id&&r.length>1&&z!==plan.orders[id.slice(0,-1)].z)owner=r.slice(0,-1)
-  const q={n:++seq,r,id,z,slot,via:copy(c.via),anchor:copy(c.anchor),focus:copy(c.focus),mode:c.mode,drill:c.drill,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
+  const q={n:++seq,r,id,z,slot,rally:copy(c.rally),via:copy(c.via),anchor:flightAnchor??copy(c.anchor),focus:copy(c.focus),mode:c.mode,drill:c.drill,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
   if(owner===r)return apply(q)
   if(pending.some(a=>a.id===id))return 'Request pending'
   pending.push(q);record(r,label(id)+' requests '+zones[z],owner);return 'Pending approval'
@@ -306,6 +783,20 @@ function game(seed=28,coop=false,duel=null){
  function tick(){
   nav.finishStep()
   time++;tactics.tick(time)
+  if(!duel)resolveSupport(time)
+  raiderTick()
+  for(const d of tactics.scans){
+   if(d.follow&&!battle.health[d.follow])delete d.follow
+   if(d.kind==='medic')for(const id of troops)if(battle.health[id]&&city.dist(pos[id],d.p)<=d.radius)
+    battle.health[id]=Math.min(100,battle.health[id]+6)
+  }
+  for(const p of [...plans]){
+   if(p.streak>=3)runPlan(p)
+   else if(p.when==='intercept'){
+    if(time>=100)release(p,'No waves remaining')
+    else if(time%40>=10&&time%40<20&&target(Math.floor(time/40))===p.zone)runPlan(p)
+   }
+  }
   if(spot&&spot.until<=time)spot=null
   const active=new Set(coop?[...seats.values()].map(f=>f.body).filter(Boolean):body?[body]:[])
   for(const id of troops)if(!active.has(id))energy[id]=Math.min(1,energy[id]+.115)
@@ -318,7 +809,7 @@ function game(seed=28,coop=false,duel=null){
   if(!duel&&[10,50,90].includes(time)){
    const a=target((time-10)/40),d=(a+1)%3
    record('','Intercept · 10 s until attack on '+zones[a]+'')
-   const candidates=kids(String(d)).filter(id=>id!==player&&plan.orders[id].z!==a)
+   const candidates=kids(String(d)).filter(id=>id!==player&&!reserved(id)&&!(plan.orders[id].start>=time)&&plan.orders[id].z!==a)
    const id=candidates.sort((x,y)=>plan.profile===2?x.localeCompare(y):y.localeCompare(x))[0]
    if(id)bot(id,{type:'order',id,z:a,base:plan.v},true)
   }
@@ -327,7 +818,18 @@ function game(seed=28,coop=false,duel=null){
    else if(time-q.t>=2)bot(q.owner,{type:'decide',n:q.n,ok:hp[q.z]>0})
   }
   battle.recover(time);if(!duel)sweep()
-  battle.advance(time,z,donor,active,hp)
+  const busy=new Set(active)
+  for(const r of troops){
+   const q=plan.orders[r],life=battle.health[r]
+   if(!q.rally||!life||life>=75||control(r)||q.start>time)withdrawing.delete(r)
+   else if(life<=35&&!withdrawing.has(r)){
+    withdrawing.add(r);nav.forget(r);record(r,label(r)+' falling back')
+   }
+   if(withdrawing.has(r))busy.add(r)
+  }
+  workCrews()
+  for(const j of jobs)busy.add(j.id)
+  battle.advance(time,z,donor,busy,hp)
   eachSeat(()=>{if(body&&!battle.health[body]){manual=false;stand();energy[body]=1}})
   power.fill(0)
   for(let r of troops){
@@ -337,29 +839,37 @@ function game(seed=28,coop=false,duel=null){
    const x=sites[z][0]+(duel?(slot-1.5)*17*facing:Math.cos(a)*44)
    const y=sites[z][1]+(duel?facing*(21+12*(slot%2)):Math.sin(a)*44)
    const p=pos[r],center=sites[z]
+   const job=jobs.find(j=>j.id===r)
+   const order=plan.orders[r],phase=job?null:tactics.stage(r,order,time)
    if(!control(r)){
-    const order=plan.orders[r],phase=tactics.stage(r,order,time)
     const threat=battle.contacts.get(r)||battle.nearest(p,z),gear=active.has(r)?null:battle.profile(r)
     const close=threat&&city.dist(p,center)<94
     const pace=[34,43,30][plan.profile]
-    if(gear?.task?.role==='cover'&&gear.task.action==='bound'){
+    if(job){
+     nav.move(r,p,job.goal,z,time,pace,null,false,1,battle.hurt[r])
+    }else if(withdrawing.has(r)){
+     const point=city.free([order.rally[0]+(+r[2]*2-1)*3,order.rally[1]+(+r[1]*2-1)*3])
+     nav.move(r,p,point,z,time,15,null,false,1,battle.hurt[r])
+    }else if(gear?.task?.role==='cover'&&gear.task.action==='bound'){
      nav.hold(r,p)
     }else if(phase){
      nav.move(r,p,phase.goal||p.slice(),z,time,phase.wait?0:pace,null,false,1,battle.hurt[r])
     }else if(order.mode===1){
      const point=order.post||order.anchor||center
      const offset=order.post||order.anchor?(+r[2]*2-1)*4:Math.cos(a)*25
-     const line=city.free([point[0]+offset*facing,point[1]+facing*(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
+     const line=(order.anchor?city.nearby:city.free)([point[0]+offset*facing,point[1]+facing*(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
      nav.move(r,p,line,z,time,close?9:pace,threat,false,1,battle.hurt[r],true,1,gear)
     }else if(order.mode>=2){
      const sign=order.mode===2?-1:1
-     nav.move(r,p,[center[0]+facing*sign*35,center[1]+facing*(slot-1.5)*9],z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
+     const flank=order.anchor||center
+     nav.move(r,p,city.nearby([flank[0]+facing*sign*35,flank[1]+facing*(slot-1.5)*9]),z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
     }else nav.move(r,p,[x,y],z,time,close?9:pace,threat,
       r[2]==='1'&&(r[1]==='1'||plan.profile===1),r[1]==='0'?-1:1,battle.hurt[r],true,0,gear)
    }
    if(city.dist(p,center)<=65)power[z]++
   }
   if(duel)return
+  if(watch>=0)respond(power,sites.map((_,i)=>Math.max(0,battle.strength(i)-(time<down[i]?2:0))))
   if(time<until)power[boost]+=2
   for(let i=0;i<3;i++){
    enemy[i]=battle.strength(i)
@@ -369,6 +879,8 @@ function game(seed=28,coop=false,duel=null){
    hp[i]=Math.max(0,Math.min(100,hp[i]+(diff<0?diff*.93:diff*[.9,.45,1.3][plan.profile])))
    if(!hp[i])record('','District lost '+zones[i]+'')
   }
+  updateDepots(stores,[storeTeam],time)
+  logistics(hp.map((life,i)=>life>0&&power[i]>enemy[i]&&power[i]>(time<until&&boost===i?2:0)))
   if(hp.filter(Boolean).length<2)end='Defenses breached'
   else if(time>=140)end=hp.every(Boolean)?'All districts held':'Line held'
   if(end)record('',end)
@@ -381,14 +893,15 @@ function game(seed=28,coop=false,duel=null){
   // The recorded fraction puts replayed shots and manual takeovers at the displayed position.
   if(c.type!=='step')sample(c.fraction)
   if(!coop)inputs.push([token,copy(c)])
+  if(c.type==='pilot'||c.type==='fly'||c.type==='uavOrder')return controlFlight(c)
   if(['camera','prone','jump','spot','crouch','move','auto','fire','reload','weapon'].includes(c.type))return field(c)
   if(c.type==='radio')return radio(c)
   if(c.type==='step'){tick();sample(c.fraction);return}
   if(c.type==='claim'&&roles.includes(c.id)){
-   body=null;stand();manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
+   releaseFlight();body=null;stand();manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
   }
   const result=command(player,c)
-  if(!['Accepted','Pending approval'].includes(result))record(player,result)
+  if(!['Accepted','Armed','Pending approval'].includes(result))record(player,result)
   return result
  }
  function view(token){
@@ -399,6 +912,19 @@ function game(seed=28,coop=false,duel=null){
   const comms=body?battle.squadReport(body,time):null
   if(comms&&lastRadio?.id===body.slice(0,2)&&lastRadio.version===plan.v)comms.order=lastRadio
   const snapshot=copy({tags:filter(tags),comms,...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,prone,air,lift:lift(),sprint,energy:energy[body]??1,spot:spot&&allowed(spot.by)?spot:null,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
+  snapshot.pilot=tactics.scans.find(d=>d.pilot===seat)?.id??null
+  snapshot.broken=city.broken;snapshot.events=copy(events);snapshot.opsVersion=opsVersion
+  snapshot.engineers=engineers.filter(allowed);snapshot.jobs=copy(jobs.filter(j=>allowed(j.id)))
+  snapshot.hostileFlights=copy(raiders.flights.filter(d=>troops.some(id=>allowed(id)&&battle.health[id]&&city.dist(pos[id],d.p)<=125)))
+  if(!player)snapshot.director=copy(director)
+  if(!player){snapshot.artyReady=artyReady;snapshot.autoRepair=autoRepair}
+  snapshot.flood=city.flood;snapshot.bridges=city.bridges
+  snapshot.stores=stores.map(d=>({until:d.until,progress:d.team===(duel?.side??0)?d.progress:0,blocked:d.blocked}))
+  snapshot.withdraw=[...withdrawing].filter(id=>allowed(id)&&battle.health[id])
+  snapshot.aid=intel(aid);snapshot.secure=intel(secure)
+  if(!player)snapshot.watch=watch
+  if(!player)snapshot.plans=copy(plans)
+  if(!player)snapshot.supply={points:supply,income,prices}
   if(coop)for(const [id,f] of seats)if(f.body){
    const gear=snapshot.loadouts[id]
    Object.assign(gear,{weapon:f.weapon,ammo:f.mags[f.weapon],reloading:f.reload>time,human:true})
@@ -408,6 +934,12 @@ function game(seed=28,coop=false,duel=null){
   return snapshot
  }
  if(duel){
+  duel.resolveSupport=resolveSupport
+  duel.scanned=tactics.scanned
+  duel.jammed=tactics.jammed
+  tactics.setBlock(p=>duel.other.jammed(p))
+  duel.respond=respond
+  duel.logistics=logistics
   duel.destroy=o=>nav.destroy(o)
   duel.reserve=z=>time<until&&boost===z?2:0
   duel.shots=()=>battle.shots()
@@ -433,6 +965,6 @@ function game(seed=28,coop=false,duel=null){
  }
  return {remote,send,view,sample,city,obscured:tactics.obscured,archive:()=>player===''?copy({seed,inputs,history,log}):null}
 }
-if(typeof module!=='undefined')module.exports={weapons,game,roles,drone,droneSees,pulseIn,friendlyDrone,city,sites}
+if(typeof module!=='undefined')module.exports={chooseSupport,depots,depotState,updateDepots,weapons,game,roles,drone,droneSees,pulseIn,friendlyDrone,city,sites}
 
 

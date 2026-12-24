@@ -146,8 +146,8 @@ function maneuver(city,sites){
    if(m.spot)claimed.delete(String(m.spot.hide))
    m.engaged=false;m.spot=null;m.via=null
   }
-  if(!m.goal||dist(m.goal,goal)>.01||m.path.length&&!clear(p,m.path[0])||!m.path.length&&dist(p,m.end)>.01){
-   m.goal=goal.slice();m.end=free(goal);m.path=route(p,m.end)
+  if(m.terrainVersion!==city.terrainVersion||!m.goal||dist(m.goal,goal)>.01||m.path.length&&!clear(p,m.path[0])||!m.path.length&&dist(p,m.end)>.01){
+   m.terrainVersion=city.terrainVersion;m.goal=goal.slice();m.end=free(goal);m.path=route(p,m.end)
   }
   m.walk=[p.slice()]
   let budget=canMove||m.relocate?speed:0

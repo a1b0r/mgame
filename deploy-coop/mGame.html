@@ -64,10 +64,69 @@ main:has(.live) aside,main:has(.live) footer,#field.live #brief{display:none}
 @media(max-width:760px){main:has(.live){height:calc(100dvh - 56px)}}
 @media(max-width:650px){body:has(.live) .title,body:has(.live) #speed,body:has(.live) #restart{display:none}}
 @media(max-width:900px){body:has(.live) .title,body:has(.live) #phase,body:has(.live) .logo{display:none}}@media(max-width:570px){body:has(.live) #sound{display:none}}
+aside .strategyTabs button{margin:0}
+aside .spMeter{height:6px;border-radius:4px;background:#0a1419;overflow:hidden}
+.spMeter div{height:100%;background:#c8f86d}
+aside .ops{background:#292c28;border-left:3px solid #ffb747}
+.ops .row button{font-size:12px;padding:8px}
+@container(max-width:720px){#dock button{padding:7px 4px;font-size:12px}#dock{gap:3px;flex-wrap:wrap;width:max-content;max-width:92%;justify-content:center}}
+.cache{font:700 11px Consolas,monospace;padding:5px 7px;background:#103d3c;color:#b9ffeb;border:1px solid #a7fce6;white-space:nowrap;box-shadow:0 2px 6px #122c3155}
+.cache:hover{background:#17625b}
+.forecast{background:#142126;border:1px solid #435350;border-radius:6px;margin:9px 0;padding:9px}
+.forecast .pick{margin-top:7px;justify-content:space-between;font:12px Consolas,monospace}
+.forecast p{margin:6px 0 0;font-size:12px}
+#gridRead{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:#14272def;color:#f1fae8;font:12px Consolas,monospace;text-align:center;padding:6px 10px;border-radius:5px;pointer-events:none}
+#ruler{border:solid #c7e9d3;border-width:0 2px 2px;margin:3px auto 0;font-size:10px}
+#field.live #gridRead{display:none}
+@container(max-width:680px){#gridRead{display:none}}
+@media(max-width:1050px){body:has(.live) .title,body:has(.live) #phase{display:none}}
+@media(max-width:740px){body:has(.live) #coop, body:has(.live) #quality{display:none}}
+dialog:has(#desk){width:min(850px,96vw);padding:0;border:1px solid #576463;border-radius:8px;box-shadow:0 25px 100px #000b;background:#131e23;max-height:94dvh}
+dialog:has(#desk)::backdrop{background:#071013df;backdrop-filter:blur(7px)}
+dialog:has(#desk)>:is(h2,#close){display:none}
+dialog:has(#desk) #body{max-height:93dvh;margin:0}
+#body #desk,#body #desk div{margin:0}
+#desk{font:15px/1.35 'Segoe UI',sans-serif;--edge:#37484e;--cyan:#7ed4ef;--gold:#ffac73}
+#desk .art{position:relative;isolation:isolate;overflow:hidden;padding:28px 34px 26px;background:#20383e}
+#desk .art svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#desk .art:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(92deg,#101d23 0%,#101d23ef 18%,#101d2377 47%,transparent 77%)}
+#desk .art svg{z-index:-2}
+#desk h1{font:900 clamp(30px,5vw,47px)/1.1 'Arial Narrow','Segoe UI',sans-serif;letter-spacing:-1.6px;margin:12px 0 6px;max-width:70%;overflow-wrap:anywhere}
+#desk .art p{color:#dbe5e1;margin:7px 0 0;text-shadow:0 1px 5px #05131a}
+#desk .art small{color:var(--lime);letter-spacing:2px}
+#desk .x{position:absolute;top:15px;right:15px;font-size:20px;line-height:1;padding:6px 10px;background:#101b22ce}
+#desk article{padding:23px 34px 28px}
+#desk .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#desk label,#desk .meta{display:block;color:#a6bec5;letter-spacing:1.6px;font:700 12px Consolas,monospace;text-transform:uppercase}
+#desk input,#desk select{display:block;width:100%;margin-top:7px;border-radius:4px;padding:12px;color:#f5f8ee;border:1px solid #42535b;background:#0d171c;font:600 16px 'Segoe UI',sans-serif}
+#desk :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#desk .mode{position:relative;text-align:left;background:#1a2930;padding:16px 18px;font-size:19px;border:1px solid #42535b}
+#desk .mode[aria-pressed=true]{border-color:var(--lime);background:linear-gradient(110deg,#27392d,#192a29);box-shadow:inset 4px 0 var(--lime)}
+#desk .mode span{font-size:14px;font-weight:400;display:block;margin-top:8px;color:#c0cccd}
+#desk .mode small{float:right;line-height:26px}
+#desk .mode[aria-pressed=true] small{color:var(--lime)}
+#desk .meta{margin:20px 0 9px}
+#desk .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);margin-top:22px;padding-top:18px;flex-wrap:wrap}
+#desk .primary{padding:12px 23px;font-size:16px}
+#desk .sub{padding:10px 0 0;font:14px 'Segoe UI';color:#b4c6cc}
+#desk .link{display:flex;align-items:center;gap:10px;justify-content:space-between;padding-bottom:18px;flex-wrap:wrap}
+#desk .link input{font:13px Consolas;flex:1;min-width:170px;margin:0;color:#d4e6ed}
+#desk .team{border:1px solid var(--edge);border-radius:5px;background:#17262c;border-top:3px solid var(--accent)}
+#desk .team h3{display:flex;align-items:center;gap:9px;padding:14px 15px;color:var(--accent);font-size:19px}
+#desk .team button{margin-left:auto;padding:6px 10px;font-size:13px}
+#desk .member{display:flex;align-items:center;gap:8px;border-top:1px solid var(--edge);padding:10px 14px;min-height:48px}
+#desk .member strong{overflow-wrap:anywhere;min-width:0}
+#desk .member small{font-size:11px;letter-spacing:.5px}
+#desk .member .tag{color:var(--accent);font:700 12px Consolas}
+#desk .bots{padding:14px;color:#9eb3bd;background:repeating-linear-gradient(130deg,#142126,#142126 6px,#16252b 6px,#16252b 8px)}
+#desk .actions .leave{color:#ffa789;background:none}
+#desk .error{color:#ffb08a;overflow-wrap:anywhere}
+#desk .error:empty{display:none}
+@media(max-width:620px){#desk .pair{grid-template-columns:1fr;gap:10px}#desk .art,#desk article{padding:18px}#desk .art svg{opacity:.55}#desk .mode{padding:12px}#desk .art h1{max-width:90%}#desk .primary{flex-grow:1}}
 </style>
-<header><div class="logo"><i>///</i> mGame</div><div class="title">Silent Line</div><small class="push" id="phase"></small><button id="coop" onclick="roomPanel()">Multiplayer</button><button id="mode" title="Switch view (F or M)">FPS · F</button><button id="quality" title="Graphics quality (V)" hidden>High</button><button id="full" hidden title="Fullscreen (K)">Full</button><button id="sound" hidden title="Toggle sound (B)">Sound on</button><time></time><button id="speed">1×</button><button id="go" class="primary"></button><button id="help" title="How to play">?</button><button id="restart" title="Restart">↻</button></header>
+<header><div class="logo"><i>///</i> mGame</div><div class="title">Silent Line</div><small class="push" id="phase"></small><button id="coop" onclick="roomPanel()">Multiplayer</button><button id="flight" hidden onclick="fps.pilot()" title="Pilot or cycle drones (U)">UAV · U</button><button id="mode" title="Switch view (F or M)">FPS · F</button><button id="quality" title="Graphics quality (V)" hidden>High</button><button id="full" hidden title="Fullscreen (K)">Full</button><button id="sound" hidden title="Toggle sound (B)">Sound on</button><time></time><button id="speed">1×</button><button id="go" class="primary"></button><button id="help" title="How to play">?</button><button id="restart" title="Restart">↻</button></header>
 <main><div id="left"><div id="field"><div id="map"><canvas width="2000" height="1400"></canvas><svg viewBox="0 0 1000 700" preserveAspectRatio="none"></svg><div id="marks"></div></div>
-<canvas id="world" hidden></canvas><canvas tabindex="-1" aria-label="First person" id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button></div><div id="brief"></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
+<canvas id="world" hidden></canvas><canvas tabindex="-1" aria-label="First person" id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button></div><div id="brief"></div><div id="gridRead"><span id="coordinates">GRID · 100 m</span><div id="ruler">100 m</div></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
 <footer><button id="journal">Log ↗</button><div id="events"></div></footer></div><aside></aside></main>
 <dialog><h2></h2><div id="body"></div><button class="primary wide" id="close">Got it</button></dialog>
 <script>
@@ -133,11 +192,13 @@ const stances=['Auto','Hold','Flank left','Flank right']
 const drills=['Standard','Ambush','Suppress','Bounding']
 const drillHelp=['','Wait for contact within 45 m or inside Priority. The unit opens fire together for 10 s.','Spend extra rounds to slow enemies and disrupt their aim.','Squadmates take turns firing and moving on contact. Plot a route or choose a flank.']
 const fireRules=['Fire at will','Close','Hold fire']
-function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[]){
+function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[],cache=()=>null){
+ let serial=0
  const cursor={},stock={smoke:3,scan:2},scans=[]
  function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=998&&p[1]>=2&&p[1]<=698}
  function validOrder(c){
   if(![0,1,2,3].includes(c.drill??0)||![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
+  if(c.rally!=null&&(!valid(c.rally)||!city.open(...c.rally)||city.dist(c.rally,sites[c.z])>110))return false
   if(c.via!=null&&(!Array.isArray(c.via)||c.via.length>4||!c.via.every(p=>valid(p)&&city.open(...p))))return false
   return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&city.dist(c.anchor,sites[c.z])<=60)&&(c.focus==null||valid(c.focus))
  }
@@ -145,6 +206,7 @@ function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[]){
   for(const id of Object.keys(orders)){
    if(!id.startsWith(cmd.id))continue
    const o=orders[id]
+   if(cmd.rally)o.rally=cmd.rally.slice()
    if(cmd.drill){o.drill=cmd.drill;o.group=cmd.n}
    o.mode=cmd.mode??0;o.fire=cmd.fire??0;o.via=structuredClone(cmd.via||[])
    o.focus=cmd.focus?.slice();o.anchor=cmd.anchor?.slice();o.start=t+(cmd.delay||0)
@@ -159,11 +221,24 @@ function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[]){
   if(r&&city.dist(sites[orders[r].z],p)>110&&!(body&&kind==='smoke'&&city.dist(pos[body],p)<=50))return 'Outside your sector'
   const isSmoke=kind==='smoke'
   stock[kind]--
-  ;(isSmoke?smoke:scans).push({p:p.slice(),radius:isSmoke?32:94,until:t+(isSmoke?14:18)})
+  if(isSmoke)smoke.push({p:p.slice(),radius:32,until:t+14})
+  else launch('scan',p,t)
   record(r,isSmoke?'Smoke screen · 14 s':'Area recon · 18 s')
   return 'Accepted'
  }
+ function launch(kind,p,t){
+  scans.push({id:++serial,kind,p:p.slice(),radius:kind==='scan'?94:kind==='medic'?36:74,until:t+18})
+ }
  function tick(t){
+  for(const d of scans){
+   if(d.pilot)continue
+   const target=d.follow?pos[d.follow]:d.to
+   d.prev=d.p.slice()
+   if(!target)continue
+   const k=Math.min(1,55/Math.max(1,city.dist(d.p,target)))
+   d.p=d.p.map((v,i)=>v+(target[i]-v)*k)
+   if(k===1)delete d.to
+  }
   for(const arr of [smoke,scans])for(let i=arr.length-1;i>=0;i--)if(arr[i].until<=t)arr.splice(i,1)
  }
  function obscured(a,b){
@@ -175,19 +250,29 @@ function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[]){
    return (p[0]-a[0]-dx*f)**2+(p[1]-a[1]-dy*f)**2<radius*radius
   })
  }
- function scanned(p){return scans.some(s=>city.dist(p,s.p)<=s.radius)}
+ function scanned(p){return scans.some(s=>s.kind==='scan'&&city.dist(p,s.p)<=s.radius)&&!blocked(p)}
  function stage(r,o,t){
   if(o.start>t)return {wait:o.start-t}
   if(!o.via?.length)return null
   let i=cursor[r]||0
-  while(i<o.via.length&&city.dist(pos[r],o.via[i])<3)i++
+  while(i<o.via.length){
+   const p=o.via[i],ready=cache(p,t)
+   const goal=ready==null?p:city.free([p[0]+(+r[2]*2-1)*4,p[1]+(+r[1]*2-1)*4])
+   cursor[r]=i
+   if(ready===false&&city.dist(pos[r],p)<=18){i++;continue}
+   if(city.dist(pos[r],goal)>=3)return {goal,number:i+1}
+   if(ready)return {wait:1}
+   i++
+  }
   cursor[r]=i
-  return i<o.via.length?{goal:o.via[i],number:i+1}:null
+  return null
  }
  function view(allowed){
   return {smoke,scans,stock,cursor:Object.fromEntries(Object.entries(cursor).filter(([id])=>allowed(id)))}
  }
- return {validOrder,assign,support,tick,obscured,scanned,stage,view,smoke}
+ let blocked=()=>false
+ function jammed(p){return scans.some(d=>d.kind==='jam'&&city.dist(p,d.p)<=d.radius)}
+ return {launch,scans,jammed,setBlock:f=>blocked=f,cursor,stock,validOrder,assign,support,tick,obscured,scanned,stage,view,smoke}
 }
 if(typeof module!=='undefined')module.exports=tacticalLayer
 
@@ -250,6 +335,23 @@ function makeCity(sites,balanced=false){
   }
   return {t:2000,wall:1,side:0,tex:0}
  }
+ // Pick the first visible surface under the centre of the game's camera.
+ function pickSurface([x,y],height,yaw,pitch){
+  if(!(pitch<0))return null
+  const dx=Math.cos(yaw),dy=Math.sin(yaw),drop=-Math.tan(pitch)
+  let t=height/drop
+  for(const o of objects){
+   if(!o.hp)continue
+   const span=interval(o,x,y,dx,dy,t)
+   if(!span)continue
+   const top=o.kind===7?3.2:o.kind===6?5:14+3*o.kind
+   const hit=Math.max(span[0],(height-top)/drop)
+   if(hit<span[1])t=hit
+  }
+  t=intercept(x,y,dx,dy,height,-drop,t)?.t??t
+  const u=x+t*dx,v=y+t*dy
+  return u>=0&&u<=1000&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
+ }
  function open(x,y){
   for(const a of [-1,1])for(const b of [-1,1])if(solid(x+a,y+b))return false
   return true
@@ -291,8 +393,50 @@ function makeCity(sites,balanced=false){
  function screen(p,q,from,to){
   return intercept(...p,q[0]-p[0],q[1]-p[1],from,to-from,1)
  }
+ // The map and navigation share the same piecewise-linear river bed.
+ const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411]]
+ const crossings=[205,480,770,355,645]
+ let broken=0,flood=false,bridges=0,terrainVersion=0,strips=[]
+ function riverAt(x){
+  const i=banks.findIndex(([u],i)=>i&&u>=x)
+  if(i<0)return banks.at(-1)[1]
+  const [a,b]=banks[i-1],[u,v]=banks[i]
+  return b+(x-a)*(v-b)/(u-a)
+ }
+ function built(i){return flood&&i>=0&&i<5&&(i<3||!!(bridges&(1<<(i-3))))}
+ function intact(i){return built(i)&&!(broken&(1<<i))}
+ function crossing(x){return crossings.some((u,i)=>intact(i)&&Math.abs(u-x)<15)}
+ function water([x,y]){return flood&&Math.abs(y-riverAt(x))<25&&!crossing(x)}
+ function setRiver(on,mask=0,damage=on?broken:0){
+  if(on===flood&&mask===bridges&&damage===broken)return
+  broken=damage
+  flood=on;bridges=mask;terrainVersion++;revision++
+  const edges=[...banks.map(p=>p[0]),...crossings.flatMap(x=>[x-15,x+15])].sort((a,b)=>a-b)
+  strips=[]
+  for(let i=1;i<edges.length;i++){
+   const x=edges[i-1],w=edges[i]-x
+   if(!w||crossing(x+w/2))continue
+   const y=riverAt(x)-25
+   strips.push({x,w,y,h:50,slope:(riverAt(x+w)-25-y)/w})
+  }
+ }
+ function riverShare([x,y],[u,v]){
+  if(!flood||Math.max(y,v)<387||Math.min(y,v)>531)return 0
+  if(x===u){
+   if(crossing(x))return 0
+   const a=riverAt(x)-25
+   return y===v?Number(y>a&&y<a+50):Math.max(0,Math.min(Math.max(y,v),a+50)-Math.max(Math.min(y,v),a))/Math.abs(v-y)
+  }
+  let sum=0
+  for(const s of strips){
+   if(s.x>=Math.max(x,u)||s.x+s.w<=Math.min(x,u))continue
+   const span=interval(s,x,y-s.slope*(x-s.x),u-x,v-y-s.slope*(u-x),1)
+   if(span)sum+=span[1]-span[0]
+  }
+  return sum
+ }
  function travel(p,q){
-  let factor=1
+  let factor=1+2*riverShare(p,q)
   for(const o of piles){
    const span=interval(o,...p,q[0]-p[0],q[1]-p[1],1)
    if(span)factor+=1.4*(span[1]-span[0])
@@ -302,7 +446,7 @@ function makeCity(sites,balanced=false){
  function fraction(p,q,budget){
   const length=dist(p,q)
   if(length<=budget&&travel(p,q)<=budget)return 1
-  if(!piles.length||travel(p,q)===length)return budget/length
+  if(!flood&&!piles.length||travel(p,q)===length)return budget/length
   let a=0,b=1
   for(let i=0;i<14;i++){
    const k=(a+b)/2
@@ -313,6 +457,23 @@ function makeCity(sites,balanced=false){
  }
  const index=([x,y])=>Math.floor(x/5)+W*Math.floor(y/5)
  const point=i=>[(i%W+.5)*5,(Math.floor(i/W)+.5)*5]
+ function nearby(p){
+  const clamp=(v,max)=>Math.min(max-3,Math.max(3,v))
+  const x=clamp(p[0],1000),y=clamp(p[1],700)
+  if(open(x,y))return [x,y]
+  // Search in map coordinates so a blocked edge cannot wrap to the opposite bank.
+  for(let n=1;n<40;n++){
+   let best=null,score=Infinity
+   for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
+    if(Math.max(Math.abs(i),Math.abs(j))!==n)continue
+    const a=clamp(x+i*5,1000),b=clamp(y+j*5,700)
+    const d=(x-a)**2+(y-b)**2
+    if(d<score&&open(a,b)){best=[a,b];score=d}
+   }
+   if(best)return best
+  }
+  return free([x,y])
+ }
  function free(p){
   if(open(...p))return p.slice()
   const at=index(p)
@@ -366,12 +527,17 @@ function makeCity(sites,balanced=false){
      if(n<0)return []
      a=raw[n];out.push(a);raw.length=n
     }
+    if(flood&&clear(p,q)){
+     let last=p,total=0
+     for(const step of out){total+=travel(last,step);last=step}
+     if(travel(p,q)<=total)return [q]
+    }
     return out
    }
    const x=i%W,y=Math.floor(i/W)
    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
     if(cell(x+k,y+j)||cell(x+k,y)||cell(x,y+j))continue
-    const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(floorAt(point(n))?2.4:1)
+    const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(1+(floorAt(point(n))?1.4:0)+(flood&&water(point(n))?2:0))
     if(l>=cost[n])continue
     cost[n]=l;parent[n]=i;push(n,l)
    }
@@ -404,7 +570,7 @@ function makeCity(sites,balanced=false){
   return true
  }
  function snapshot(){return Array.from(changed,o=>({id:o.id,hp:o.hp,stamp:o.stamp}))}
- return {piles,interval,intercept,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,dist,route,damage,snapshot,changed,get revision(){return revision}}
+ return {built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
 }
 if(typeof module!=='undefined')module.exports=makeCity
 
@@ -558,8 +724,8 @@ function maneuver(city,sites){
    if(m.spot)claimed.delete(String(m.spot.hide))
    m.engaged=false;m.spot=null;m.via=null
   }
-  if(!m.goal||dist(m.goal,goal)>.01||m.path.length&&!clear(p,m.path[0])||!m.path.length&&dist(p,m.end)>.01){
-   m.goal=goal.slice();m.end=free(goal);m.path=route(p,m.end)
+  if(m.terrainVersion!==city.terrainVersion||!m.goal||dist(m.goal,goal)>.01||m.path.length&&!clear(p,m.path[0])||!m.path.length&&dist(p,m.end)>.01){
+   m.terrainVersion=city.terrainVersion;m.goal=goal.slice();m.end=free(goal);m.path=route(p,m.end)
   }
   m.walk=[p.slice()]
   let budget=canMove||m.relocate?speed:0
@@ -645,7 +811,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  function assess(red,time,body,hp){
   if(!city||!getOrder||!tactics)return
   const blue=troops.map(id=>({id,pos:pos[id],z:getOrder(id).z,hurt:hurt[id]})).filter(a=>health[a.id])
-  const active=units.filter(e=>e.life&&hp[e.z])
+  const active=units.filter(e=>e.life&&hp[e.z]&&!e.job)
   const friends=red?active:blue,foes=red?blue:active
   for(const [z,center] of sites.entries()){
    const key=(red?'R':'B')+z
@@ -826,6 +992,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(n)damage(e,Math.ceil(n/20),typeof source==='string'?source:null,time,player)
   }
  }
+ function areaEvent(center,time,player=true){
+  for(const id of troops)if(health[id]&&city.dist(pos[id],center)<=32)wound(id,60,time)
+  for(const e of units)if(e.life&&city.dist(e.pos,center)<=32)damage(e,3,'',time,player)
+ }
  function wound(id,n,time){
   if(!n)return
   hurt[id]=time;health[id]=Math.max(0,health[id]-n)
@@ -838,7 +1008,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  // Commit the pair only after an actual burst, before either soldier moves.
  function support(red,time,body,hp){
   const friends=troops.filter(id=>health[id]).map(id=>({id,pos:pos[id],order:getOrder?.(id)||{}}))
-  const enemies=units.filter(e=>e.life&&hp[e.z])
+  const enemies=units.filter(e=>e.life&&hp[e.z]&&!e.job)
   const foes=red?friends:enemies
   const side=(red?enemies:friends).filter(a=>!occupied(a.id,body)&&
    (red?time>a.born:time>=(duel?1:22)&&!(a.order.start>time)&&hp[a.order.z]))
@@ -929,6 +1099,11 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    support(true,time,body,hp)
    for(const e of units){
     if(!e.life)continue
+    if(e.job){
+     e.mode='repair'
+     nav.move(e.id,e.pos,e.job.goal,e.z,time,18,null,false,1,e.hurt)
+     continue
+    }
     const task=tasks.get(e.id)
     if(task?.role==='cover'){e.mode='fire';nav.hold(e.id,e.pos);continue}
     let victim=null,min=Infinity
@@ -1011,7 +1186,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  }
  function link(foes){units=foes}
  function suppress(id,t){pinned.set(id,t+3);pressure.set(id,t+2)}
- return {shots:()=>shots,link,wound,suppress,info,height,posture,squadReport,explode,advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
+ return {raiders:()=>units,areaEvent,shots:()=>shots,link,wound,suppress,info,height,posture,squadReport,explode,advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
 }
 if(typeof module!=='undefined')module.exports=combat
 
@@ -1021,9 +1196,13 @@ function drone(z,t){
  const [x,y]=sites[z]
  return [x+22*Math.sin(t*.23+z),y-66,8+Math.sin(t*.32)]
 }
+function bridgeName(i){return i<3?'BR '+(i+1):'Pontoon C'+(i-2)}
 function friendlyDrone(scan,t){
+ if(scan.alt)return [scan.p[0],scan.p[1],scan.alt]
  const a=(t-scan.until)*.42
- return [scan.p[0]+24*Math.cos(a),scan.p[1]+24*Math.sin(a),26+Math.sin(a)]
+ const f=t-Math.floor(t),p=scan.prev?scan.p.map((v,i)=>scan.prev[i]+(v-scan.prev[i])*f):scan.p
+ const radius=scan.kind==='medic'?9:24
+ return [p[0]+radius*Math.cos(a),p[1]+radius*Math.sin(a),26+Math.sin(a)]
 }
 function pulseIn(t){return (9-(t+4)%9)%9}
 function droneSees(city,obscured,air,p,pose){
@@ -1039,11 +1218,160 @@ const roles=[''], kids=r=>roles.filter(x=>x&&x.slice(0,-1)===r)
 for(let i of '012'){roles.push(i);for(let j of '01')roles.push(i+j,i+j+'0',i+j+'1')}
 function label(r){return !r?'Company commander':r.length===1?'Platoon '+names[r]+'':(r.length===2?'Squad ':'Soldier ')+[...r].map(i=>+i+1).join('.')}
 const troops=roles.filter(r=>r.length===3), copy=structuredClone, clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+const depots=[[355,382],[645,382]]
+function marchEstimate(o,s,city){
+ const id=Object.keys(s.pos).find(k=>k.startsWith(o.id)&&s.health[k])
+ if(!id)return null
+ let a=s.pos[id],metres=0,wet=0,seconds=o.delay||0
+ const visited=new Set()
+ for(const b of [...(o.via||[]),o.anchor||sites[o.z]]){
+  const path=city.route(a,b)
+  if(!path.length&&city.dist(a,b)>3)return null
+  let cost=0
+  for(const p of path){cost+=city.travel(a,p);wet+=city.riverShare(a,p)*city.dist(a,p);metres+=city.dist(a,p);a=p}
+  seconds+=Math.ceil(cost/[34,43,30][s.profile])
+  const i=depots.findIndex(p=>city.dist(p,b)<1)
+  if(i>=0&&!visited.has(i)&&s.stores[i].until<=s.time+seconds){seconds+=2;visited.add(i)}
+ }
+ return {metres:Math.round(metres),seconds,wet:Math.round(wet),bonus:4*visited.size}
+}
+function alignOrders(orders,s,city){
+ const timings=orders.map(o=>marchEstimate(o,s,city)?.seconds)
+ const target=Math.max(0,...timings.filter(Number.isFinite))
+ return orders.map((o,i)=>({...o,delay:(o.delay||0)+(timings[i]==null?0:target-timings[i])}))
+}
+function depotState(){
+ return depots.map(()=>({until:0,team:-1,progress:0,blocked:false}))
+}
+function updateDepots(states,teams,time){
+ states.forEach((d,i)=>{
+  if(d.until>time)return
+  const present=teams.map(t=>t.atDepot(i))
+  d.blocked=present.every(Boolean)&&present.length===2
+  const team=d.blocked?-1:present.findIndex(v=>v===2)
+  if(d.team!==team||team<0)d.progress=0
+  d.team=team
+  if(team<0||++d.progress<3)return
+  teams[team].collect(i)
+  d.until=time+40;d.progress=0;d.team=-1
+ })
+}
+// Both commanders receive district totals and their own team's status only.
+function chooseSupport(rows,bank){
+ const choices=[]
+ for(const row of rows){
+  const {z,ours,theirs,wounded,marked,occupied}=row
+  if(!ours&&!theirs)continue
+  const gap=theirs-ours
+  const add=(action,score,reason)=>choices.push({action,z,score,reason})
+  if(bank.arty&&gap>0&&theirs>=2&&!occupied&&!row.warning)
+   add('arty',70+gap*5,'District slipping')
+  if(bank.medic&&wounded)add('medic',50+12*wounded,'Wounded allies')
+  if(bank.jam&&marked)add('jam',60+10*marked,'Drone marks')
+  if(bank.scan&&theirs&&(!ours||theirs>=ours||row.unknown))
+   add('scan',30+Math.max(0,gap)*3,'Check district')
+ }
+ return choices.sort((a,b)=>b.score-a.score||a.z-b.z)[0]
+}
 function game(seed=28,coop=false,duel=null){
  const city=duel?.city||newCity(sites),ray=city.ray
  let time=0,player='',epoch=0,end='',log=[],inputs=[],pending=[],history=[],seq=0,profile=seed%3,charges=2,boost=-1,until=0
  let relief=null,body=null,crouched=false,manual=false,weapon=0,reload=0
  let lastRadio=null
+ let watch=-1
+ let supply=4,income=1,secure=[false,false,false]
+ const aid=[0,0,0],withdrawing=new Set()
+ const prices={smoke:3,scan:5,reserve:8,aid:5,bridge:3}
+ const stores=duel?.stores||depotState()
+ const storeTeam={
+  atDepot(i){
+   let present=0
+   for(const id of troops){
+    if(!battle.health[id]||city.dist(pos[id],depots[i])>18)continue
+    present=1
+    const order=plan.orders[id],p=order.via?.[tactics.cursor[id]||0]
+    if(control(id)||(!withdrawing.has(id)&&!(order.start>time)&&p&&city.dist(p,depots[i])<1))return 2
+   }
+   return present
+  },
+  collect(i){
+   const gain=Math.min(16-supply,4)
+   supply+=gain
+   record('','Cache '+(i+1)+' collected · +'+gain+' SP')
+  }
+ }
+ if(duel)duel.storeTeam=storeTeam
+ const plans=[]
+ let planNumber=0
+ const reserved=id=>plans.some(p=>p.orders.some(q=>q.id.startsWith(id)||id.startsWith(q.id)))
+ function release(p,reason){
+  plans.splice(plans.indexOf(p),1)
+  record('', 'Plan #'+p.n+' · '+reason)
+ }
+ function supersede(ids){
+  for(const p of [...plans])if(p.orders.some(q=>ids.some(id=>id.startsWith(q.id)||q.id.startsWith(id))))release(p,'Cancelled · unit reassigned')
+ }
+ function runPlan(p){
+  release(p,'Launch · '+letters[p.zone]+' '+p.when)
+  const result=operation('',{base:plan.v,orders:p.orders,sync:p.sync})
+  if(result!=='Accepted')record('','Plan #'+p.n+' · '+result)
+  return result
+ }
+ function logistics(held,ours=power,theirs=enemy){
+  for(const p of [...plans]){
+   const z=p.zone
+   if(!duel&&!hp[z]){release(p,'District lost');continue}
+   if(p.when!=='intercept'){
+    const match=p.when==='secure'?held[z]:ours[z]<theirs[z]
+    p.streak=match?p.streak+1:0
+   }
+  }
+  secure=held
+  income=1+held.filter(Boolean).length+Number(held[0]&&held[1])+Number(held[1]&&held[2])
+  if(time%15===0&&supply<16){
+   const gain=Math.min(16-supply,income)
+   supply+=gain
+   record('','Supply delivery +'+gain+' · '+supply+'/16')
+  }
+  for(const r of troops){
+   if(!battle.health[r]||battle.health[r]>=100||time-battle.hurt[r]<2)continue
+   if(sites.some((p,z)=>held[z]&&aid[z]>time&&city.dist(pos[r],p)<=38))
+    battle.health[r]=Math.min(100,battle.health[r]+10)
+  }
+  assessBridges(ours,theirs)
+  coordinate(ours,theirs)
+  if(!duel)coordinate(theirs,ours,true)
+ }
+ function respond(ours,theirs){
+  if(watch<0)return
+  if(!duel&&!hp[watch]){watch=-1;return}
+  if(charges&&time>=until&&theirs[watch]>ours[watch]){
+   const z=watch;watch=-1
+   command('',{type:'reserve',z})
+  }
+ }
+ function spend(r,c){
+  if(r!==''||typeof c.item!=='string'||!Object.hasOwn(prices,c.item))return 'Not authorized'
+  const cost=prices[c.item],z=c.z
+  if(supply<cost)return 'Not enough supply'
+  if(c.item==='bridge'){
+   if(!city.flood||![0,1].includes(z)||city.bridges&(1<<z))return 'Crossing unavailable'
+   city.setRiver(true,city.bridges|(1<<z))
+  }else if(c.item==='aid'){
+   if(!Number.isInteger(z)||!secure[z])return 'Secure the district first'
+   if(aid[z]>time)return 'Aid station already deployed'
+   aid[z]=time+30
+  }else if(c.item==='reserve'){
+   if(charges>=2)return 'Reserve full'
+   charges++
+  }else{
+   if(tactics.stock[c.item]>=(c.item==='scan'?2:3))return 'Stock full'
+   tactics.stock[c.item]++
+  }
+  supply-=cost
+  record('','Supply −'+cost+' · '+(c.item==='aid'?'Aid station · '+zones[z]:c.item==='bridge'?'Pontoon C'+(z+1):c.item+' +1'))
+  return 'Accepted'
+ }
  let prone=false,air=0,sprint=false,spot=null
  const energy=Object.fromEntries(troops.map(id=>[id,1]))
  const lift=()=>air>0?1.55*4*air*(.72-air)/(.72*.72):0
@@ -1059,11 +1387,13 @@ function game(seed=28,coop=false,duel=null){
  // Only the FPS controls are private. All seats share the same world and command plan.
  function saveSeat(){return {body,manual,weapon,mags,reload,prone,crouched,air,sprint}}
  function loadSeat(f){({body,manual,weapon,mags,reload,prone,crouched,air,sprint}=f)}
+ let seat='local'
  function withSeat(id,fn){
-  const outer=saveSeat()
+  const outer=saveSeat(),previousSeat=seat
+  seat=id
   if(!seats.has(id))seats.set(id,{...outer,mags:weapons.map(w=>w.size)})
   loadSeat(seats.get(id))
-  try{return fn()}finally{seats.set(id,saveSeat());loadSeat(outer)}
+  try{return fn()}finally{seats.set(id,saveSeat());loadSeat(outer);seat=previousSeat}
  }
  function eachSeat(fn){
   if(coop){for(const id of seats.keys())withSeat(id,fn)}
@@ -1071,7 +1401,7 @@ function game(seed=28,coop=false,duel=null){
  }
  function remote(id,c){
   if(!coop||!troops.includes(id))throw Error('Invalid seat')
-  if(c?.type==='leave'){seats.delete(id);return}
+  if(c?.type==='leave'){releaseFlight(id);seats.delete(id);return}
   if(c&&(['step','claim'].includes(c.type)||c.type==='camera'&&c.id!==null&&c.id!==id))return 'Not authorized'
   return withSeat(id,()=>c?send(0,c):view(0))
  }
@@ -1088,10 +1418,65 @@ function game(seed=28,coop=false,duel=null){
      ray(x,y,dx,dy).t>d&&!tactics.obscured([x,y],e.pos)&&!city.screen([x,y],e.pos,origin,h-.1)
    }).sort((a,b)=>city.dist([x,y],a.pos)-city.dist([x,y],b.pos))[0]
  }
+ function releaseFlight(owner=seat){
+  for(const d of tactics.scans)if(d.pilot===owner){
+   delete d.pilot;delete d.prev;opsVersion++
+  }
+ }
+ function flightOrder(c,d){
+  if(c.action==='spot'){
+   const allowed=id=>visible(player,id)
+   const target=battle.view(allowed,player?plan.orders[player].z:null,null).targets.find(e=>e.id===c.contact)
+   if(!target||city.dist(d.p,target.pos)>=245||tactics.obscured(d.p,target.pos))return 'Contact lost'
+   spot={p:target.pos.slice(),until:time+8,by:player,drone:d.id}
+   opsVersion++
+   record(player,'UAV contact · '+zones[target.z])
+   return 'Enemy spotted · 8 s'
+  }
+  const {unit:id,base,index,point}=c
+  let z=c.z
+  if(point!==undefined){
+   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<0||point[0]>1000||point[1]<0||point[1]>700)return 'Invalid location'
+   // District is only the strategic assignment. Preserve the actual click.
+   z=sites.reduce((best,p,i)=>city.dist(point,p)<city.dist(point,sites[best])?i:best,0)
+  }
+  if(!Number.isInteger(z)||!sites[z])return 'Invalid district'
+  if(c.action==='arty')return fieldOps(player,{action:'arty',point:point??sites[z]})
+  if(c.action!=='order'||typeof id!=='string'||id.length!==2||!roles.includes(id)||!id.startsWith(player))return 'Not authorized'
+  if(!Number.isInteger(index)||index<0||index>7)return 'Invalid order'
+  if(base!==plan.v)return 'Plan version conflict'
+  const current=plan.orders[id]
+  if(index===3)return apply({r:player,id,base,radio:3,fire:current.fire===2?0:2})
+  const mode=[1,1,3,0,1,0,2,1][index],drill=index===1?2:index===7?1:0
+  const home=index===4||index===5
+  const anchor=!home&&point?city.nearby(point):undefined
+  return command(player,{type:'order',id,z:home?current.z:z,mode,drill,base,fire:current.fire||0},false,anchor)
+ }
+ function controlFlight(c){
+  if(player.length>1)return 'Not authorized'
+  const d=tactics.scans.find(v=>v.id===c.id)
+  if(!d)return 'Flight ended'
+  if(c.type==='pilot'){
+   if(d.pilot&&d.pilot!==seat)return 'Drone in use'
+   releaseFlight()
+   body=null;stand();manual=false
+   d.pilot=seat;d.alt??=40;delete d.prev
+   opsVersion++
+   return 'OK'
+  }
+  if(d.pilot!==seat)return 'Not pilot'
+  if(c.type==='uavOrder')return flightOrder(c,d)
+  const {dx,dy,dz,dt}=c
+  if(![dx,dy,dz,dt].every(Number.isFinite)||dt<=0||dt>.1||Math.hypot(dx,dy)>1.001||Math.abs(dz)>1)return 'Invalid flight'
+  const limit=(v,min,max)=>Math.max(min,Math.min(max,v))
+  d.p=[limit(d.p[0]+dx*dt*55,2,998),limit(d.p[1]+dy*dt*55,2,698)]
+  d.alt=limit(d.alt+dz*dt*22,36,95)
+  return 'OK'
+ }
  function field(c){
   if(c.type==='camera'){
    if(c.id!==null&&(!troops.includes(c.id)||!c.id.startsWith(player)))return 'Not authorized'
-   body=c.id;stand();manual=false;return 'OK'
+   releaseFlight();body=c.id;stand();manual=false;return 'OK'
   }
   if(!body)return 'No soldier selected'
   if(!battle.health[body])return 'Down'
@@ -1186,14 +1571,213 @@ function game(seed=28,coop=false,duel=null){
   for(const id of displaced)if(typeof id==='string')record(id,label(id)+' changing cover')
   return true
  }
- const tactics=(typeof module==='undefined'?tacticalLayer:require('./tactics'))(city,sites,troops,pos,nav,record,duel?.smoke)
+ const tactics=(typeof module==='undefined'?tacticalLayer:require('./tactics'))(city,sites,troops,pos,nav,record,duel?.smoke,(p,t)=>{
+  const i=depots.findIndex(a=>city.dist(a,p)<1)
+  return i<0?null:stores[i].until<=t
+ })
  const isLow=id=>id===body&&manual?crouched:!!nav.info(id)?.low
  const battle=(typeof module==='undefined'?combat:require('./combat'))(seed,sites,troops,pos,ray,record,label,nav,impact,city,id=>control(id)?.crouched??null,tactics,r=>plan.orders[r],offset,()=>spot,id=>tags[id]>time,duel)
+ const engineers=['001','101','201'],jobs=[],events=duel?.events||[]
+ let autoRepair=false,artyReady=0,opsVersion=0
+ const director={enabled:true,reserve:4,next:0,last:null,crew:true}
+ const raiders={points:4,next:0,ready:0,flights:[]}
+ const brokenSince=Array(5).fill(null)
+ const hostileEffect=(kind,p)=>raiders.flights.some(d=>d.kind===kind&&city.dist(p,d.p)<=d.radius)
+ const redScan=p=>hostileEffect('scan',p)&&!tactics.jammed(p)
+ if(!duel)tactics.setBlock(p=>hostileEffect('jam',p))
+ function announce(action,z,reason){
+  director.last={action,z,reason,time}
+  record('','AI · '+action+' · '+zones[z]+' · '+reason)
+  opsVersion++
+ }
+ function coordinate(ours,theirs,red=false){
+  if(time<(duel?15:40)||time>=137||(!red&&!director.enabled))return
+  const desk=red?raiders:director
+  if(time<desk.next)return
+  const flights=red?raiders.flights:tactics.scans
+  const available=kind=>!flights.some(d=>d.kind===kind)
+  const funds=red?raiders.points:supply-director.reserve
+  const friendly=red?battle.raiders().filter(e=>e.life).map(e=>({p:e.pos,hp:e.life*20})):
+   troops.filter(id=>battle.health[id]).map(id=>({p:pos[id],hp:battle.health[id],id}))
+  const rows=[]
+  for(const [z,center] of sites.entries()){
+   if(!duel&&!hp[z])continue
+   const local=friendly.filter(a=>city.dist(a.p,center)<=94)
+   const injured=local.filter(a=>a.hp<=65).sort((a,b)=>a.hp-b.hp)
+   const marks=local.filter(a=>red?tactics.scanned(a.p):duel?duel.other.scanned(a.p):tags[a.id]>time)
+   rows.push({z,ours:ours[z],theirs:theirs[z],wounded:injured.length,marked:marks.length,
+    woundedUnit:injured[0],signal:marks[0],occupied:local.some(a=>city.dist(a.p,center)<=32),
+    warning:events.some(a=>a.due>=time&&city.dist(a.p,center)<32),
+    unknown:!local.length||local.every(a=>a.hp<50)})
+  }
+  const pick=chooseSupport(rows,{
+   arty:funds>=4&&time>=(red?raiders.ready:artyReady),
+   medic:funds>=3&&available('medic'),jam:funds>=3&&available('jam'),
+   scan:available('scan')&&(red?funds>=5:tactics.stock.scan>1||funds>=5)
+  })
+  if(!pick)return
+  const {action,z,reason}=pick,row=rows.find(a=>a.z===z)
+  const unit=action==='medic'?row.woundedUnit:action==='jam'?row.signal:null
+  const point=unit?unit.p.slice():sites[z].slice()
+  if(red){
+   raiders.points-=action==='scan'?5:action==='arty'?4:3
+   if(action==='arty'){
+    events.push({p:point,side:1,due:time+4,ai:true})
+    raiders.ready=time+25
+    record('','Incoming artillery · '+zones[z]+' · 4s')
+   }else{
+    flights.push({p:point,kind:action,until:time+18,radius:action==='scan'?94:action==='jam'?74:36})
+    record('','Hostile '+action+' drone · '+zones[z])
+   }
+  }else{
+   if(action==='scan'){
+    if(tactics.stock.scan<=1&&spend('',{item:'scan'})!=='Accepted')return
+    if(tactics.support({kind:'scan',point},'',time,body,plan.orders)!=='Accepted')return
+   }else if(fieldOps('',{action,point})!=='Accepted')return
+   if(action!=='arty'){
+    const d=flights.at(-1)
+    d.ai=true
+    if(unit)d.follow=unit.id
+   }else events.at(-1).ai=true
+   announce(action,z,reason)
+  }
+  desk.next=time+8
+ }
+ function raiderTick(){
+  if(duel)return
+  if(time%15===0)raiders.points=Math.min(16,raiders.points+4)
+  raiders.flights=raiders.flights.filter(d=>d.until>time)
+  for(const e of battle.raiders()){
+   if(e.life&&time%3===0&&hostileEffect('medic',e.pos))e.life=Math.min(5,e.life+1)
+   if(!e.job)continue
+   const j=e.job
+   if(!e.life||city.intact(j.i)||!hp[e.z]){delete e.job;continue}
+   j.progress=city.dist(e.pos,j.goal)<9?j.progress+1:0
+   if(j.progress>=5){
+    city.setRiver(true,city.bridges,city.broken&~(1<<j.i))
+    record('','Enemy engineer restored '+bridgeName(j.i))
+    delete e.job
+   }
+  }
+ }
+ function assessBridges(ours,theirs){
+  if(!city.flood)return
+  for(let i=0;i<5;i++){
+   if(!(city.broken&(1<<i))){brokenSince[i]=null;continue}
+   brokenSince[i]??=time
+   if(time-brokenSince[i]<5||events.some(a=>a.due>=time&&city.dist(a.p,[city.crossings[i],city.riverAt(city.crossings[i])])<=32))continue
+   const x=city.crossings[i],y=city.riverAt(x)
+   const z=i<3?i:ours[i-3]-theirs[i-3]<=ours[i-2]-theirs[i-2]?i-3:i-2
+   const crossing=troops.some(id=>battle.health[id]&&Math.abs(pos[id][0]-x)<140&&pos[id][1]>y&&sites[plan.orders[id].z][1]<y)
+   if(!duel&&battle.raiders().some(e=>e.life&&e.job?.i===i))continue
+   if(director.enabled&&director.crew&&!autoRepair&&!jobs.length&&(crossing||theirs[z]>=ours[z]&&theirs[z]>0)){
+    if(dispatch(i,true)==='Accepted')announce('repair',z,bridgeName(i))
+   }
+   if(duel||time<20||time%40>=10&&time%40<20||jobs.some(j=>j.i===i))continue
+   const units=battle.raiders()
+   if(units.some(e=>e.job)||!hp[z]||theirs[z]<2)continue
+   const goal=city.free([x,y-31])
+   const actor=units.filter(e=>e.life>=3&&e.z===z).sort((a,b)=>city.dist(a.pos,goal)-city.dist(b.pos,goal))[0]
+   if(actor){actor.job={i,goal,progress:0};record('','Enemy repair team · '+bridgeName(i))}
+  }
+ }
+ function dispatch(i,automatic=false){
+  if(!Number.isInteger(i)||!city.built(i)||city.intact(i))return 'No damage'
+  if(jobs.some(j=>j.i===i))return 'Repair underway'
+  const x=city.crossings[i],y=city.riverAt(x)
+  let best=null
+  for(const id of engineers){
+   if(automatic&&(reserved(id)||plan.orders[id].start>time||withdrawing.has(id)))continue
+   if(battle.health[id]<=35||control(id)||jobs.some(j=>j.id===id)||body===id||seats.get(id)?.body)continue
+   for(const dir of [-1,1]){
+    const goal=city.free([x,y+dir*31]),path=city.route(pos[id],goal)
+    if(!path.length)continue
+    let cost=0,last=pos[id]
+    for(const p of path){cost+=city.travel(last,p);last=p}
+    if(!best||best.cost>cost)best={id,i,goal,cost,progress:0}
+   }
+  }
+  if(!best)return 'No engineer available'
+  jobs.push(best);opsVersion++
+  record('',label(best.id)+' · Engineer → '+bridgeName(i))
+  return 'Accepted'
+ }
+ function fieldOps(r,c){
+  if(r)return 'Not authorized'
+  if(c.action==='director'){
+   if(typeof c.on!=='boolean'||![0,4,8].includes(c.reserve))return 'Invalid support policy'
+   director.enabled=c.on;director.reserve=c.reserve;opsVersion++
+   record('',c.on?'AI support · keep '+c.reserve+' SP':'Manual support')
+   return 'Accepted'
+  }
+  if(c.action==='crew'&&city.flood){director.crew=!director.crew;autoRepair=false;opsVersion++;return 'Accepted'}
+  if(c.action==='repair')return dispatch(c.i)
+  if(c.action==='auto'&&city.flood&&typeof c.on==='boolean'){director.crew=false;autoRepair=c.on;opsVersion++;return 'Accepted'}
+  if(c.action==='cancel'){
+   const k=jobs.findIndex(j=>j.i===c.i)
+   if(k<0)return 'No active job'
+   jobs.splice(k,1);director.crew=false;autoRepair=false;opsVersion++;return 'Accepted'
+  }
+  const p=c.point
+  if(['arty','medic','jam','move'].includes(c.action)&&(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>1000||p[1]<0||p[1]>700))return 'Invalid location'
+  if(c.action==='arty'){
+   if(artyReady>time)return 'Artillery cooling down'
+   if(supply<4)return 'Not enough supply'
+   supply-=4;artyReady=time+25
+   events.push({p:p.slice(),due:time+4,side:duel?.side||0})
+   record('','Artillery · 4s');opsVersion++;return 'Accepted'
+  }
+  if(['medic','jam'].includes(c.action)){
+   if(supply<3)return 'Not enough supply'
+   if(tactics.scans.some(d=>d.kind===c.action))return 'Drone already active'
+   supply-=3;tactics.launch(c.action,p,time);opsVersion++
+   record('',c.action==='medic'?'Medical drone launched':'Jammer launched')
+   return 'Accepted'
+  }
+  const d=tactics.scans.find(a=>a.id===c.id)
+  if(!d)return 'No active drone'
+  if(d.pilot)return 'Drone in use'
+  if(c.action==='move'){d.to=p.slice();delete d.follow}
+  else if(c.action==='follow'&&troops.includes(c.unit)&&battle.health[c.unit]){
+   d.follow=c.unit;delete d.to
+  }else if(c.action==='recall')tactics.scans.splice(tactics.scans.indexOf(d),1)
+  else return 'Invalid drone command'
+  d.ai=false
+  opsVersion++;return 'Accepted'
+ }
+ function resolveSupport(t){
+  for(const a of events){
+   if(a.due!==t||duel&&a.side!==duel.side)continue
+   battle.areaEvent(a.p,t,!a.ai)
+   for(const [i,x] of city.crossings.entries()){
+    if(!city.intact(i)||city.dist(a.p,[x,city.riverAt(x)])>32)continue
+    city.setRiver(true,city.bridges,city.broken|(1<<i))
+    record('',bridgeName(i)+' destroyed')
+   }
+  }
+  for(let i=events.length-1;i>=0;i--)if(events[i].due+2<=t)events.splice(i,1)
+ }
+ function workCrews(){
+  for(const j of [...jobs]){
+   const {i,id,goal}=j
+   if(city.intact(i)||!battle.health[id]||control(id)||body===id||seats.get(id)?.body||withdrawing.has(id)){
+    jobs.splice(jobs.indexOf(j),1);opsVersion++;continue
+   }
+   j.progress=city.dist(pos[id],goal)<9?j.progress+1:0
+   if(j.progress>=5){
+    city.setRiver(true,city.bridges,city.broken&~(1<<i))
+    jobs.splice(jobs.indexOf(j),1);record('',bridgeName(i)+' restored');opsVersion++
+   }
+  }
+  if(autoRepair)for(let i=0;i<5;i++)if(city.broken&(1<<i))dispatch(i)
+ }
  function sweep(){
   for(const r of troops){
    const f=control(r),pose=f?(f.prone?2:+f.crouched):battle.posture(r)
    const z=plan.orders[r].z
+   if(tactics.jammed(pos[r])){delete tags[r];continue}
    if(tags[r]&&(!battle.health[r]||tags[r]<=time||pose===2||tactics.obscured(drone(sourceZone[r],time),pos[r])))delete tags[r]
+   if(redScan(pos[r])){tags[r]=time+2;sourceZone[r]=z}
    if(time<23||pulseIn(time)||!battle.health[r]||!enemy[z]||down[z]>time)continue
    if(droneSees(city,tactics.obscured,drone(z,time),pos[r],pose)){
     tags[r]=time+3;sourceZone[r]=z
@@ -1251,6 +1835,7 @@ function game(seed=28,coop=false,duel=null){
  function apply(q){
   if(q.base!==plan.v)return finish(q,'Plan version conflict')
   const o=copy(plan.orders)
+  if(q.radio!==3&&q.slot==null)supersede(q.recall?[q.id,q.recall]:[q.id])
   if(q.recall){
    deploy(q.recall,plan.orders[q.recall[0]].z,o,plan.profile)
    record(q.recall,label(q.recall)+' returning to platoon')
@@ -1277,7 +1862,73 @@ function game(seed=28,coop=false,duel=null){
   for(const a of [...pending])finish(a,'Plan version conflict')
   return 'Accepted'
  }
- function command(r,c,rotation=false){
+ // Validate every order before mutating navigation or publishing the new plan.
+ function operation(r,c){
+  if(r.length>1)return 'Not authorized'
+  if(c.base!==plan.v)return 'Plan version conflict'
+  if(!Array.isArray(c.orders)||!c.orders.length||c.orders.length>6)return 'Invalid operation'
+  const ids=[],batch=[]
+  for(const q of c.orders){
+   if(!q||!roles.includes(q.id)||!q.id||q.id.length>2||!q.id.startsWith(r)||q.slot!=null)return 'Not authorized'
+   if(!Number.isInteger(q.z)||!sites[q.z]||!tactics.validOrder(q))return 'Check route and position'
+   if(r&&(q.z!==plan.orders[r].z||q.via?.some(p=>city.dist(p,sites[q.z])>120)))return 'Outside your sector'
+   if(ids.some(id=>id.startsWith(q.id)||q.id.startsWith(id)))return 'Overlapping units'
+   ids.push(q.id)
+   const {id,z,mode,fire,drill,delay,anchor,via,focus,rally}=q
+   batch.push({id,z,mode,fire,drill,delay,anchor,via,focus,rally})
+  }
+  if(c.when!=null){
+   if(r)return 'Not authorized'
+   const {when,zone}=c
+   if(!Number.isInteger(zone)||!sites[zone]||!duel&&!hp[zone]||
+      !['secure','pressure','intercept'].includes(when)||when==='intercept'&&(duel||time>=100))return 'Invalid trigger'
+   if(ids.some(reserved))return 'Unit already committed'
+   plans.push({n:++planNumber,when,zone,sync:c.sync===true,orders:copy(batch),streak:0})
+   record('','Plan #'+planNumber+' armed · '+letters[zone]+' '+when)
+   return 'Armed'
+  }
+  if(c.sync===true&&batch.length>1){
+   const timed=alignOrders(batch,{pos,health:battle.health,profile:plan.profile,stores,time},city)
+   batch.forEach((q,i)=>q.delay=timed[i].delay)
+  }
+  supersede(ids)
+  const o=copy(plan.orders)
+  for(const q of batch){
+   q.n=++seq
+   if(relief?.startsWith(q.id))relief=null
+   deploy(q.id,q.z,o,plan.profile)
+   tactics.assign(o,q,time)
+  }
+  activate(r,o,'Operation · '+batch.map(q=>label(q.id)+' → '+letters[q.z]+(q.delay?' +'+q.delay+'s':'')).join(' / '))
+  for(const request of [...pending])finish(request,'Plan version conflict')
+  return 'Accepted'
+ }
+ function command(r,c,rotation=false,flightAnchor){
+  if(c.type==='contingency'){
+   if(r)return 'Not authorized'
+   const p=plans.find(p=>p.n===c.n)
+   if(!p)return 'Plan no longer active'
+   if(c.action==='launch')return runPlan(p)
+   if(c.action!=='cancel')return 'Invalid action'
+   release(p,'Cancelled')
+   return 'Accepted'
+  }
+  if(c.type==='operation')return operation(r,c)
+  if(c.type==='watch'){
+   if(r!=='')return 'Not authorized'
+   if(!Number.isInteger(c.z)||c.z< -1||c.z>2||!duel&&c.z>=0&&!hp[c.z])return 'Unavailable'
+   watch=c.z
+   record('',watch<0?'Reserve on manual':'Auto reserve · '+zones[watch])
+   return 'Accepted'
+  }
+  if(c.type==='river'){
+   if(r||time||city.bridges||typeof c.on!=='boolean')return 'Map locked'
+   city.setRiver(c.on)
+   record('',c.on?'High water · crossings active':'Low water · free movement')
+   return 'Accepted'
+  }
+  if(c.type==='fieldOps')return fieldOps(r,c)
+  if(c.type==='supply')return spend(r,c)
   if(c.type==='support')return tactics.support(c,r,time,body,plan.orders)
   if(c.type==='decide'){
    const q=pending.find(q=>q.n===c.n)
@@ -1294,6 +1945,7 @@ function game(seed=28,coop=false,duel=null){
   if(!Number.isInteger(z)||z<0||z>2)return 'Unknown district'
   if(c.type==='reserve'){
    if(r!==''||!charges||time<until||hp[z]<=0)return 'Reserve unavailable'
+   if(watch===z)watch=-1
    charges--;boost=z;until=time+24;record('','Reserve → '+zones[z]);return 'Accepted'
   }
   if(c.type!=='order'||!id||!roles.includes(id)||!id.startsWith(r))return 'Not authorized'
@@ -1309,7 +1961,7 @@ function game(seed=28,coop=false,duel=null){
    else if(r.length===3&&slot===5)owner=r.slice(0,2)
   }else if(r&&z!==plan.orders[r].z)owner=''
   else if(r===id&&r.length>1&&z!==plan.orders[id.slice(0,-1)].z)owner=r.slice(0,-1)
-  const q={n:++seq,r,id,z,slot,via:copy(c.via),anchor:copy(c.anchor),focus:copy(c.focus),mode:c.mode,drill:c.drill,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
+  const q={n:++seq,r,id,z,slot,rally:copy(c.rally),via:copy(c.via),anchor:flightAnchor??copy(c.anchor),focus:copy(c.focus),mode:c.mode,drill:c.drill,delay:c.delay,fire:c.fire,owner,base,t:time,rotation,recall:rotation&&relief!==id?relief:null}
   if(owner===r)return apply(q)
   if(pending.some(a=>a.id===id))return 'Request pending'
   pending.push(q);record(r,label(id)+' requests '+zones[z],owner);return 'Pending approval'
@@ -1324,6 +1976,20 @@ function game(seed=28,coop=false,duel=null){
  function tick(){
   nav.finishStep()
   time++;tactics.tick(time)
+  if(!duel)resolveSupport(time)
+  raiderTick()
+  for(const d of tactics.scans){
+   if(d.follow&&!battle.health[d.follow])delete d.follow
+   if(d.kind==='medic')for(const id of troops)if(battle.health[id]&&city.dist(pos[id],d.p)<=d.radius)
+    battle.health[id]=Math.min(100,battle.health[id]+6)
+  }
+  for(const p of [...plans]){
+   if(p.streak>=3)runPlan(p)
+   else if(p.when==='intercept'){
+    if(time>=100)release(p,'No waves remaining')
+    else if(time%40>=10&&time%40<20&&target(Math.floor(time/40))===p.zone)runPlan(p)
+   }
+  }
   if(spot&&spot.until<=time)spot=null
   const active=new Set(coop?[...seats.values()].map(f=>f.body).filter(Boolean):body?[body]:[])
   for(const id of troops)if(!active.has(id))energy[id]=Math.min(1,energy[id]+.115)
@@ -1336,7 +2002,7 @@ function game(seed=28,coop=false,duel=null){
   if(!duel&&[10,50,90].includes(time)){
    const a=target((time-10)/40),d=(a+1)%3
    record('','Intercept · 10 s until attack on '+zones[a]+'')
-   const candidates=kids(String(d)).filter(id=>id!==player&&plan.orders[id].z!==a)
+   const candidates=kids(String(d)).filter(id=>id!==player&&!reserved(id)&&!(plan.orders[id].start>=time)&&plan.orders[id].z!==a)
    const id=candidates.sort((x,y)=>plan.profile===2?x.localeCompare(y):y.localeCompare(x))[0]
    if(id)bot(id,{type:'order',id,z:a,base:plan.v},true)
   }
@@ -1345,7 +2011,18 @@ function game(seed=28,coop=false,duel=null){
    else if(time-q.t>=2)bot(q.owner,{type:'decide',n:q.n,ok:hp[q.z]>0})
   }
   battle.recover(time);if(!duel)sweep()
-  battle.advance(time,z,donor,active,hp)
+  const busy=new Set(active)
+  for(const r of troops){
+   const q=plan.orders[r],life=battle.health[r]
+   if(!q.rally||!life||life>=75||control(r)||q.start>time)withdrawing.delete(r)
+   else if(life<=35&&!withdrawing.has(r)){
+    withdrawing.add(r);nav.forget(r);record(r,label(r)+' falling back')
+   }
+   if(withdrawing.has(r))busy.add(r)
+  }
+  workCrews()
+  for(const j of jobs)busy.add(j.id)
+  battle.advance(time,z,donor,busy,hp)
   eachSeat(()=>{if(body&&!battle.health[body]){manual=false;stand();energy[body]=1}})
   power.fill(0)
   for(let r of troops){
@@ -1355,29 +2032,37 @@ function game(seed=28,coop=false,duel=null){
    const x=sites[z][0]+(duel?(slot-1.5)*17*facing:Math.cos(a)*44)
    const y=sites[z][1]+(duel?facing*(21+12*(slot%2)):Math.sin(a)*44)
    const p=pos[r],center=sites[z]
+   const job=jobs.find(j=>j.id===r)
+   const order=plan.orders[r],phase=job?null:tactics.stage(r,order,time)
    if(!control(r)){
-    const order=plan.orders[r],phase=tactics.stage(r,order,time)
     const threat=battle.contacts.get(r)||battle.nearest(p,z),gear=active.has(r)?null:battle.profile(r)
     const close=threat&&city.dist(p,center)<94
     const pace=[34,43,30][plan.profile]
-    if(gear?.task?.role==='cover'&&gear.task.action==='bound'){
+    if(job){
+     nav.move(r,p,job.goal,z,time,pace,null,false,1,battle.hurt[r])
+    }else if(withdrawing.has(r)){
+     const point=city.free([order.rally[0]+(+r[2]*2-1)*3,order.rally[1]+(+r[1]*2-1)*3])
+     nav.move(r,p,point,z,time,15,null,false,1,battle.hurt[r])
+    }else if(gear?.task?.role==='cover'&&gear.task.action==='bound'){
      nav.hold(r,p)
     }else if(phase){
      nav.move(r,p,phase.goal||p.slice(),z,time,phase.wait?0:pace,null,false,1,battle.hurt[r])
     }else if(order.mode===1){
      const point=order.post||order.anchor||center
      const offset=order.post||order.anchor?(+r[2]*2-1)*4:Math.cos(a)*25
-     const line=city.free([point[0]+offset*facing,point[1]+facing*(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
+     const line=(order.anchor?city.nearby:city.free)([point[0]+offset*facing,point[1]+facing*(order.post||order.anchor?(+r[1]*2-1)*4:Math.sin(a)*25)])
      nav.move(r,p,line,z,time,close?9:pace,threat,false,1,battle.hurt[r],true,1,gear)
     }else if(order.mode>=2){
      const sign=order.mode===2?-1:1
-     nav.move(r,p,[center[0]+facing*sign*35,center[1]+facing*(slot-1.5)*9],z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
+     const flank=order.anchor||center
+     nav.move(r,p,city.nearby([flank[0]+facing*sign*35,flank[1]+facing*(slot-1.5)*9]),z,time,close?9:pace,threat,true,sign,battle.hurt[r],true,order.mode,gear)
     }else nav.move(r,p,[x,y],z,time,close?9:pace,threat,
       r[2]==='1'&&(r[1]==='1'||plan.profile===1),r[1]==='0'?-1:1,battle.hurt[r],true,0,gear)
    }
    if(city.dist(p,center)<=65)power[z]++
   }
   if(duel)return
+  if(watch>=0)respond(power,sites.map((_,i)=>Math.max(0,battle.strength(i)-(time<down[i]?2:0))))
   if(time<until)power[boost]+=2
   for(let i=0;i<3;i++){
    enemy[i]=battle.strength(i)
@@ -1387,6 +2072,8 @@ function game(seed=28,coop=false,duel=null){
    hp[i]=Math.max(0,Math.min(100,hp[i]+(diff<0?diff*.93:diff*[.9,.45,1.3][plan.profile])))
    if(!hp[i])record('','District lost '+zones[i]+'')
   }
+  updateDepots(stores,[storeTeam],time)
+  logistics(hp.map((life,i)=>life>0&&power[i]>enemy[i]&&power[i]>(time<until&&boost===i?2:0)))
   if(hp.filter(Boolean).length<2)end='Defenses breached'
   else if(time>=140)end=hp.every(Boolean)?'All districts held':'Line held'
   if(end)record('',end)
@@ -1399,14 +2086,15 @@ function game(seed=28,coop=false,duel=null){
   // The recorded fraction puts replayed shots and manual takeovers at the displayed position.
   if(c.type!=='step')sample(c.fraction)
   if(!coop)inputs.push([token,copy(c)])
+  if(c.type==='pilot'||c.type==='fly'||c.type==='uavOrder')return controlFlight(c)
   if(['camera','prone','jump','spot','crouch','move','auto','fire','reload','weapon'].includes(c.type))return field(c)
   if(c.type==='radio')return radio(c)
   if(c.type==='step'){tick();sample(c.fraction);return}
   if(c.type==='claim'&&roles.includes(c.id)){
-   body=null;stand();manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
+   releaseFlight();body=null;stand();manual=false;player=c.id;epoch++;record(player,'You → '+label(player));return 'Accepted'
   }
   const result=command(player,c)
-  if(!['Accepted','Pending approval'].includes(result))record(player,result)
+  if(!['Accepted','Armed','Pending approval'].includes(result))record(player,result)
   return result
  }
  function view(token){
@@ -1417,6 +2105,19 @@ function game(seed=28,coop=false,duel=null){
   const comms=body?battle.squadReport(body,time):null
   if(comms&&lastRadio?.id===body.slice(0,2)&&lastRadio.version===plan.v)comms.order=lastRadio
   const snapshot=copy({tags:filter(tags),comms,...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,prone,air,lift:lift(),sprint,energy:energy[body]??1,spot:spot&&allowed(spot.by)?spot:null,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
+  snapshot.pilot=tactics.scans.find(d=>d.pilot===seat)?.id??null
+  snapshot.broken=city.broken;snapshot.events=copy(events);snapshot.opsVersion=opsVersion
+  snapshot.engineers=engineers.filter(allowed);snapshot.jobs=copy(jobs.filter(j=>allowed(j.id)))
+  snapshot.hostileFlights=copy(raiders.flights.filter(d=>troops.some(id=>allowed(id)&&battle.health[id]&&city.dist(pos[id],d.p)<=125)))
+  if(!player)snapshot.director=copy(director)
+  if(!player){snapshot.artyReady=artyReady;snapshot.autoRepair=autoRepair}
+  snapshot.flood=city.flood;snapshot.bridges=city.bridges
+  snapshot.stores=stores.map(d=>({until:d.until,progress:d.team===(duel?.side??0)?d.progress:0,blocked:d.blocked}))
+  snapshot.withdraw=[...withdrawing].filter(id=>allowed(id)&&battle.health[id])
+  snapshot.aid=intel(aid);snapshot.secure=intel(secure)
+  if(!player)snapshot.watch=watch
+  if(!player)snapshot.plans=copy(plans)
+  if(!player)snapshot.supply={points:supply,income,prices}
   if(coop)for(const [id,f] of seats)if(f.body){
    const gear=snapshot.loadouts[id]
    Object.assign(gear,{weapon:f.weapon,ammo:f.mags[f.weapon],reloading:f.reload>time,human:true})
@@ -1426,6 +2127,12 @@ function game(seed=28,coop=false,duel=null){
   return snapshot
  }
  if(duel){
+  duel.resolveSupport=resolveSupport
+  duel.scanned=tactics.scanned
+  duel.jammed=tactics.jammed
+  tactics.setBlock(p=>duel.other.jammed(p))
+  duel.respond=respond
+  duel.logistics=logistics
   duel.destroy=o=>nav.destroy(o)
   duel.reserve=z=>time<until&&boost===z?2:0
   duel.shots=()=>battle.shots()
@@ -1451,7 +2158,7 @@ function game(seed=28,coop=false,duel=null){
  }
  return {remote,send,view,sample,city,obscured:tactics.obscured,archive:()=>player===''?copy({seed,inputs,history,log}):null}
 }
-if(typeof module!=='undefined')module.exports={weapons,game,roles,drone,droneSees,pulseIn,friendlyDrone,city,sites}
+if(typeof module!=='undefined')module.exports={chooseSupport,depots,depotState,updateDepots,weapons,game,roles,drone,droneSees,pulseIn,friendlyDrone,city,sites}
 
 
 
@@ -1480,10 +2187,32 @@ function terrain(canvas){
   }
  }
  for(let i=0;i<50;i++)grove(rand()*1000,rand()*700,20+rand()*65)
- const river='M-10 457 Q155 393 320 477 T630 448 Q690 385 816 422 T1030 379'
+ const river=city.flood?'M'+city.banks.map(p=>p.join(' ')).join(' L'):'M-10 457 Q155 393 320 477 T630 448 Q690 385 816 422 T1030 379'
  line(river,'#bac8ae',77);line(river,'#87aeb2',58);line(river,'#a1c4c6',54);line(river,'#ffffff70',1,[11,12])
  const roads=['M-20 312 L225 257 L325 265 L495 348 L625 364 L780 230 L1020 210','M155 -10 L214 257 L201 418 L225 720','M535 -10 L495 345 L478 508 L501 710','M870 -10 L773 230 L764 414 L821 710','M-10 585 L215 566 L475 615 L796 555 L1020 608','M-10 92 L318 33 L704 86 L1020 64']
  for(let s of roads){line(s,'#90968b',16);line(s,'#fbf8e8',13);line(s,'#c4c0ac',1,[10,6])}
+ if(city.flood){
+  line(river,'#477e91',50);line(river,'#71a9b8',45)
+  for(const d of [-15,-6,9,17])line('M'+city.banks.map(([x,y])=>x+' '+(y+d)).join(' L'),'#e5ffff85',1.4,[11,14,4,9])
+  city.crossings.forEach((x,i)=>{
+   const y=city.riverAt(x),built=city.built(i)
+   if(built&&!city.intact(i)){
+    for(const dir of [-1,1]){
+     box(x-16,y+dir*27-8,32,16,'#423531')
+     for(let k=0;k<6;k++)box(x-15+5*k,y+dir*22-4,4,7+(k*7)%9,'#836351')
+    }
+    return
+   }
+   if(!built){
+    line('M'+x+' '+(y-30)+'v60','#ffe08d',4,[6,4])
+    return
+   }
+   box(x-17,y-34,34,68,'#223b44')
+   box(x-14,y-34,28,68,i<3?'#646e72':'#176b68')
+   for(let j=-30;j<34;j+=7)box(x-14,y+j,28,2,i<3?'#95a1a1':'#69dfc9')
+   for(const side of [-1,1])box(x+side*15-1,y-34,2,68,'#fff2bb')
+  })
+ }
  const rail='M18 -10 L95 359 Q109 395 155 381 L340 350 L592 382 L1000 315'
  line(rail,'#727f76',7,[2,5]);line(rail,'#707a72',4);line(rail,'#d1d1bf',2)
  for(const {x,y,w,h,kind,z,hp,max} of city.objects){
@@ -1509,10 +2238,21 @@ function terrain(canvas){
   }
  }
  for(let i=0;i<1000;i+=50){box(i,0,1,700,'#35483726');box(0,i,1000,1,'#35483726')}
+ for(let i=0;i<=1000;i+=100){
+  line('M'+i+' 0V700','#203b4644',1,[5,4])
+  if(i<=700)line('M0 '+i+'H1000','#203b4644',1,[5,4])
+  for(let y=100;y<700;y+=100){box(i-4,y,9,1,'#21394099');box(i,y-4,1,9,'#21394099')}
+ }
  for(let i=0;i<65000;i++)box(rand()*1000,rand()*700,1.4,1.4,i%2?'#16291811':'#ffffff21')
  c.font='bold 14px Consolas, monospace';c.fillStyle='#324a4999'
  for(let i=0;i<10;i++)c.fillText(String.fromCharCode(65+i),i*100+46,688)
  for(let i=0;i<7;i++)c.fillText('0'+(i+1),8,i*100+54)
+ c.font='bold 12px Consolas, monospace';c.textAlign='center'
+ for(const [x,y,title] of [[121,115,'WEST YARD'],[494,113,'OLD TOWN'],[796,106,'DOCKLANDS'],[338,555,'SOUTH BANK'],[688,538,'EAST CROSSING']]){
+  const w=c.measureText(title).width+14
+  box(x-w/2,y-13,w,18,'#e4e6d9db');c.fillStyle='#374d50';c.fillText(title,x,y)
+ }
+ c.textAlign='left'
  c.save();c.translate(318,479);c.rotate(.33);c.fillStyle='#416869';c.fillText('S I L E N T   R I V E R',0,0);c.restore()
 }
 
@@ -1776,6 +2516,29 @@ function streets(mesh,city,sites){
  }
 }
 function structures(mesh,city){
+ if(city.flood){
+  mesh.pose()
+  for(let i=1;i<city.banks.length;i++){
+   const [x,y]=city.banks[i-1],[u,v]=city.banks[i]
+   mesh.quad([x,y-25,.13],[u,v-25,.13],[u,v+25,.13],[x,y+25,.13],[0,0,1],0x508994,20)
+  }
+  city.crossings.forEach((x,i)=>{
+   if(!city.built(i))return
+   if(!city.intact(i)){
+    for(const dir of [-1,1])for(let k=0;k<10;k++){
+     mesh.box(x-13.5+3*k,city.riverAt(x)+dir*28,.08,2.95,10+(k*7)%11,.26,0x554341)
+    }
+    return
+   }
+   const y=city.riverAt(x)
+   mesh.box(x,y,.12,30,68,.22,i<3?0x55595a:0x285e57)
+   for(let j=-33;j<=33;j+=3){
+    mesh.box(x,y+j,.24,30,.09,.04,0x292a30)
+    for(const side of [-1,1])mesh.box(x+side*14,y+j,.26,.45,2.7,.06,0xf2bc59)
+   }
+  })
+ }
+ mesh.pose()
  const {box,tube,pose}=mesh
  for(const o of city.objects){
   const x=o.x+o.w/2,y=o.y+o.h/2,w=o.w,l=o.h,m=o.kind,h=m===6?5:14+3*m
@@ -1901,10 +2664,14 @@ function districtDetail(mesh,sites){
   }
  }
 }
-function driftingSmoke(mesh,sites,fx,fy,camera,city,time){
+function driftingSmoke(mesh,sites,fx,fy,camera,city,time,events=[]){
  const {pose,quad}=mesh
  const angle=Math.atan2(fx,-fy)
  const columns=[]
+ for(const event of events)if(time>=event.due){
+  const [x,y]=event.p
+  columns.push([x,y,.6,19,30],[x-8,y+5,.8,11,18],[x+8,y-4,.8,13,16])
+ }
  for(const [x] of sites){
   columns.push([x+64,145,21,65,112],[x-97,130,16,58,81])
  }
@@ -2137,6 +2904,7 @@ out vec3 p,n,color,uv;
 uniform vec3 eye;
 uniform vec2 forward,scale;
 uniform float pitch,seconds;
+uniform int flying;
 uniform highp int pass;
 uniform vec4 grip;
 uniform vec2 cant;
@@ -2148,6 +2916,7 @@ void main(){
   gl_Position=vec4(a,1.,1.);
   vec2 d=a/scale;
   p=vec3(forward+vec2(-forward.y,forward.x)*d.x,d.y+pitch);
+  if(flying==1)p=vec3(forward*(cos(pitch)-d.y*sin(pitch))+vec2(-forward.y,forward.x)*d.x,sin(pitch)+d.y*cos(pitch));
   return;
  }
  if(tex.z>=9.&&tex.z<=11.)p.y+=.36*tex.x*sin(tex.x*8.-seconds*4.);
@@ -2160,6 +2929,10 @@ void main(){
  vec2 right=vec2(-forward.y,forward.x);
  float d=dot(delta.xy,forward);
  vec2 a=vec2(dot(delta.xy,right),delta.z-pitch*d)*scale;
+ if(flying==1){
+  a.y=(delta.z*cos(pitch)-d*sin(pitch))*scale.y;
+  d=d*cos(pitch)+delta.z*sin(pitch);
+ }
  if(pass==3){
   p.z+=(p.y-.34)*rise;
   p.xz=mat2(cant.x,cant.y,-cant.y,cant.x)*p.xz;
@@ -2205,7 +2978,7 @@ vec3 sky(vec3 r,float s){
 void main(){
  int m=int(uv.z+.5);
  vec4 texel=vec4(1.);
- if(pass==4&&m==12)discard;
+ if(pass==4&&(m==12||m==20))discard;
  if(m==18||m==19){
   float h=1.-uv.y;
   vec2 q=vec2(uv.x*9.+p.z*.04,h*12.-seconds*(m==18?.86:7.))+vec2(12.,17.);
@@ -2280,6 +3053,14 @@ void main(){
     float fresnel=.15+.68*pow(1.-abs(view.z),4.);
     albedo=mix(albedo,mirrored/(.82+vis*.36),wet*fresnel);
    }
+  }else if(m==20){
+   vec2 flow=p.xy*vec2(.43,1.8)-vec2(seconds*.61,seconds*.18);
+   float swell=noise(flow)+.38*noise(flow*2.7+seconds*.4);
+   float foam=smoothstep(.43,.5,abs(uv.y-.5)+.055*swell);
+   N=normalize(vec3(.12*(swell-.67),.23*(noise(flow*1.7)-.5),1.));
+   albedo=mix(vec3(.09,.28,.32),vec3(.35,.55,.57),swell*.57+foam*.42);
+   if(wetMirror==1)albedo=mix(albedo,texture(reflection,gl_FragCoord.xy/viewport+N.xy*.13).rgb,.45*pow(1.-abs(view.z),2.));
+   spec=.78;sunlit=max(dot(N,light),0.);
   }else if(m==7||m==8){
    sunlit=.54+.35*uv.y;albedo*=1.24-.62*uv.y;spec=0.;
   }else if(pass==3){
@@ -2506,7 +3287,7 @@ function makeFront(canvas){
  gl.useProgram(program)
  const U={},fires=new Float32Array(9)
  U.fires=gl.getUniformLocation(program,'fires[0]')
- for(const k of ['eye','forward','scale','pitch','seconds','pass','grip','cant','rise','atlas','depthTex','viewport','flash','reflection','wetMirror'])U[k]=gl.getUniformLocation(program,k)
+ for(const k of ['eye','forward','scale','pitch','flying','seconds','pass','grip','cant','rise','atlas','depthTex','viewport','flash','reflection','wetMirror'])U[k]=gl.getUniformLocation(program,k)
  gl.uniform1i(U.reflection,2);gl.uniform1i(U.atlas,0);gl.uniform1i(U.depthTex,1)
  cityMaterials(gl)
  const depth=gl.createTexture(),D=2048,T=gl.TEXTURE_2D
@@ -2570,10 +3351,20 @@ function makeFront(canvas){
   }
   for(const [id,p] of Object.entries(s.pos))if(id!==s.body&&s.health[id])soldier(id,p,false,s.tactics[id]?.low,s.loadouts[id])
   for(const e of contacts)soldier(e.id,e.pos,true,e.low,e)
-  function craft(air,friendly){
+  function craft(air,friendly,kind){
    mesh.pose(...air)
    mesh.box(0,0,0,3.8,2,1.3,0x293740)
-   mesh.box(0,1.02,0,2,.08,.54,friendly?0x39eaff:0xff5423,14)
+   const light=!friendly?0xff5423:kind==='medic'?0x71ff97:kind==='jam'?0xd89aff:friendly?0x39eaff:0xff5423
+   mesh.box(0,1.02,0,2,.08,.54,light,14)
+   if(kind==='medic'){
+    mesh.box(0,0,-.96,2.4,1.9,.68,0xeeeeee)
+    mesh.box(0,0,-1.32,1.65,.4,.06,0x1acd72)
+    mesh.box(0,0,-1.33,.4,1.5,.06,0x1acd72)
+   }
+   if(kind==='jam')for(const sign of [-1,1]){
+    mesh.tube([sign,0,0],[sign*1.6,0,-2],.1,0x30363c)
+    mesh.box(sign*1.6,0,-2,.28,.28,.28,light,14)
+   }
    for(let a of [-1,1])for(let b of [-1,1]){
     mesh.tube([0,0,0],[a*3.6,b*2,0],.17,0x262925)
     mesh.tube([a*3.6,b*2,0],[a*3.6,b*2,.68],.42,0x343737)
@@ -2583,17 +3374,18 @@ function makeFront(canvas){
    mesh.pose()
   }
   if(air)craft(air,false)
-  for(const scan of s.scans)craft(friendlyDrone(scan,s.time+tickFraction()),true)
+  for(const d of s.hostileFlights)craft(friendlyDrone(d,s.time+tickFraction()),false,d.kind)
+  for(const scan of s.scans)if(scan.id!==state.flight)craft(friendlyDrone(scan,s.time+tickFraction()),true,scan.kind)
   for(const trace of [...(flashing?s.shots:[]),...(s.bursts||[])])mesh.tube([...trace.from,trace.h1??2.6],[...trace.to,trace.h2??2.3],.038,trace.red?0xff862f:0xffe6a3,3,.018,14)
   people.upload(true)
-  driftingSmoke(mesh,sites,fx,fy,[x,y],city,s.time);smoke.upload(true)
+  driftingSmoke(mesh,sites,fx,fy,[x,y],city,s.time,s.events);smoke.upload(true)
   fires.fill(0)
   const burning=[...city.changed].filter(o=>o.kind===7&&(o.hp===1||!o.hp&&s.time-o.stamp<5))
   burning.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))
   burning.slice(0,3).forEach((o,i)=>fires.set([o.x+2.5,o.y+5,o.hp?.45:1.3],3*i))
   gl.uniform3fv(U.fires,fires)
   gl.uniform3f(U.eye,x,y,eye);gl.uniform2f(U.forward,fx,fy)
-  gl.uniform2f(U.scale,2*L/w,2*L/h);gl.uniform1f(U.pitch,pitch)
+  gl.uniform2f(U.scale,2*L/w,2*L/h);gl.uniform1f(U.pitch,pitch);gl.uniform1i(U.flying,state.flight?1:0)
   gl.uniform1f(U.seconds,clock);gl.uniform1f(U.flash,recoil**3)
   gl.uniform2f(U.viewport,w,h)
   gl.bindTexture(T,null);gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,D,D)
@@ -2616,7 +3408,7 @@ function makeFront(canvas){
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)
   smoke.draw()
   gl.depthMask(true);gl.disable(gl.BLEND)
-  if(s.health[s.body]){
+  if(!state.flight&&s.health[s.body]){
    gl.depthRange(0,.16);gl.uniform1i(U.pass,3)
    const load=reloadPose(progress,s.weapon),lift=load.cant
    const sway=1-ads,tilt=-state.runPose*.48-state.swap*.68-lift*1.15-.046*sway+.032*kick.roll+.023*motion*Math.sin(step)*sway
@@ -3014,7 +3806,7 @@ const fps=(()=>{
   rect(2,7,5,249,'#504c44')
   return t
  }
- const bindings=['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','KeyZ','KeyG','KeyR','KeyQ','KeyT','KeyX','KeyH','KeyF','KeyM','KeyV','KeyB','KeyN','KeyK','KeyP','Space','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Numpad1','Numpad2','Numpad3','Numpad4']
+ const bindings=['KeyU','KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','KeyZ','KeyG','KeyR','KeyQ','KeyT','KeyX','KeyH','KeyF','KeyM','KeyV','KeyB','KeyN','KeyK','KeyP','Space','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Numpad1','Numpad2','Numpad3','Numpad4']
  let strideX=0,strideY=0
  let groundLevel=0,bufferedUntil=0,eyeLevel=3
  let doubleRun=false,lastForward=-1000,spent=false,dragOnly=false,runPose=0,keyboardRequested=false
@@ -3039,6 +3831,15 @@ const fps=(()=>{
   if(!wheel)return
   const tap=!wheelOpen(),a=wheel
   wheel=null
+  if(a.flight){
+   if(!active||flight!==a.flight)return
+   if(tap){
+    if(a.contact==null)return tell('No highlighted contact')
+    transmit('spot',{contact:a.contact})
+   }else if(a.index>=0&&a.z==null&&!a.point&&![3,4,5].includes(a.index))tell('Aim inside map')
+   else if(a.index>=0)transmit('order',{point:a.point,z:a.z??s.orders[a.unit].z,index:a.index,base:a.base,unit:a.unit,title:a.labels[a.index]})
+   return
+  }
   if(!active||!run||s.body!==a.body||!s.health[s.body])return
   const {index,base,yaw,pitch}=a
   if(!tap&&index<0)return
@@ -3052,7 +3853,7 @@ const fps=(()=>{
   }
  }
  function drawWheel(w,h){
-  const a=wheel,k=Math.min(1.35,w/530,h/510),unit=label(a.body.slice(0,2))
+  const a=wheel,k=Math.min(1.35,w/530,h/510),unit=a.flight?label(a.unit)+' · '+(a.z==null?'PIN':letters[a.z]):label(a.body.slice(0,2))
   c.save()
   rect(0,0,w,h,'#05101859')
   c.translate(w/2,h/2);c.scale(k,k)
@@ -3082,8 +3883,8 @@ const fps=(()=>{
   c.restore()
  }
  function clearInput(){
-  strideX=strideY=0
-  wheel=null;keys={};held=aiming=doubleRun=false;bufferedUntil=0;drag=null;lastForward=-1000
+  climb=strideX=strideY=0
+  confirmZone=null;highlight=null;wheel=null;keys={};held=aiming=doubleRun=false;bufferedUntil=0;drag=null;lastForward=-1000
  }
  function fallback(){
   if(!active||locked)return
@@ -3105,7 +3906,194 @@ const fps=(()=>{
    else await document.documentElement.requestFullscreen()
   }catch{tell('Fullscreen unavailable · try opening in a separate browser')}
  }
+ let flight=null,pendingPilot=null,zoomLens=1,climb=0
+ let flightSquad='',flightZone=null,surface=null,highlight=null,confirmZone=null
+ const squads=()=>roles.filter(id=>id.length===2&&id.startsWith(s.player)&&s.orders[id])
+ const pointName=p=>p?'PIN '+p.map(Math.round).join(' / '):'Aim inside map'
+ const targetName=a=>a.z==null?pointName(a.point):zones[a.z]
+ function transmit(action,extra={}){
+  if(!flight||flight!==s.pilot)return
+  const result=sim.send(token,{type:'uavOrder',id:flight,action,...extra})
+  s=sim.view(token)
+  tell(result==='Accepted'?action==='arty'?'Artillery · '+targetName(extra)+' · 4s':label(flightSquad)+' · '+extra.title:result)
+ }
+ function commandFlight(code){
+  if(code==='KeyX'){
+   if(!s.supply)return tell('Company command required')
+   if(s.artyReady>s.time)return tell('Cooldown · '+(s.artyReady-s.time)+'s')
+   if(s.supply.points<4)return tell('Need 4 SP')
+   if(confirmZone&&performance.now()<confirmZone.until){
+    const {point,z}=confirmZone
+    confirmZone=null
+    transmit('arty',{point,z})
+   }else{
+    if(flightZone==null&&!surface)return tell('Aim inside map')
+    confirmZone={z:flightZone,...(flightZone==null?surface:{point:sites[flightZone],height:0}),until:performance.now()+4000}
+   }
+   return
+  }
+  if(code==='KeyG'){
+   const ids=squads()
+   flightSquad=ids[(ids.indexOf(flightSquad)+1)%ids.length]
+  }else if(/^(Digit|Numpad)[1-4]$/.test(code))flightZone=code.endsWith('4')?null:+code.at(-1)-1
+  else if(code==='KeyQ'||code==='KeyT'){
+   const sticky=code==='KeyT'
+   drag=null;strideX=strideY=climb=0
+   wheel={flight,unit:flightSquad,z:flightZone,point:flightZone==null?surface?.point:undefined,contact:highlight,base:s.v,sticky,start:sticky?-1000:performance.now(),x:0,y:0,index:-1,
+    labels:[flightZone==null?'Hold point':'Hold flag','Suppress','Flank R',s.orders[flightSquad].fire===2?'Open fire':'Hold fire','Hold home','Auto','Flank L','Ambush']}
+  }else {if(run||code.startsWith('Arrow'))keys[code]=true;return}
+  confirmZone=null
+ }
+ function flightPanel(w,h,now){
+  const X=w/2,ink='#091a21eb',mint='#9affda',unit=s.orders[flightSquad]
+  const size=Math.min(14,w/46)
+  rect(0,h-92,w,92,ink)
+  textAt('G  '+label(flightSquad)+' → '+letters[unit.z]+'    1–3 flags / 4 aim    '+(flightZone==null?pointName(surface?.point):zones[flightZone])+'     '+(s.supply?s.supply.points+' SP':'Platoon'),X,h-68,mint,size+1,'center')
+  const cost=s.artyReady>s.time?(s.artyReady-s.time)+'s':'4 SP'
+  textAt('Q mark  ·  Hold Q orders  ·  T menu'+(s.supply?'  ·  X artillery '+cost:''),X,h-43,'#fff',size,'center')
+  textAt('WASD fly · Space ↑ · C ↓ · Wheel zoom · F soldier · M map · U cycle',X,h-17,'#c7d7de',size-1,'center')
+  if(confirmZone&&now>=confirmZone.until)confirmZone=null
+  if(confirmZone){
+   const count=Object.keys(s.pos).filter(id=>s.health[id]&&city.dist(s.pos[id],confirmZone.point)<=32).length
+   const width=Math.min(w-8,426)
+   rect(X-width/2,112,width,58,'#492717f5')
+   textAt('ARTILLERY · '+targetName(confirmZone)+' · 4 SP · Allies inside '+count,X,134,'#ffb476',size,'center')
+   textAt('X confirm   /   Esc cancel',X,156,'white',size,'center')
+  }
+  if(wheelOpen())drawWheel(w,h)
+ }
+ const bearings=new Map()
+ function pilot(id){
+  if(pendingPilot||s.end||$('dialog').open)return
+  const flights=sim.view(token).scans.filter(d=>!d.pilot||d.id===flight)
+  if(id==null){
+   const next=flights.findIndex(d=>d.id===flight)+1
+   id=flights[next%flights.length]?.id
+  }
+  if(!id)return tell('Launch a drone in Support or press H in FPS')
+  if(id===flight)return tell('No other free drone · F soldier · M map')
+  if(!flights.some(d=>d.id===id))return tell('Drone in use')
+  pendingPilot=id
+  const result=sim.send(token,{type:'pilot',id})
+  if(result!=='Sending…')linkFlight(result)
+ }
+ function linkFlight(result){
+  const id=pendingPilot;pendingPilot=null
+  if(result!=='OK'||!id)return tell(result)
+  s=sim.view(token)
+  const d=s.scans.find(v=>v.id===id)
+  if(!d||s.pilot!==id){reset();render();return}
+  if(!flight){
+   flightSquad=online&&selected===online.slot[0]?online.slot.slice(0,2):squads().find(unit=>unit===selected.slice(0,2)||unit.startsWith(selected))||squads()[0]
+   flightZone=null
+  }
+  clearTool();clearInput();surface=null;flight=id;climb=ads=0;zoomLens=1
+  const target=sites[s.orders[selected].z]
+  ;[yaw,pitch]=bearings.get(id)||[Math.atan2(target[1]-d.p[1],target[0]-d.p[0]),-.62]
+  freeLook=true;camera=d.p.slice()
+  showCamera();render()
+ }
+ function paintFlight(now,delta,dt){
+  s=sim.view(token)
+  const d=s.scans.find(v=>v.id===flight)
+  if(!d||s.pilot!==flight)return
+  const val=k=>!wheel&&keys[k]?1:0
+  yaw+=(val('ArrowRight')-val('ArrowLeft'))*dt*1.9/zoomLens
+  pitch=clamp(pitch+(val('ArrowUp')-val('ArrowDown'))*dt*1.3/zoomLens,-1.54,.48)
+  bearings.set(flight,[yaw,pitch])
+  const fx=Math.cos(yaw),fy=Math.sin(yaw)
+  const f=val('KeyW')-val('KeyS'),r=val('KeyD')-val('KeyA'),rise=val('Space')-val('KeyC')
+  const k=1/Math.max(1,Math.hypot(f,r)),blend=1-Math.exp(-delta*15)
+  strideX+=((fx*f-fy*r)*k-strideX)*blend;strideY+=((fy*f+fx*r)*k-strideY)*blend
+  climb+=(rise-climb)*blend
+  if(run&&!wheel&&!pendingPilot&&delta>0&&Math.hypot(strideX,strideY,climb)>.005){
+   sim.send(token,{type:'fly',id:flight,dx:strideX,dy:strideY,dz:climb,dt:Math.min(.1,delta)})
+  }
+  const w=Math.min(front?1920:1280,canvas.clientWidth),h=Math.round(w*canvas.clientHeight/(canvas.clientWidth||1))
+  if(!w||!h)return
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const [x,y]=d.p,eye=d.alt,X=w/2,Y=h/2,L=w*.68*zoomLens
+  surface=city.pickSurface(d.p,eye,yaw,pitch)
+  const sin=Math.sin(pitch),cos=Math.cos(pitch)
+  const project=([u,v],z=0)=>{
+   const a=(u-x)*fx+(v-y)*fy,depth=a*cos+(z-eye)*sin
+   return [X+L*((v-y)*fx-(u-x)*fy)/depth,Y-L*((z-eye)*cos-a*sin)/depth,depth]
+  }
+  c.clearRect(0,0,w,h)
+  const contacts=s.targets.filter(e=>city.dist(d.p,e.pos)<245&&!sim.obscured(d.p,e.pos))
+  if(front)try{
+   front({flight,preset:graphicsModes[quality],w,h,x,y,eye,fx,fy,L,pitch,s,contacts,air:null,now,dt,step:0,ads:0,runPose:0,recoil:0,flashing:false,run,speed,motion:0,elapsed,progress:0,kick,swap:0,shotAge:9})
+  }catch(err){console.error(err);front=null;world.hidden=true;el('quality').hidden=true}
+  if(!front){
+   const horizon=clamp(Y+Math.tan(pitch)*L,0,h)
+   rect(0,0,w,h,'#90bacb');rect(0,horizon,w,h-horizon,'#767f69')
+   const roof=(o,z)=>[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]].map(p=>project(p,z))
+   const boxes=city.objects.filter(o=>o.hp&&Math.hypot(o.x-x,o.y-y)<300).map(o=>[roof(o,o.kind>=6?3:14+3*o.kind),roof(o,0)]).filter(([a,b])=>[...a,...b].every(p=>p[2]>1)).sort((a,b)=>b[0][0][2]-a[0][0][2])
+   for(const [a,b] of boxes){
+    for(let i=0;i<4;i++){const j=(i+1)%4;poly(i%2?'#555c60':'#434d52',...([a[i],a[j],b[j],b[i]].flatMap(p=>p.slice(0,2))))}
+    poly('#979d96',...a.flatMap(p=>p.slice(0,2)))
+   }
+  }
+  const mint='#9affda',ink='#0b1c22e8'
+  c.save();c.shadowColor='#081621';c.shadowBlur=4
+  for(const [i,p] of sites.entries()){
+   const [u,v,z]=project(p,6)
+   if(z>2&&u>45&&u<w-45&&v>76&&v<h-90)textAt(letters[i]+' · '+Math.round(city.dist(p,d.p))+' m',u,v,'#fff2c3',14,'center')
+  }
+  for(const [id,p] of Object.entries(s.pos)){
+   if(!s.health[id])continue
+   const [u,v,z]=project(p,6)
+   if(z>2&&z<240)textAt('+',u,v,id.startsWith(selected)?mint:'#90cfff',17,'center')
+  }
+  highlight=null
+  let nearest=Math.min(76,h*.12)
+  const icons=[]
+  for(const e of contacts){
+   const [u,v,z]=project(e.pos,3)
+   if(z<2||u<0||u>w||v<0||v>h-92)continue
+   const distance=Math.hypot(u-X,v-Y)
+   if(distance<nearest){nearest=distance;highlight=e.id}
+   icons.push({u,v,id:e.id})
+  }
+  for(const {u,v,id} of icons)textAt(id===highlight?'[ Q ]':'◇',u,v,id===highlight?'#ffdc69':'#ff8362',17,'center')
+  if(s.spot){
+   const [u,v,z]=project(s.spot.p,7)
+   if(z>2)textAt('MARK · '+(s.spot.until-s.time)+'s',u,v,'#ffdb73',14,'center')
+  }
+  for(const a of s.events){
+   const [u,v,z]=project(a.p,10)
+   if(z>2)textAt(a.due>s.time?'ARTY '+(a.due-s.time)+'s':'IMPACT',u,v,'#ff8962',16,'center')
+  }
+  for(const dir of [-1,1]){rect(X+dir*15-7,Y,14,2,mint);rect(X,Y+dir*15-7,2,14,mint)}
+  rect(X-1,Y-1,3,3,'white')
+  const remaining=Math.max(0,d.until-s.time-tickFraction()),accent=remaining<5?'#ff965b':mint
+  rect(14,14,176,58,ink);textAt(droneNames[d.kind].toUpperCase()+'  /  UAV '+d.id,25,36,mint,14)
+  textAt('ALT '+Math.round(eye)+' m   '+zoomLens+'×',25,58,'white',14)
+  rect(w-157,14,143,58,ink);textAt('LINK  '+remaining.toFixed(1)+' s',w-145,39,accent,16)
+  rect(w-145,52,119,5,'#54646c');rect(w-145,52,119*Math.min(1,remaining/18),5,accent)
+  if(w>480){
+   const hdg=(Math.round(yaw*180/Math.PI)+450)%360
+   rect(X-55,14,110,33,ink);textAt(String(hdg).padStart(3,'0')+'°  '+['N','NE','E','SE','S','SW','W','NW'][Math.round(hdg/45)%8],X,36,mint,15,'center')
+  }
+  const pin=confirmZone||unitPin()
+  function unitPin(){
+   const point=s.orders[flightSquad]?.anchor
+   return point&&{point,height:city.floorAt(point)}
+  }
+  if(pin){
+   const [u,v,depth]=project(pin.point,pin.height)
+   if(depth>1){
+    const color=confirmZone?'#ffad54':mint
+    c.beginPath();c.arc(u,v,12,0,Math.PI*2);c.strokeStyle=color;c.lineWidth=2;c.stroke()
+    textAt(confirmZone?'LOCKED':label(flightSquad),u,v-21,color,13,'center')
+   }
+  }
+  flightPanel(w,h,now)
+  if(!wheel&&(!run||!locked&&!dragOnly))textAt(!run?'Paused · P to resume':'Click to capture mouse',X,96,'#fff',15,'center')
+  c.restore()
+ }
  function reset(){
+  flight=pendingPilot=null
   clearInput();el('full').hidden=true
 
   if(document.pointerLockElement===canvas)document.exitPointerLock()
@@ -3118,9 +4106,13 @@ const fps=(()=>{
   const view=sim.view(token)
   const id=online?.slot||Object.keys(view.pos).find(r=>r.startsWith(selected))
   if(!id||sim.send(token,{type:'camera',id})!=='OK')return
+  flight=null
   s=sim.view(token)
   const [x,y]=s.pos[id],[a,b]=sites[s.orders[id].z]
   groundLevel=city.floorAt([x,y]);eyeLevel=s.crouched?1.3:3;freeLook=false;camera=[x,y];yaw=Math.atan2(b+(s.side?66:-66)-y,a-x);pitch=0;keys={};held=false;shot=hit=0
+  showCamera()
+ }
+ function showCamera(){
   if(front===undefined){
    try{front=makeFront(world)}catch(err){console.error(err);front=null}
   }
@@ -3135,12 +4127,19 @@ const fps=(()=>{
   cancelAnimationFrame(frame);last=performance.now();frame=requestAnimationFrame(paint)
  }
  function toggle(){
-  if(s.end||$('dialog').open)return
+  if(s.end||pendingPilot||$('dialog').open)return
   if(active){sim.send(token,{type:'camera',id:null});reset()}else enter()
   render()
  }
  const explosions=new WeakMap()
  function sync(){
+  if(pendingPilot)return
+  if(flight){
+   if(s.pilot!==flight){reset();tell('Flight ended · Back to map');queueMicrotask(()=>render(false));return}
+   audio.enabled(run);updateLock()
+   if(!run&&locked){clearInput();document.exitPointerLock()}
+   return
+  }
   if(!s.body){reset();return}
   audio.enabled(run)
   if(!run||!s.health[s.body]){clearInput();silence(s)}
@@ -3152,7 +4151,9 @@ const fps=(()=>{
   }
   if(!run&&document.pointerLockElement===canvas)document.exitPointerLock()
  }
- function look(dx,dy){const zoom=1+(weapons[s.weapon].zoom-1)*ads;dx/=zoom;dy/=zoom;freeLook=true;yaw+=dx*.003;pitch=clamp(pitch-dy*.0025,-.55,.8)}
+ function look(dx,dy){
+  if(flight){yaw+=dx*.003/zoomLens;pitch=clamp(pitch-dy*.0025/zoomLens,-1.54,.48);return}
+  const zoom=1+(weapons[s.weapon].zoom-1)*ads;dx/=zoom;dy/=zoom;freeLook=true;yaw+=dx*.003;pitch=clamp(pitch-dy*.0025,-.55,.8)}
  function fire(){
   const now=performance.now()
   const gun=weapons[s.weapon]
@@ -3224,7 +4225,7 @@ const fps=(()=>{
   document.addEventListener('keydown',e=>{
    if($('dialog').open||e.isComposing||e.target.closest?.('select,input,textarea,[contenteditable=true]'))return
    const code=e.code
-   if(!active&&code!=='KeyF'&&code!=='KeyM')return
+   if(!active&&code!=='KeyF'&&code!=='KeyM'&&code!=='KeyU')return
    if(!bindings.includes(code))return
    if(e.altKey||e.ctrlKey||e.metaKey){
     if(active&&locked&&e.ctrlKey&&!e.metaKey&&!e.altKey)e.preventDefault()
@@ -3240,7 +4241,11 @@ const fps=(()=>{
     }
     return
    }
+   if(pendingPilot)return
+   if(code==='KeyU'){pilot();return}
+   if(code==='KeyF'&&flight){enter();render();return}
    if(code==='KeyF'||code==='KeyM'){toggle();return}
+   if(code==='Escape'&&confirmZone){confirmZone=null;return}
    if(code==='Escape'){if(locked)document.exitPointerLock();else if(run&&!online)play();return}
    if(code==='KeyK'){fullScreen();return}
    if(code==='KeyP'||code==='Space'&&!run){play();return}
@@ -3251,6 +4256,7 @@ const fps=(()=>{
    }
    if(code==='KeyB'){el('sound').click();return}
    audio.unlock()
+   if(flight){commandFlight(code);return}
    if(/^(Digit|Numpad)[1-4]$/.test(code)){equip(+code.slice(-1)-1);return}
    if(code.startsWith('Arrow'))freeLook=true
    if(!run||!s.health[s.body])return
@@ -3304,7 +4310,7 @@ const fps=(()=>{
    canvas.focus({preventScroll:true})
    const resume=!run
    if(resume){play();if(!run)return}
-   if(!s.manual&&s.health[s.body]){
+   if(!flight&&!s.manual&&s.health[s.body]){
     sim.send(token,{type:'move',dx:0,dy:0})
     s=sim.view(token)
    }
@@ -3313,6 +4319,7 @@ const fps=(()=>{
     try{canvas.requestPointerLock()?.catch(fallback)}catch{fallback()}
     return
    }
+   if(flight){drag=[e.clientX,e.clientY];return}
    if(resume)return
    if(e.button===0){
     held=true;doubleRun=false
@@ -3347,6 +4354,7 @@ const fps=(()=>{
     wheel.x=wheel.y=0;wheel.start=-1000
     return
    }
+   if(flight){zoomLens=clamp(zoomLens-Math.sign(e.deltaY),1,3);return}
    if(performance.now()-lastWheel<130)return
    lastWheel=performance.now()
    equip((s.weapon+Math.sign(e.deltaY)+weapons.length)%weapons.length)
@@ -3382,6 +4390,7 @@ const fps=(()=>{
   if(!active)return
   frame=requestAnimationFrame(paint)
   const delta=Math.max(0,Math.min(.2,(now-last)/1000)),dt=Math.min(.05,delta);last=now
+  if(flight){paintFlight(now,delta,dt);return}
   if(run){elapsed+=delta;kick=spring.update(delta)}
   reloadTime()
   const key=k=>!wheel&&keys[k]?1:0
@@ -3637,9 +4646,13 @@ const fps=(()=>{
     if(d>1)textAt('UAV '+Math.round(distance)+' m · '+pulseIn(s.time)+'s',a,t-2.1*L/d,'#ff6a2d',13,'center')
    }
   }
+  for(const flight of s.hostileFlights){
+   const [px,py,depth]=project(...friendlyDrone(flight,s.time+tickFraction()))
+   if(depth>1)textAt('ENEMY '+droneNames[flight.kind].toUpperCase(),px,py-2*L/depth,'#ff815e',12,'center')
+  }
   for(const scan of s.scans){
    const [a,t,d]=project(...friendlyDrone(scan,s.time+tickFraction()))
-   if(d>1)textAt('◆ RECON · '+(scan.until-s.time)+'s',a,t-2*L/d,'#72faff',12,'center')
+   if(d>1)textAt('◆ '+droneNames[scan.kind].toUpperCase()+' · '+(scan.until-s.time)+'s',a,t-2*L/d,'#72faff',12,'center')
   }
   const tagged=s.tags[s.body]>s.time
   const warning=tagged?'SPOTTED · Z prone / X smoke':!s.pvp&&s.enemy[z]>0&&s.down[z]<=s.time&&pulseIn(s.time)<=2?'UAV SWEEP · '+pulseIn(s.time)+'s':''
@@ -3746,7 +4759,42 @@ const fps=(()=>{
   }else rect(X-1,Y-1,2,2,mark)
   c.shadowBlur=0
   const closest=contacts.sort((a,b)=>Math.hypot(a.pos[0]-x,a.pos[1]-y)-Math.hypot(b.pos[0]-x,b.pos[1]-y))[0]
-  const order=s.orders[s.body],wp=order.via?.[s.cursor[s.body]||0]
+  const order=s.orders[s.body],retreat=s.withdraw.includes(s.body)&&order.rally
+  const wp=retreat||order.via?.[s.cursor[s.body]||0]
+  for(const [i,p] of sites.entries())if(s.aid[i]>s.time&&s.secure[i]){
+   const [sx,sy,depth]=project(...p,9)
+   if(depth>1&&sx>48&&sx<w-48)textAt('+ AID · '+(s.aid[i]-s.time)+'s',sx,sy,'#8fffc1',14,'center')
+   if(city.dist(real,p)<=38&&life){rect(w-145,140,133,23,'#0e382ae5');textAt('Aid zone · '+(s.aid[i]-s.time)+'s',w-79,156,'#8fffc1',12,'center')}
+  }
+  for(const a of s.events){
+   const left=a.due-s.time,near=city.dist(real,a.p)<=32
+   const [u,v,d]=project(...a.p,5)
+   if(near||d>1&&u>45&&u<w-45&&v>0&&v<h){
+    const px=near?X:u,py=near?Y-68:v
+    if(left<=0&&near)rect(0,0,w,h,'#ff934337')
+    rect(px-70,py-18,140,25,'#731c15e8')
+    textAt(left>0?'ARTILLERY · '+left+'s':'IMPACT',px,py,'#ffe7be',14,'center')
+   }
+  }
+  if(s.flood){
+   if(city.water(real))textAt('WADING · ⅓ SPEED',X,Y+100,'#b3f6ff',14,'center')
+   city.crossings.forEach((a,i)=>{
+    const p=[a,city.riverAt(a)]
+    if(i>2&&!(s.bridges&(1<<(i-3)))||city.dist(real,p)>175)return
+    const [u,v,d]=project(...p,6)
+    if(d>1&&u>55&&u<w-55&&v>30&&v<h-60)textAt((city.intact(i)?bridgeName(i):'BROKEN')+' · '+Math.round(city.dist(real,p))+' m',u,v,'#ffec9b',13,'center')
+   })
+  }
+  for(const [i,p] of depots.entries()){
+   const d=s.stores[i],distance=city.dist(real,p),left=d.until-s.time
+   if(distance>135&&(!wp||city.dist(wp,p)>1))continue
+   const [px,py,depth]=project(...p,7)
+   const status=d.blocked?'Contested':left>0?left+'s':distance<=18?'Hold '+d.progress+'/3s':Math.round(distance)+' m'
+   if(distance<=18||depth>1&&px>62&&px<w-62&&py>35&&py<h-60){
+    const u=distance<=18?X:px,v=distance<=18?Y+70:py
+    rect(u-65,v-16,130,23,'#0c3535ef');textAt('C'+(i+1)+' · '+status,u,v,'#9bffe4',13,'center')
+   }
+  }
   const [tx,ty]=wp||order.post||order.anchor||sites[z],dest=wp||closest?.pos||(on?[u,v]:[tx,ty]),dir=Math.atan2(dest[1]-y,dest[0]-x)-yaw,angle=Math.atan2(Math.sin(dir),Math.cos(dir))
   if(s.spot){
    const [px,py,depth]=project(...s.spot.p,city.floorAt(s.spot.p)+5.2)
@@ -3757,7 +4805,7 @@ const fps=(()=>{
   }
   const bar=Math.min(w-22,394)
   rect(11,h-74,bar,63,'#101e25e8')
-  textAt(label(s.body)+'   /   '+(wp?'Waypoint '+(1+(s.cursor[s.body]||0)):letters[z]+' · '+zones[z])+'   '+Math.round(Math.hypot(tx-x,ty-y))+' m',22,h-49,'#fff',14)
+  textAt(label(s.body)+'   /   '+(retreat?'Fall back':wp?'Waypoint '+(1+(s.cursor[s.body]||0)):letters[z]+' · '+zones[z])+'   '+Math.round(Math.hypot(tx-x,ty-y))+' m',22,h-49,'#fff',14)
   rect(22,h-18,bar-22,3,'#485259');rect(22,h-18,(bar-22)*s.energy,3,spent?'#ff965b':'#9ae6dd')
   textAt((s.air?'Jump':s.sprint?'Sprint':s.prone?'Prone · Z stand':s.crouched?'Crouched · C stand':city.floorAt(real)?'On rubble':s.manual?'Manual · C crouch':s.tactics[s.body]?.protected?'In cover':'Auto · '+(s.tactics[s.body]?.title||'Moving'))+'   /   '+(wp?'Route '+(angle<-.12?'◀':angle>.12?'▶':'▲'):closest||on?(closest?'Infantry ':'Drone ')+(angle<-.12?'◀':angle>.12?'▶':'▲'):s.down[z]>s.time?'Drone down':'Connected'),22,h-26,'#c8f86d',13)
   rect(w-145,12,133,50,'#101e25e8');textAt(s.reload>s.time?(gun.shell?'Loading '+s.ammo:'Reloading…'):s.ammo+' / '+gun.size,w-79,43,'#fff',19,'center')
@@ -3811,21 +4859,21 @@ const fps=(()=>{
   heard=fresh.at(-1).seq
   audio.volley(fresh,...s.pos[s.body],Math.cos(yaw),Math.sin(yaw),ray)
  }
- return {init,reset,enter,sync,feedback,networkShots,get active(){return active}}
+ return {pilot,linkFlight,init,reset,enter,sync,feedback,networkShots,get active(){return active}}
 })()
 
 
 
 </script><script>
 let tool='',ghost=null,probe=null
-const toolsMap={via:'Route',anchor:'Hold',focus:'Priority',sight:'Sight',smoke:'Smoke',scan:'Recon'}
-const hints={sight:'Click ground · 155 m view · green: clear shot · red: crouch for cover',via:'Mark up to 4 waypoints in order',anchor:'Position within 60 m of the flag',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon UAV · 18 s · map contacts and target priority'}
+const toolsMap={via:'Route',anchor:'Hold',focus:'Priority',rally:'Rally',sight:'Sight',smoke:'Smoke',scan:'Recon'}
+const hints={arty:'Artillery · Click to deploy · 4 SP · Friendly damage',medic:'Medic · Click to deploy · 3 SP',jam:'Jammer · Click to deploy · 3 SP',move:'Click a new drone destination',rally:'Mark a fallback within 110 m · bots withdraw at 35 HP and return at 75 HP',sight:'Click ground · 155 m view · green: clear shot · red: crouch for cover',via:'Mark up to 4 waypoints in order',anchor:'Position within 60 m of the flag',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon UAV · 18 s · map contacts and target priority'}
 function clearTool(){tool='';ghost=null;probe=null}
 function editOrder(patch){
  const o=s.orders[selected]
  if(!draft||draft.slot!=null){
   const first=Object.keys(s.pos).find(k=>k.startsWith(selected))
-  draft={type:'order',id:selected,z:o.z,base:s.v,mode:o.mode||0,drill:o.drill||0,fire:o.fire||0,via:o.via?.slice(s.cursor[first]||0)||[],focus:o.focus,anchor:o.anchor,delay:0}
+  draft={type:'order',id:selected,z:o.z,base:s.v,mode:o.mode||0,drill:o.drill||0,fire:o.fire||0,via:o.via?.slice(s.cursor[first]||0)||[],focus:o.focus,anchor:o.anchor,rally:o.rally,delay:0}
  }
  Object.assign(draft,patch)
  if(draft.mode!==1)delete draft.anchor
@@ -3834,6 +4882,7 @@ function editOption(k,v){
  clearTool();editOrder({[k]:v});render()
 }
 function pickTool(key){
+ supplyOpen=false
  if(fps.active||s.end)return
  tool=tool===key?'':key;ghost=null;probe=null
  render()
@@ -3866,6 +4915,7 @@ function scaleMap(value,cx=0,cy=0){
  zoom=z
  map.style.transform='translate(-50%,-50%) translate('+panX+'px,'+panY+'px) scale('+z+')'
  map.style.setProperty('--inverse',1/z)
+ el('ruler').style.width=(field.clientWidth*z/10)+'px'
  el('scale').textContent=Math.round(z*100)+'%'
  map.classList.toggle('zoomed',z>1)
 }
@@ -3890,8 +4940,10 @@ function installOrders(){
    if(Math.hypot(dx,dy)>4)moved=true
    if(moved){panX=drag[2]+dx;panY=drag[3]+dy;scaleMap(zoom);return}
   }
+  const [x,y]=mapCoords(e)
+  el('coordinates').textContent=String.fromCharCode(65+Math.min(9,Math.max(0,Math.floor(x/100))))+'0'+Math.min(7,Math.max(1,1+Math.floor(y/100)))+' · '+x+', '+y
   if(!tool)return
-  ghost=mapCoords(e)
+  ghost=[x,y]
   const g=el('preview')
   if(g){g.setAttribute('cx',ghost[0]);g.setAttribute('cy',ghost[1])}
  })
@@ -3900,6 +4952,7 @@ function installOrders(){
   if(!tool)return
   e.stopPropagation()
   let p=mapCoords(e)
+  if(['medic','jam','arty','move'].includes(tool)){fieldCommand(tool,{point:p,id:droneOrder});return}
   if(tool==='smoke'||tool==='scan'){deploySupport(tool,p);return}
   if(tool!=='focus'&&!city.open(...p)){
    const q=city.free(p)
@@ -3912,6 +4965,10 @@ function installOrders(){
    if(draft.via.length>=4){tell('Already marked 4 waypoints');return}
    draft.via.push(p)
    if(draft.via.length===4)clearTool()
+  }else if(tool==='rally'){
+   const z=draft?.z??s.orders[selected].z
+   if(city.dist(p,sites[z])>110){tell('Choose a point inside the rally circle');return}
+   editOrder({rally:p});clearTool()
   }else if(tool==='anchor'){
    const z=draft?.z??s.orders[selected].z
    if(city.dist(p,sites[z])>60){tell('Choose a point inside the green circle');return}
@@ -3958,9 +5015,43 @@ function plotOrders(){
   const w=Math.max(25,11*t.length+10)
   out+='<g transform="translate('+p.join(' ')+')"><rect x="'+(-w/2)+'" y="-13" width="'+w+'" height="26" rx="5" fill="#17242b" stroke="'+col+'" stroke-width="2"/><text y="6" fill="'+col+'" text-anchor="middle" font-size="17" font-weight="bold">'+t+'</text></g>'
  }
+ const forecast=arrivalForecast()
+ if(forecast)for(const [i,n] of forecast.next.entries()){
+  if(n===s.power[i])continue
+  const p=sites[i],color=forecast.secure[i]?'#bafa7b':'#ffb37c'
+  badge([p[0],p[1]-82],letters[i]+'  '+s.power[i]+' → '+n+' / '+s.enemy[i],color)
+ }
+ if(o.rally)ring(o.rally,10,'#12725e','#53f5c055','R')
+ if(tool==='rally')ring(sites[z],110,'#12725e','#3edbb31a')
+ for(const [i,q] of (syncArrival?alignOrders(staged,s,city):staged).entries()){
+  const id=Object.keys(s.pos).find(r=>r.startsWith(q.id))
+  if(!id)continue
+  const path=[s.pos[id]]
+  for(const p of [...(q.via||[]),q.anchor||sites[q.z]])path.push(...city.route(path.at(-1),p))
+  if(q.rally)ring(q.rally,11,'#12684f','#9affba44','R'+(i+1))
+  const pts=path.map(p=>p.join(',')).join(' ')
+  out+='<polyline points="'+pts+'" fill="none" stroke="#382414" stroke-width="5"/><polyline points="'+pts+'" fill="none" stroke="#ffb747" stroke-width="3" stroke-dasharray="7 5"/>'
+  badge(path[0],'P'+(i+1)+(q.delay?' +'+q.delay:' '),'#ffc36c')
+ }
+ for(const [i,p] of sites.entries()){
+  if(s.aid[i]>s.time)ring(p,38,s.secure[i]?'#087a52':'#995730','#37c28726','+ '+(s.aid[i]-s.time)+'s')
+  const waiting=s.plans?.filter(q=>q.zone===i)||[]
+  waiting.forEach((q,j)=>badge([p[0],p[1]+98+29*j],'#'+q.n+' '+(q.when==='intercept'?'WAVE':(q.when==='pressure'?'SOS ':'HOLD ')+q.streak+'/3'),'#ffe184'))
+  if(s.watch===i)badge([p[0],p[1]+66],'AUTO','#fcb870')
+ }
  if(s.spot)ring(s.spot.p,12,'#ba3d14','#ff733c33','! '+(s.spot.until-s.time))
  for(const v of s.smoke)ring(v.p,v.radius,'#fff','#405365c7','SMOKE '+(v.until-s.time))
- for(const v of s.scans)ring(v.p,v.radius,'#086967','#36d6ce24','SCAN '+(v.until-s.time))
+ for(const d of s.hostileFlights)ring(d.p,d.radius,'#ab341d','#ff4b1912','ENEMY '+droneNames[d.kind]+' '+(d.until-s.time))
+ for(const v of s.scans){
+  const color=v.kind==='jam'?'#69359b':v.kind==='medic'?'#097347':'#086967'
+  ring(v.p,v.radius,color,color+'22',droneNames[v.kind]+' '+(v.until-s.time))
+  const goal=v.to||s.pos[v.follow]
+  if(goal)out+='<path d="M'+v.p.join(' ')+'L'+goal.join(' ')+'" stroke="'+color+'" stroke-width="3" stroke-dasharray="5 5"/>'
+ }
+ for(const a of s.events){
+  const left=a.due-s.time
+  ring(a.p,32,'#c53718',left>0?'#ff3e1a47':'#ffb339ad',left>0?'ARTY '+left+'s':'IMPACT')
+ }
  if(o.focus)ring(o.focus,36,'#b53814','#ff733c33',o.drill===1?'TRIGGER':'◎')
  if(o.drill===1&&!o.focus&&o.fire!==2)for(const id of people)if(s.health[id])ring(s.pos[id],45,'#784820','#ffb5240c')
  if(tool==='anchor')ring(sites[z],60,'#23582b','#97ec5833')
@@ -3971,10 +5062,21 @@ function plotOrders(){
   }
   const points=pts.map(p=>p.join(',')).join(' ')
   out+='<polyline points="'+points+'" fill="none" stroke="#1b2b32" stroke-width="6"/><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-dasharray="9 5"/>'
-  via.forEach((p,i)=>badge(p,String(i+1),color))
+  via.forEach((p,i)=>badge(p,cacheIndex(p)>=0?'C'+(cacheIndex(p)+1):String(i+1),color))
+  if(draft&&draft.slot==null){
+   let total=0
+   for(let j=1;j<pts.length;j++){
+    const a=pts[j-1],b=pts[j],len=city.dist(a,b)
+    for(let d=100-total%100;d<len;d+=100){
+     const x=a[0]+(b[0]-a[0])*d/len,y=a[1]+(b[1]-a[1])*d/len
+     out+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#ffdc70" stroke="#132835" stroke-width="2"/>'
+    }
+    total+=len
+   }
+  }
  }
  if(o.anchor||o.post)badge(o.post||o.anchor,'⚑',color)
- if(tool)out+='<circle id="preview" cx="'+(ghost?.[0]??-200)+'" cy="'+(ghost?.[1]??-200)+'" r="'+({smoke:32,scan:94,focus:36}[tool]||9)+'" stroke="#17242b" stroke-width="2" fill="#dcff8466" stroke-dasharray="6 3"/>'
+ if(tool)out+='<circle id="preview" cx="'+(ghost?.[0]??-200)+'" cy="'+(ghost?.[1]??-200)+'" r="'+({smoke:32,scan:94,focus:36,arty:32,medic:36,jam:74,move:15}[tool]||9)+'" stroke="#17242b" stroke-width="2" fill="#dcff8466" stroke-dasharray="6 3"/>'
  return out
 }
 function optionsPanel(){
@@ -3989,6 +5091,7 @@ function optionsPanel(){
  if(!draft&&o.start>s.time)html+='<p class="lime">Moving out in '+(o.start-s.time)+' s</p>'
  const chips=[]
  if(n)chips.push('<button onclick="editOrder({});draft.via.pop();render()">Route · '+n+' ↶</button>')
+ if(o.rally)chips.push('<button onclick="editOption(&quot;rally&quot;,null)">Rally ×</button>')
  if(o.anchor)chips.push('<button onclick="editOption(\'anchor\',null)">Hold ×</button>')
  if(o.focus)chips.push('<button onclick="editOption(\'focus\',null)">Priority ×</button>')
  if(chips.length)html+='<div class="chips">'+chips.join('')+'</div>'
@@ -3999,10 +5102,262 @@ function scopePanel(){
  const root=selected[0]
  return '<div class="pick scope">'+[root,...kids(root)].map((id,j)=>'<button class="'+(selected===id?'active':'')+'" onclick="choose(\''+id+'\')">'+(j?'Sq. '+(+root+1)+'.'+j:'All squads')+'</button>').join('')+'</div>'
 }
+function cacheIndex(p){return depots.findIndex(a=>city.dist(a,p)<1)}
+function addCache(i){
+ if(s.player||s.end||operationPending)return
+ const via=(draft?.via||[]).slice()
+ if(via.some(p=>cacheIndex(p)===i))return tell('Cache already on route')
+ if(via.length>=4)return tell('Remove a waypoint first')
+ clearTool();supplyOpen=false
+ editOrder({via:[...via,depots[i].slice()]});render()
+ $('aside').querySelector('.forecast')?.scrollIntoView({block:'nearest'})
+ tell('Cache '+(i+1)+' · Hold 3s for up to 4 SP, then continue')
+}
+function routeEstimate(o){
+ const info=marchEstimate(o,s,city)
+ if(!info)return 'No active route'
+ const {metres,seconds,wet,bonus}=info
+ return metres+' m · ~'+seconds+'s'+(wet?' · '+wet+' m wading':'')+(bonus?' · up to +'+bonus+' SP':'')
+}
+function arrivalForecast(){
+ if(!s.supply||!draft&&!staged.length||draft?.slot!=null)return ''
+ let orders=draft?[...staged.filter(q=>!q.id.startsWith(draft.id)&&!draft.id.startsWith(q.id)),draft]:staged
+ if(!draft&&syncArrival)orders=alignOrders(orders,s,city)
+ const next=s.power.slice()
+ let excluded=0
+ for(const [id,p] of Object.entries(s.pos)){
+  const q=orders.find(o=>id.startsWith(o.id))
+  if(!q||!s.health[id])continue
+  if(s.loadouts[id]?.human||id===s.body&&s.manual||s.withdraw.includes(id)){excluded++;continue}
+  for(const [z,a] of sites.entries())if(city.dist(a,p)<=65&&(s.pvp||s.orders[id].z===z))next[z]--
+  next[q.z]++
+ }
+ const secure=next.map((n,z)=>n>s.enemy[z]&&n>(s.until>s.time&&s.boost===z?2:0)&&s.hp[z]>(s.pvp?50:0))
+ const delta=1+secure.filter(Boolean).length+Number(secure[0]&&secure[1])+Number(secure[1]&&secure[2])-s.supply.income
+ return {next,secure,orders,delta,excluded}
+}
+function projection(){
+ const effect=arrivalForecast()
+ if(!effect)return ''
+ const {next,secure,orders,delta,excluded}=effect
+ return `<div class="forecast"><small>After arrival · ${delta>0?'+':''}${delta} SP / delivery</small>
+ <div class="pick">${next.map((n,z)=>`<b class="${secure[z]?'lime':'orange'}">${letters[z]} ${s.power[z]}→${n} / ${s.enemy[z]}</b>`).join('')}</div>
+ <p>${orders.map(q=>label(q.id)+' · '+routeEstimate(q)).join('<br>')}</p>
+ <p>Allies / enemies · Current flags and opposition. Travel assumes no contact.${excluded?' Skipped '+excluded+' players or withdrawals.':''}</p></div>`
+}
+
+</script><script>
+let syncArrival=false
+let trigger='',triggerZone=0
+let staged=[],supplyOpen=false,operationPending=false
+function resetStrategy(){
+ syncArrival=false;trigger='';triggerZone=0;staged=[];supplyOpen=false;operationPending=false
+}
+function strategyTab(flag){
+ supplyOpen=flag;clearTool();render();$('aside').scrollTop=0
+}
+function stageOrder(){
+ if(!draft||draft.slot!=null||operationPending)return
+ if(staged.some(q=>q.id!==draft.id&&(q.id.startsWith(draft.id)||draft.id.startsWith(q.id))))return tell('Remove overlapping platoon or squad first')
+ if(s.player&&draft.z!==s.orders[s.player].z)return tell('Use Confirm to request a transfer')
+ staged=staged.filter(q=>q.id!==draft.id)
+ staged.push(structuredClone(draft))
+ draft=null;clearTool();render();tell('Staged · Select another unit or launch the plan')
+}
+function reviseOrder(i){
+ if(operationPending)return
+ selected=staged[i].id;draft=structuredClone(staged[i]);clearTool();render()
+}
+function operationResult(result){
+ operationPending=false
+ if(result==='Accepted'||result==='Armed'){staged=[];draft=null;trigger='';syncArrival=false}
+ if(result==='Armed'){supplyOpen=2;$('aside').scrollTop=0}
+ tell(result==='Accepted'?'Operation launched':result)
+ render()
+}
+function launchPlan(){
+ if(operationPending||draft||!staged.length)return
+ if(staged.some(q=>q.base!==s.v)){
+  for(const q of staged)q.base=s.v
+  render();tell('Plan updated · Review routes before launch');return
+ }
+ const result=sim.send(token,{type:'operation',base:s.v,orders:staged,sync:syncArrival,when:trigger||undefined,zone:triggerZone})
+ if(result==='Sending…'){operationPending=true;render()}
+ else operationResult(result)
+}
+function planPanel(){
+ if(!staged.length)return ''
+ const preview=syncArrival?alignOrders(staged,s,city):staged
+ const changed=staged.some(q=>q.base!==s.v)
+ return `<section class="ops"><small class="orange">Operation · ${staged.length} staged</small>
+ ${preview.map((q,i)=>`<div class="row"><button class="wide" onclick="reviseOrder(${i})">${label(q.id)} → ${letters[q.z]} · ${q.drill?drills[q.drill]:stances[q.mode]} · ${q.delay?'+'+q.delay+'s':'Now'}</button><button aria-label="Remove order" onclick="if(operationPending)return;staged.splice(${i},1);render()">×</button></div>`).join('')}
+ ${staged.length>1?`<button class="wide ${syncArrival?'primary':''}" onclick="syncArrival=!syncArrival;render()">${syncArrival?'✓ ':''}Sync arrival</button><p>Recalculate departures at launch. Set delays are minimum waits.</p>`:''}
+ ${s.player?'':triggerPanel()}
+ <button class="wide primary" onclick="launchPlan()" ${draft||operationPending?'disabled':''}>${operationPending?'Sending…':changed?'Review against plan v'+s.v:trigger?'Arm plan':'Launch together'}</button>
+ <p>${draft?'Stage or cancel the open draft first.':changed?'The plan changed. Review before replacing orders.':'Start delays count from launch.'}</p></section>`
+}
+function spendSupply(item,z){
+ const result=sim.send(token,{type:'supply',item,z})
+ tell(result);render()
+}
+function riverPanel(){
+ const editable=!s.time&&!run&&!s.bridges&&(!online||online.host&&!online.started)
+ if(!editable&&!s.flood)return ''
+ return `<section class="river"><div class="row"><small>Silent River</small>${editable?`<button class="push" onclick="act({type:'river',on:${!s.flood}})">High water · ${s.flood?'On':'Off'}</button>`:'<small class="push orange">High water</small>'}</div>
+ <p>${s.flood?'Wading takes 3× as long. Click 3 SP on the river to open a permanent crossing for both sides.':'Enable before start for slower water crossings and buildable bridges.'}</p></section>`
+}
+function strategyPanel(){
+ if(supplyOpen===3)return supportPanel()
+ if(supplyOpen===2)return frontPanel()
+ const {points,income,prices}=s.supply
+ const buy=(item,label,locked,z)=>`<button class="wide" onclick="spendSupply('${item}',${z})" ${locked||prices[item]>points?'disabled':''}>${label} · ${prices[item]} SP</button>`
+ const tick=15-s.time%15
+ return `<section><div class="row"><small>Supply</small><b class="push lime">${points} / 16 SP</b></div>
+ <div class="spMeter"><div style="width:${points/16*100}%"></div></div>
+ <p>Next delivery in ${tick}s · +${Math.min(16-points,income)} SP at current control</p>
+ <p>Every 15s earn 1 SP, plus 1 per secure district and 1 per connected pair. Keep a soldier inside 65 m and outnumber the enemy.${s.pvp?' Your team must own the flag.':''}</p>
+ <div class="row">${buy('smoke','Smoke',s.stock.smoke>=3)}${buy('scan','UAV',s.stock.scan>=2)}</div>
+ ${buy('reserve','Refill reserve',s.charges>=2)}
+ <p>Stock · Smoke ${s.stock.smoke}/3 · UAV ${s.stock.scan}/2 · Reserve ${s.charges}/2</p></section>
+ ${s.flood?`<section><small>Shared crossings</small><div class="row">${[0,1].map(i=>s.bridges&(1<<i)?'<b class="wide lime">C'+(i+1)+' open</b>':buy('bridge','Pontoon C'+(i+1),false,i)).join('')}</div></section>`:''}
+ <section><small>Field caches · C1 / C2</small><p>Click a teal cache on the map to add a stop. Hold within 18 m for 3s to earn up to 4 SP. Both sides share a 40s cooldown. Opposing players and bots block collection in PvP.</p></section>
+ <section><small>District support</small><p>Aid stations heal nearby allies for 10 HP/s after 2s without damage. Range 38 m. Lasts 30s and pauses treatment if control slips.</p></section>
+ ${sites.map((_,z)=>{
+  const diff=s.power[z]-s.enemy[z],left=s.aid[z]-s.time,held=s.secure[z],lost=!s.pvp&&!s.hp[z]
+  const state=lost?'Lost':held?'Secure':diff<0?'Outnumbered':diff===0&&s.enemy[z]?'Contested':s.power[z]?'Securing':'Ungarrisoned'
+  const eta=s.pvp&&s.hp[z]>50&&diff<0?Math.ceil((s.hp[z]-50)/Math.min(12,-5*diff)):!s.pvp&&!lost&&diff<0?Math.ceil(s.hp[z]/(-diff*.93)):0
+  return `<section><div class="row"><b>${letters[z]} · ${zones[z]}</b><small class="push ${held?'lime':'orange'}">${state}</small></div>
+  <p>${s.power[z]} allies vs ${s.enemy[z]} enemies${eta?' · ~'+eta+'s to '+(s.pvp?'neutral':'loss')+' at this rate':''}</p>
+  ${left>0?'<p class="lime">Aid '+(held?'active':'offline')+' · '+left+'s</p>':buy('aid','Aid station',!held,z)}
+  <div class="row"><button class="wide" onclick="act({type:'reserve',z:${z}})" ${lost||!s.charges||s.until>s.time?'disabled':''}>Reserve +2</button><button class="wide ${s.watch===z?'primary':''}" onclick="act({type:'watch',z:${s.watch===z?-1:z}})" ${lost?'disabled':''}>${s.watch===z?'Disarm':'Auto reserve'}</button></div></section>`
+ }).join('')}
+ <section><p>Auto reserve watches one district. If enemies outnumber your side, it commits one available reserve for 24s and disarms.</p></section>`
+}
+const conditions={'':'Launch now',secure:'Secure for 3s',pressure:'Outnumbered for 3s',intercept:'Wave warning'}
+function triggerPanel(){
+ const options=Object.entries(conditions).filter(([key])=>key!=='intercept'||!s.pvp&&s.time<100)
+ if(!options.some(([k])=>k===trigger))options.push(['intercept','Warning expired'])
+ return `<div class="row"><select aria-label="Launch condition" onchange="trigger=this.value;this.blur();render()">
+ ${options.map(([k,name])=>`<option value="${k}" ${k===trigger?'selected':''}>${name}</option>`).join('')}</select>
+ ${trigger?`<select aria-label="Watch district" style="width:39%" onchange="triggerZone=+this.value;this.blur();render()">${zones.map((name,z)=>`<option value="${z}" ${z===triggerZone?'selected':''}>${letters[z]} · ${name}</option>`).join('')}</select>`:''}</div>`
+}
+function armedPanel(p){
+ return `<section class="ops"><small class="orange">#${p.n} · ${letters[p.zone]} · ${conditions[p.when]}${p.sync?' · Sync':''}</small>
+ ${p.when==='intercept'?'':`<div class="spMeter"><div style="width:${100*p.streak/3}%"></div></div><p>${p.streak}/3s · ${p.streak===3?'Launching next tick':'Watching '+zones[p.zone]}</p>`}
+ ${p.orders.map(q=>`<p>${label(q.id)} → ${zones[q.z]} · ${q.drill?drills[q.drill]:stances[q.mode||0]}${q.delay?' +'+q.delay+'s':''}</p>`).join('')}
+ <div class="row">${['launch','cancel'].map(a=>`<button class="wide" onclick="act({type:'contingency',n:${p.n},action:'${a}'})">${a==='launch'?'Launch now':'Cancel'}</button>`).join('')}</div></section>`
+}
+// Estimate unopposed travel from both soldiers, including terrain costs.
+function reinforcement(z){
+ const busy=[...staged,...s.plans.flatMap(p=>p.orders),...s.pending]
+ const candidates=[]
+ for(const id of roles.filter(r=>r.length===2)){
+  const from=s.orders[id].z,men=kids(id)
+  if(from===z||!s.secure[from]||s.warning===from||busy.some(q=>id.startsWith(q.id)||q.id.startsWith(id)||q.recall===id))continue
+  const left=s.power[from]-2-(s.boost===from&&s.until>s.time?2:0)
+  if(left<=s.enemy[from])continue
+  if(men.some(i=>s.health[i]<50||s.loadouts[i]?.human||s.body===i||s.withdraw.includes(i)||s.loadouts[i]?.pinned||
+    s.orders[i].z!==from||s.orders[i].start>s.time||city.dist(s.pos[i],sites[from])>65))continue
+  let eta=0
+  for(const i of men){
+   let a=s.pos[i],cost=0
+   const path=city.route(a,sites[z])
+   if(!path.length){eta=Infinity;break}
+   for(const b of path){cost+=city.travel(a,b);a=b}
+   eta=Math.max(eta,Math.ceil(cost/[34,43,30][s.profile]))
+  }
+  if(Number.isFinite(eta))candidates.push({id,from,left,eta})
+ }
+ return candidates.sort((a,b)=>a.eta-b.eta||b.left-a.left)[0]
+}
+function reviewTransfer(id,z){
+ if(draft||reinforcement(z)?.id!==id)return tell('Situation changed · review the front')
+ choose(id)
+ editOrder({z,mode:0,drill:0,fire:0,via:[],anchor:null,focus:null,rally:null})
+ render();$('aside').scrollTop=$('aside').scrollHeight
+}
+function frontPanel(){
+ const held=s.hp.filter(v=>v>50).length,other=s.hp.filter(v=>v<50).length
+ const final=s.pvp?s.score.map((n,i)=>n+(140-s.time)*(i?other:held)):[]
+ const summary=s.pvp?'Projected score '+final.join(' – ')+' if flags stay unchanged':s.hp.filter(Boolean).length+' districts standing · Keep at least two'
+ const rows=sites.map((_,z)=>{
+  const diff=s.power[z]-s.enemy[z],hp=s.hp[z],lost=!s.pvp&&!hp
+  const deadline=diff<0&&!lost?(s.pvp?Math.max(0,Math.ceil((hp-50)/Math.min(12,-5*diff))):Math.ceil(hp/(-diff*.93))):0
+  const warn=s.warning===z?10-s.time%10:0
+  const state=lost?'Lost':warn?'Wave in '+warn+'s':deadline?'~'+deadline+'s to '+(s.pvp?'neutral':'loss'):s.secure[z]?'Secure':diff<0?'Outnumbered':diff>0?'Securing':'Tied'
+  const unit=!lost&&(!s.secure[z]||warn)?reinforcement(z):null
+  const late=unit&&(deadline||warn)&&unit.eta>=(deadline||warn)
+  return {priority:deadline||warn||(!s.secure[z]&&!lost?150:200),html:`<section><div class="row"><b>${letters[z]} · ${zones[z]}</b><small class="push ${s.secure[z]&&!warn?'lime':'orange'}">${state}</small></div>
+  <p>${s.power[z]} allies vs ${s.enemy[z]} enemies · ${Math.ceil(hp)}% ${s.pvp?'control':'integrity'}</p>
+  ${unit?`<p>${label(unit.id)} from ${letters[unit.from]} · ${unit.left} left vs ${s.enemy[unit.from]} there</p>
+  <button class="wide" ${draft?'disabled':''} onclick="reviewTransfer('${unit.id}',${z})">Review transfer · ~${unit.eta}s${late?' · Late':''}</button>`:!lost&&!s.secure[z]?'<p>No spare squad available</p>':''}
+  ${!lost&&(late||!unit)&&(warn||diff<0)&&s.charges&&s.until<=s.time?`<button class="wide primary" onclick="act({type:'reserve',z:${z}})">Reserve +2 · 24s</button>`:''}</section>`}
+ })
+ return `<section><small>Front · ${140-s.time}s left</small><p>${summary}</p>
+ <p>${s.plans.length?'Reassigning a unit cancels its entire armed plan.':'Stage orders and choose a launch condition in Orders.'}</p></section>
+ ${s.plans.map(armedPanel).join('')}${rows.sort((a,b)=>a.priority-b.priority).map(r=>r.html).join('')}
+ <section><p>Travel estimates assume no contact. Transfers leave a local majority without temporary reserves. ${draft?'Finish the current draft to review another transfer.':''}</p></section>`
+}
+const droneNames={scan:'Recon',medic:'Medic',jam:'Jammer'}
+let droneOrder=null
+function fieldCommand(action,extra={}){
+ clearTool()
+ const result=sim.send(token,{type:'fieldOps',action,...extra})
+ tell(result);render()
+}
+function placeField(action,id){
+ if(fps.active||s.end)return
+ clearTool();tool=action;droneOrder=id;render()
+}
+function escort(id){
+ const unit=Object.keys(s.pos).find(k=>k.startsWith(selected)&&s.health[k])
+ if(unit)fieldCommand('follow',{id,unit})
+ else tell('Select a live unit in Orders')
+}
+function directorPanel(){
+ const {enabled,reserve,last,next,crew}=s.director
+ const wait=Math.max(next,s.pvp?15:40)-s.time
+ const status=!enabled?'Manual':wait>0?'Review in '+wait+'s':'Monitoring districts'
+ const toggle=(on,n)=>"fieldCommand('director',{on:"+on+",reserve:"+n+"})"
+ return `<section class="ops"><div class="row"><small>AI support</small>
+ <button class="push ${enabled?'primary':''}" onclick="${toggle(!enabled,reserve)}">${enabled?'On':'Off'}</button></div>
+ <p>${status} · Keep for player</p>
+ <div class="pick">${[0,4,8].map(n=>`<button class="${reserve===n?'active':''}" onclick="${toggle(enabled,n)}">${n} SP</button>`).join('')}</div>
+ <p>AI keeps your last recon charge. Take over any drone with Move or Follow.</p>
+ ${last?`<p class="lime">${clock(last.time)} · ${last.action.toUpperCase()} · ${zones[last.z]}<br>${last.reason}</p>`:''}</section>`
+}
+function supportPanel(){
+ const points=s.supply.points,left=s.artyReady-s.time
+ const launch=(kind,name,cost,disabled)=>`<button class="wide ${tool===kind?'primary':''}" onclick="placeField('${kind}')" ${disabled?'disabled':''}>${name} · ${cost}</button>`
+ const active=s.scans.map(d=>`<section class="ops"><small>${droneNames[d.kind]} #${d.id}${d.ai?" · AI":""} · ${d.until-s.time}s</small>
+ <p>${d.pilot?'Piloted':d.follow?'Following '+label(d.follow):d.to?'Relocating':'Orbiting'} · ${d.radius} m</p>
+ <button class="wide primary" onclick="fps.pilot(${d.id})" ${d.pilot?'disabled':''}>${d.pilot?'In use':'Pilot · U'}</button>
+ <div class="row"><button onclick="placeField('move',${d.id})">Move</button><button onclick="escort(${d.id})">Follow</button><button onclick="fieldCommand('recall',{id:${d.id}})">Recall</button></div></section>`).join('')
+ const crew=s.engineers.map(id=>{
+  const j=s.jobs.find(a=>a.id===id)
+  return `<p>${label(id)} · ${j?bridgeName(j.i)+' '+(j.progress?j.progress+'/5s':'en route'):!s.health[id]?'Down':s.body===id||s.loadouts[id]?.human?'Player':s.health[id]<=35?'Wounded':'Ready'}</p>`
+ }).join('')
+ const repair=city.crossings.map((x,i)=>{
+  if(!(s.broken&(1<<i)))return ''
+  const job=s.jobs.find(j=>j.i===i)
+  return `<button class="wide" onclick="fieldCommand('${job?'cancel':'repair'}',{i:${i}})">${job?'Cancel repair':'Send engineer'} · ${bridgeName(i)}</button>`
+ }).join('')
+ return directorPanel()+`<section><div class="row"><small>Support</small><b class="push lime">${points} SP</b></div>
+ ${launch('arty','Artillery',left>0?left+'s':'4 SP',left>0||points<4)}
+ <p>Click the map. Both teams see a 4s warning. Deals 60 HP to both sides within 32 m and destroys bridges at their center. Cooldown 25s.</p></section>
+ <section><small>Drone control · 18s</small>
+ ${launch('scan','Recon',s.stock.scan+' left',!s.stock.scan)}
+ <div class="row">${['medic','jam'].map(k=>launch(k,droneNames[k],'3 SP',points<3||s.scans.some(d=>d.kind===k))).join('')}</div>
+ <p>Medic restores 6 HP/s. Jammer blocks enemy drone marks. Follow tracks a soldier in ${label(selected)}. Recall ends the flight.</p></section>
+ ${active}
+ <section><small>Engineers</small>${s.flood?`<button class="wide ${s.autoRepair?'primary':''}" onclick="fieldCommand('auto',{on:${!s.autoRepair}})">Auto repair · ${s.autoRepair?'On':'Off'}</button>
+ <button class="wide ${s.director.crew?'primary':''}" onclick="fieldCommand('crew')">Adaptive repair · ${s.director.crew?(s.director.enabled?'On':'Paused'):'Off'}</button>
+ ${repair}${crew}<p>Adaptive sends one engineer where traffic or district pressure calls for a crossing. Auto repairs every break. Repairs take 5s at the bank. Cancel switches to manual.</p>`:'<p>Enable High water before the match to use bridge repairs.</p>'}</section>`
+}
 
 </script><script>
 let online=null
-function joinRoom(key){
+function joinRoom(key,name){
  const world=newCity(sites),smoke=tacticalLayer(world,sites,[],{},null,()=>{})
  let latest,previous,at=0,period=40,queue=[],id,round,roster='',camera=null,done=false
  const link=online={
@@ -4011,16 +5366,17 @@ function joinRoom(key){
   send(_,cmd){
    if(cmd.type==='camera')camera=cmd.id
    if(queue.length>=40){
-    const i=queue.findIndex(c=>c.type==='move')
+    const i=queue.findIndex(c=>c.type==='move'||c.type==='fly')
     if(i===-1)return 'Busy'
     queue.splice(i,1)
    }
    queue.push(cmd)
+   if(cmd.type==='pilot'||cmd.type==='uavOrder')return 'Sending…'
    if(cmd.type==='weapon'){
     latest.weapon=cmd.index;latest.ammo=latest.mags[cmd.index]
    }
    if(cmd.type==='support')return 'Accepted'
-   return ['order','reserve','decide','style','radio','spot'].includes(cmd.type)?'Sending…':'OK'
+   return ['order','reserve','operation','contingency','fieldOps','river','supply','watch','decide','style','radio','spot'].includes(cmd.type)?'Sending…':'OK'
   },
   view(){
    const f=Math.min(1,(performance.now()-at)/period)
@@ -4028,14 +5384,23 @@ function joinRoom(key){
    const pos={...latest.pos}
    if(previous)for(const r in pos)pos[r]=mix(previous.pos[r],pos[r])
    const targets=previous?latest.targets.map(e=>({...e,pos:mix(previous.targets.find(q=>q.id===e.id)?.pos,e.pos)})):latest.targets
-   return {...latest,pos,targets,body:camera}
+   const scans=latest.scans.map(d=>{
+    const a=previous?.scans.find(q=>q.id===d.id)
+    if(!a?.alt||!d.alt)return d
+    return {...d,p:mix(a.p,d.p),alt:a.alt+(d.alt-a.alt)*f}
+   })
+   return {...latest,pos,targets,scans,body:camera}
   }
  }
  function update(data){
+  const display=!!el('desk')&&$('dialog').open
+  const wasStarted=link.started
+  const changed=JSON.stringify(data.lobby)!==JSON.stringify(link.lobby)||data.invite!==link.invite
+  link.lobby=data.lobby
   const fresh=data.round!==round||latest?.side!==data.state.side
   if(fresh){
    if(data.state.pvp)names.splice(0,3,"Alpha","Bravo","Charlie")
-   link.yaw=null
+   resetStrategy();link.yaw=null
    if(round||data.state.pvp)worldReset(data.state.pvp)
    fps.reset();clearTool();scaleMap(1);lastMap=-1;queue=[];camera=null
    clearTimeout(timer);timer=null;speed=1;token=0;selected=data.slot[0];draft=null
@@ -4043,9 +5408,12 @@ function joinRoom(key){
    if($('dialog').open)$('dialog').close()
   }
   const state=data.state
-  const redraw=link.invite!==data.invite||fresh||latest.time!==state.time||latest.v!==state.v||run!==data.running||
+  if(data.replies.some(([k,v])=>k==='pilot'&&v==='OK'))camera=null
+  city.setRiver(state.flood,state.bridges,state.broken)
+  const riverChanged=latest?.flood!==state.flood||latest?.bridges!==state.bridges||latest?.broken!==state.broken||latest?.opsVersion!==state.opsVersion||latest?.events.length!==state.events.length||latest?.scans.length!==state.scans.length
+  const redraw=riverChanged||link.invite!==data.invite||fresh||latest.time!==state.time||latest.v!==state.v||run!==data.running||
     link.host!==data.host||link.started!==data.started||String(link.counts)!==String(data.counts)||roster!==data.roster.join()||latest.stock.scan!==state.stock.scan||latest.stock.smoke!==state.stock.smoke||
-    latest.pending.length!==state.pending.length||latest.charges!==state.charges||data.replies.length
+    latest.pending.length!==state.pending.length||latest.plans?.length!==state.plans?.length||latest.watch!==state.watch||latest.supply?.points!==state.supply?.points||latest.charges!==state.charges||data.replies.length
   previous=fresh?null:link.view()
   const now=performance.now()
   period=Math.max(15,Math.min(160,now-at));at=now
@@ -4064,8 +5432,13 @@ function joinRoom(key){
    el('restart').disabled=!data.host
    render(!state.end||!previous?.end)
   }
+  if(display&&!wasStarted&&data.started)$('dialog').close()
+  else if(!data.started&&(fresh||display&&(changed||riverChanged)))showLobby()
+  else if(data.started&&display&&changed&&!fresh)showLobby()
   for(const [type,result] of data.replies){
-   if(type==='fire')fps.feedback(result)
+   if(type==='pilot')fps.linkFlight(result)
+   else if(type==='operation')operationResult(result)
+   else if(type==='fire')fps.feedback(result)
    else if(type!=='support'||result!=='Accepted')tell(result)
   }
  }
@@ -4080,7 +5453,8 @@ function joinRoom(key){
   if(done)return
   const startTime=performance.now()
   try{
-   packet??=JSON.stringify({key,id,seq:++seq,joinId,yaw:link.yaw,join:!id,round,commands:queue.splice(0)})
+   packet??=JSON.stringify({key,id,name,retry:link.retry,seq:++seq,joinId,yaw:link.yaw,join:!id,round,commands:queue.splice(0)})
+   link.retry=false
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
     body:packet,signal:AbortSignal.timeout(4000)})
    if(!res.ok)throw Error('Connection lost')
@@ -4096,7 +5470,7 @@ function joinRoom(key){
    if(done)return
    if(packet&&retries++<3){
     tell('Reconnecting…')
-    queue=queue.filter(c=>c.type!=='move'&&c.type!=='fire')
+    queue=queue.filter(c=>c.type!=='move'&&c.type!=='fly'&&c.type!=='fire')
     setTimeout(poll,300*retries);return
    }
    console.error(err);leaveRoom()
@@ -4121,7 +5495,6 @@ function sidePicker(){
   (online.started?'<p>Teams locked until restart</p>':'<button class="primary wide" onclick="switchSide()">Join '+teamName(1-s.side)+'</button>')
 }
 function switchSide(){
- if($('dialog').open)$('dialog').close()
  online.send(0,{type:'side',side:1-s.side})
 }
 function inviteButton(){
@@ -4129,7 +5502,7 @@ function inviteButton(){
  return online.invite?'<button class="primary wide" onclick="copyInvite(this)">Copy invite link</button>':'<p>Connecting to Cloudflare…</p>'
 }
 async function copyInvite(button){
- const url=online?.invite
+ const url=online?.invite||(!online.internet?location.href:'')
  if(!url)return
  try{
   await navigator.clipboard.writeText(url)
@@ -4137,10 +5510,130 @@ async function copyInvite(button){
   setTimeout(()=>button.textContent='Copy invite link',1800)
  }catch{prompt('Copy this private room link',url)}
 }
-function roomPanel(){
- if(!online)return modal('Multiplayer','<p><b>Internet</b> · Run Start-Online-PvP.cmd or Start-Online-Coop.cmd on the host PC. Open the local link, click Copy invite link and send it to friends. Keep the console open. Anyone with the link can join.</p><p><b>LAN</b> · For PvP run <b>Start-PvP.cmd</b> and choose North or South before the host starts. Each team has 12 soldiers. For co-op run <b>Start-Coop.cmd</b> from the multiplayer package on one PC with Node.js 20+. Open the first link, then share the LAN link with friends on the same trusted network.</p><p>Everyone controls a separate soldier. The first player controls the clock. Map orders and support are shared.</p>')
- if(!online.slot)return
- modal(s.pvp?'PvP · '+teamName(s.side):'Co-op · '+online.players.length+'/12',(s.pvp?sidePicker()+'<p>Hold districts to earn one point each per second. Most points after 140 seconds wins. Blue marks your team.</p>':'')+'<p>F deploys your soldier. Map orders, reserves and support are shared. The host controls the clock.</p>'+inviteButton()+online.players.map((r,i)=>'<p>'+label(r)+(r===online.slot&&online.host?' · Host':'')+(r===online.slot?' · You':'')+'</p>').join('')+'<button onclick="online.leave()">Leave room</button>')
+
+</script><script>
+const lobbyHost=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.port==='8810'
+let roomMode='pvp',screenStamp=''
+function callsign(value){
+ try{if(value)localStorage.setItem('silent.name',value)
+  return localStorage.getItem('silent.name')||''}catch{return value||''}
+}
+function artwork(){
+ const towers=Array.from({length:43},(_,i)=>{
+  const x=i*21,y=112+Math.round(30*Math.sin(i*17)+17*Math.cos(i*4))
+  return '<path d="M'+x+' 200V'+y+'h18v105" fill="#243941"/><path d="M'+(x+3)+' '+(y+5)+'h12" stroke="#e6c19a" stroke-dasharray="2 3" opacity=".6"/>'
+ }).join('')
+ return `<svg viewBox="0 0 850 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#466471"/><stop offset=".68" stop-color="#e6aa76"/><stop offset="1" stop-color="#fac175"/></linearGradient>
+ <pattern id="gridlines" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" opacity=".14"/></pattern></defs>
+ <path fill="url(#sky)" d="M0 0H850V180H0z"/><circle cx="650" cy="93" r="63" fill="#ffda91"/>
+ <path d="M400 76L730 53 580 72 776 68 520 83Z" fill="#ffddaa" opacity=".3"/>
+ <path d="M300 156L480 82 507 96 543 88 618 121 675 112 785 68 850 100V180H300Z" fill="#52616a" opacity=".74"/>
+ ${towers}
+ <path d="M415 165L496 145H600V162L685 151H753V124H798V138H850V180H415Z" fill="#13252c"/>
+ <g stroke="#17272c" fill="#17272c" transform="translate(646 61) rotate(-8)">
+ <path d="M-19 4Q-9 -13 14 -6L49 -2 58 -15H62L58 0 62 8H58L51 1 17 4 9 10H-14L-23 8Z"/>
+ <path d="M-6 -5V-12M-52 -12H43M-14 9L-17 14M11 8L13 14M-23 14H20" fill="none" stroke-width="2"/>
+ <path fill="#f3cb93" d="M-16 2L-10 -4 -6 -4 -7 2Z"/><circle cx="56" cy="-2" r="8" fill="none"/>
+ </g><g stroke="#182830" fill="none" stroke-width="2"><path d="M718 157V47H725V155M690 63H818L719 51 689 57V63M789 63V88h-4"/><path d="M718 47L698 57M724 47L775 61M718 92L725 82 718 72 725 62"/></g>
+ <path fill="url(#gridlines)" d="M0 0H850V180H0z"/></svg>`
+}
+function desk(title,subtitle,body,close=true){
+ const d=$('dialog')
+ if(document.pointerLockElement)document.exitPointerLock()
+ el('body').innerHTML=`<div id="desk"><div class="art">${artwork()}<small>/// Silent Line &nbsp; / &nbsp; Multiplayer</small><h1></h1><p></p>${close?'<button class="x" aria-label="Close lobby" onclick="this.closest(\'dialog\').close()">×</button>':''}</div><article>${body}<p class="error" role="alert" id="lobbyError"></p></article></div>`
+ $('#desk h1').textContent=title;$('#desk .art p').textContent=subtitle
+ if(!d.open)d.showModal()
+}
+function nameField(){return '<label>Callsign<input maxlength="16" id="nickname" autocomplete="nickname" placeholder="Ranger"></label>'}
+function setMode(mode){
+ roomMode=mode
+ for(const b of document.querySelectorAll('#desk [data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+}
+function menu(join=false){
+ if(!online&&run)play()
+ const home=lobbyHost
+ desk(join?'Join room':'Create room',join?'Enter the invitation you received.':'Choose an operation for your squad.',
+ '<form id="roomForm">'+(join?nameField()+'<label class="meta">Invite link<input id="address" type="url" required placeholder="https://…/#coop=…"></label>':
+ '<div class="pair">'+nameField()+'<label>Room name<input id="titleInput" maxlength="32" placeholder="Silent Line"></label></div>'+
+ `<span class="meta">Game mode</span><div class="pair">
+ <button type="button" class="mode" data-mode="pvp" onclick="setMode('pvp')"><small>12 vs 12</small>Conquest · PvP<span>Capture three districts. Hold them to score.</span></button>
+ <button type="button" class="mode" data-mode="coop" onclick="setMode('coop')"><small>1 – 12</small>Defense · Co-op<span>Defend the city together against three waves.</span></button></div>
+ <label class="meta">Access<select id="access"><option value="internet">Internet · Private link</option><option value="local">This PC · Test in multiple tabs</option></select></label>
+ <p class="sub">${home?'Internet rooms use Cloudflare. Anyone with the link can join.':'Run Start-Game.cmd on the host PC to enable room creation.'}</p>`)+
+ '<footer class="actions"><button type="button" onclick="menu('+!join+')">'+(join?'Create a room':'Join with link')+'</button><button class="primary" id="roomSubmit">'+(join?'Join room':'Create room')+' &nbsp; →</button></footer></form>')
+ el('nickname').value=callsign()
+ setMode(roomMode)
+ el('roomForm').onsubmit=async e=>{
+  e.preventDefault()
+  const name=el('nickname').value.trim();callsign(name)
+  try{
+   if(join){
+    const target=new URL(el('address').value.trim())
+    if(!/^#coop=[a-f0-9-]{36}$/.test(target.hash)||!['https:','http:'].includes(target.protocol)||target.username||target.password)throw Error('Paste a complete game invite.')
+    if(!confirm('Open the invite at '+target.origin+'?'))return
+    if(target.origin===location.origin)enterSession(target.hash.slice(6),name);else location.assign(target.href);return
+   }
+   const opts={name,title:el('titleInput').value.trim(),mode:roomMode,internet:el('access').value==='internet'}
+   if(!home){
+    if(location.protocol!=='file:')throw Error('Open Start-Game.cmd on the host PC first.')
+    location.assign('http://127.0.0.1:8810/#setup='+encodeURIComponent(JSON.stringify(opts)));return
+   }
+   el('roomSubmit').disabled=true
+   const response=await fetch('/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(opts)})
+   const data=await response.json()
+   if(!data.key)throw Error(data.error||'Start the lobby server first.')
+   enterSession(data.key,name)
+  }catch(e){if(el('roomSubmit')){el('roomSubmit').disabled=false;el('lobbyError').textContent=e.message}}
+ }
+}
+function enterSession(key,name){
+ if(online)return
+ history.replaceState(null,'','/#coop='+key)
+ if(run)play()
+ clearTool();fps.reset()
+ desk('Connecting…','Waiting for the room server.','',false)
+ joinRoom(key,name)
+}
+function welcome(key){
+ desk('Join room','Choose a callsign before deploying.','<form id="arrival">'+nameField()+'<footer class="actions"><button type="button" onclick="menu(true)">Other invite</button><button class="primary">Join room &nbsp; →</button></footer></form>',false)
+ el('nickname').value=callsign()
+ el('arrival').onsubmit=e=>{e.preventDefault();const name=el('nickname').value.trim();callsign(name);enterSession(key,name)}
+}
+function showLobby(){
+ const {members,me,title,status}=online.lobby
+ const mine=members.find(p=>p.number===me),open=!online.started
+ function team(side){
+  const list=members.filter(p=>p.side===side)
+  const name=s.pvp?teamName(side):'Defenders'
+  return `<div class="team" style="--accent:var(--${side?'gold':'cyan'})"><h3>${name} <small>${list.length}/12</small>${open&&mine.side!==side?'<button onclick="switchSide()">Join '+name+'</button>':mine.side===side?'<small class="push">Your team</small>':''}</h3>
+   ${list.map(p=>`<div class="member"><span class="tag">${String(p.number).padStart(2,'0')}</span><strong>${p.name}</strong>${p.number===me?'<small>You</small>':''}<small class="push ${p.ready||p.host?'lime':''}">${p.host?'Host':!open?'In game':p.ready?'Ready':'Waiting'}</small>${online.host&&open&&s.pvp&&!p.host?'<button onclick="moveMember('+p.number+','+(1-side)+')">To '+teamName(1-side)+'</button>':''}</div>`).join('')}
+   <div class="bots">+ ${12-list.length} AI soldiers</div></div>`
+ }
+ const invite=online.invite||(!online.internet?location.href:'')
+ desk(title,(s.pvp?'Conquest · PvP':'Defense · Co-op')+'   /   '+members.length+' connected   /   '+(open?'Waiting for start':'Match in progress'),
+ '<div class="link">'+(invite?'<input id="roomLink" aria-label="Invite link" readonly onclick="this.select()"><button onclick="copyInvite(this)">Copy invite link</button>':status==='failed'?'<span>Link unavailable</span><button onclick="online.retry=true">Retry</button>':'<small>Preparing internet link…</small>')+'</div>'+
+ (open?riverPanel():'')+
+ (s.pvp?'<div class="pair">'+team(0)+team(1)+'</div>':team(0))+
+ '<footer class="actions"><button class="leave" onclick="online.leave()">Leave room</button><button onclick="this.closest(\'dialog\').close()">Map</button>'+
+ (open?(online.host?'<button class="primary" onclick="play()">Start match →</button>':'<button class="primary" onclick="online.send(0,{type:\'ready\',ready:'+!mine.ready+'})">'+(mine.ready?'Cancel ready':'Ready up')+'</button>'):'')+'</footer>')
+ if(invite)el('roomLink').value=invite
+}
+function moveMember(member,side){online.send(0,{type:'side',member,side})}
+function roomPanel(){if(!online)menu();else if(online.lobby)showLobby()}
+function initLobby(){
+ if(location.protocol==='file:')return
+ if(location.hash.startsWith('#coop='))welcome(location.hash.slice(6))
+ else if(lobbyHost){
+  menu()
+  if(location.hash.startsWith('#setup=')){
+   try{
+    const opts=JSON.parse(decodeURIComponent(location.hash.slice(7)))
+    el('nickname').value=opts.name;el('titleInput').value=opts.title
+    el('access').value=opts.internet?'internet':'local';setMode(opts.mode==='coop'?'coop':'pvp')
+   }catch{}
+  }
+ }
 }
 
 </script><script>
@@ -4165,14 +5658,15 @@ function animateMap(){
  mapFrame=requestAnimationFrame(animateMap)
 }
 function start(){
+ resetStrategy()
  clearTimeout(timer);timer=null;partial=0
  clearTool();fps.reset();scaleMap(1);sim=liveGame(seed);city=sim.city;lastMap=-1;token=0;selected='0';draft=null;run=false;render()
 }
 function tell(msg){el('notice').textContent=msg;clearTimeout(toast);toast=setTimeout(()=>el('notice').textContent='',2400)}
 function act(c){
  clearTool();const msg=sim.send(token,c)
- if(c.type==='claim'&&msg==='Accepted'){token++;selected=kids(c.id)[0]||c.id}
- if(c.type==='claim'&&fps.active)fps.enter();draft=null;tell(msg);render()
+ if(c.type==='claim'&&msg==='Accepted'){resetStrategy();token++;selected=kids(c.id)[0]||c.id}
+ if(c.type==='claim'&&fps.active)fps.enter();if(!['watch','reserve','contingency','river'].includes(c.type))draft=null;tell(msg);render()
 }
 function play(){if(s.end)return
  if(online){if(online.host)online.send(0,{type:'play'});else tell('Host controls the clock');return}
@@ -4196,7 +5690,8 @@ el('go').onclick=play
 el('speed').onclick=()=>{
  if(timer){partial=tickFraction();clearTimeout(timer);timer=null}
  speed=speed===4?1:speed*2;render()}
-el('help').onclick=()=>s.pvp?modal('PvP · Conquest',`<p>North and South compete for three districts. Blue always represents your side. Keep more troops within 65 m of a flag to move its control bar. Above 50% your team earns one point per second. Below 50% the opposing team scores. At 50% neither scores. Highest score after 140 seconds wins.</p><p>Select a platoon or squad, choose the district and confirm. Use Route, Priority or Hold for detailed orders. F deploys your soldier. Hold Q for squad commands, M returns to the map. Recon and reserves are shared within your team.</p><p>The first player controls the clock. Switch teams before the round starts.</p>`):modal('City defense',`<p>Hold at least two districts for 2 minutes and 20 seconds. Hold all three for a complete victory. On the map, press Space to start or pause. In FPS, press P. Opening the radio log pauses play.</p>
+const strategyHelp='<p><b>Drone FPV</b> · Launch a drone in Support. U pilots or cycles drones. Fly with WASD, Space up and C down. Mouse or arrows look around. F returns to soldier, M to map. Tap Q to mark a highlighted contact. G cycles squads. Aim at a point and hold Q or press T for orders. X locks the point for artillery. X again confirms, Esc cancels. 1–3 select flags, 4 restores free aim. The previous drone task resumes on release.</p><p><b>Joint orders</b> · Choose a unit and a district. Stage saves an order locally. Select other units, set delays and use Launch together. Use Rally to place a fallback point within 110 m. Bots withdraw at 35 HP and return at 75 HP.</p><p><b>Supply</b> · Secure neighboring districts to increase deliveries every 15s. Buy support or deploy a temporary aid station. Auto reserve sends one reserve when your watched district is outnumbered.</p>'
+el('help').onclick=()=>s.pvp?modal('PvP · Conquest',strategyHelp+`<p>North and South compete for three districts. Blue always represents your side. Keep more troops within 65 m of a flag to move its control bar. Above 50% your team earns one point per second. Below 50% the opposing team scores. At 50% neither scores. Highest score after 140 seconds wins.</p><p>Select a platoon or squad, choose the district and confirm. Use Route, Priority or Hold for detailed orders. F deploys your soldier. Hold Q for squad commands, M returns to the map. Recon and reserves are shared within your team.</p><p>The first player controls the clock. Switch teams before the round starts.</p>`):modal('City defense',strategyHelp+`<p>Hold at least two districts for 2 minutes and 20 seconds. Hold all three for a complete victory. On the map, press Space to start or pause. In FPS, press P. Opening the radio log pauses play.</p>
 <p><b>Adaptive AI</b> · With Standard and Auto selected, bots on both teams share sightings for four seconds. They can wait in cover, pin a threat or take a less exposed flank. Inspect a soldier in FPS to see the current action. Choose a specific drill or maneuver to override automatic decisions.</p>
 <p><b>Drills</b> · Ambush waits for a visible enemy within 45 m or in the Priority circle. The group then engages for 10 seconds. Suppress slows the target for 3 seconds and reduces accuracy. Orange rings mark suppressed contacts. Bounding pairs squadmates for alternating covering bursts. Hold fire overrides all drills.</p>
 <p><b>Sight</b> · Click open ground to preview standing sightlines up to 155 m. Green lines reach known contacts. Red lines show where crouching behind rubble would protect you. Smoke and walls limit the preview.</p>
@@ -4224,8 +5719,8 @@ function saveLog(){
 }
 el('journal').onclick=()=>modal('Radio log',(online||s.player?'':'<button onclick="saveLog()">Download log JSON</button>')+entries(60))
 document.addEventListener('keydown',e=>{if(!fps.active&&!e.defaultPrevented&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='Space'&&!$('dialog').open&&e.target.tagName!=='SELECT'){e.preventDefault();play()}})
-function choose(id){clearTool();selected=id;draft=null;if(fps.active)fps.enter();render()}
-function aim(z){clearTool();editOrder(z===(draft?.z??s.orders[selected].z)?{z}:{z,anchor:null});render()}
+function choose(id){supplyOpen=false;clearTool();selected=id;draft=null;if(fps.active)fps.enter();render()}
+function aim(z){supplyOpen=false;clearTool();editOrder(z===(draft?.z??s.orders[selected].z)?{z}:{z,anchor:null,rally:null});render()}
 function slot(n){clearTool();draft={type:'order',id:selected,z:s.orders[selected].z,slot:n,base:s.v};render()}
 function point(x,y){return 'left:'+x/10+'%;top:'+y/7+'%'}
 function draw(animated=false){
@@ -4234,9 +5729,19 @@ function draw(animated=false){
  const narrow=el('field').clientWidth<800;let g='',m=''
  const path=(x,y,u,v,color,w,style='')=>g+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'" stroke-width="'+w+'" '+style+'/>'
  const circle=(x,y,r,color,border,w=2)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+border+'" stroke-width="'+w+'"/>'
+ if(!animated&&(supplyOpen||s.supply&&(draft||staged.length)))for(let i=0;i<2;i++){
+  const linked=s.secure[i]&&s.secure[i+1]
+  path(...sites[i],...sites[i+1],'#17252c',8)
+  path(...sites[i],...sites[i+1],linked?'#bafa7b':'#9ba6a7',4,'stroke-dasharray="10 5"')
+ }
  if(!animated)sites.forEach(([x,y],i)=>{
-  let alert=s.pvp?s.hp[i]<50:s.warning===i||s.enemy[i]===7
-  circle(x,y,85,alert?'#f0572826':'#f9f8ee38',alert?'#d34821':'#44594d99')
+  const alert=s.enemy[i]>s.power[i]||(s.pvp?s.hp[i]<50:s.warning===i)
+  const tone=alert?'#bf4120':s.secure[i]?'#08725a':'#435966'
+  circle(x,y,65,alert?'#f0572826':s.secure[i]?'#11bc8426':'#f9f8ee38',tone,2.5)
+  for(let k=0;k<8;k++){
+   const a=k*Math.PI/4,u=Math.cos(a),v=Math.sin(a)
+   path(x+u*61,y+v*61,x+u*70,y+v*70,tone,3)
+  }
   if(alert&&!s.wave)for(let k of [-1,0,1]){
    let a=x+k*32,b=y-112-Math.abs(k)*12
    path(a,b-36,a,b,'#c6431d',8);g+='<path fill="#c6431d" d="M'+a+' '+(b+10)+'l-14 -20h28Z"/>'
@@ -4252,6 +5757,25 @@ function draw(animated=false){
   path(o.x-1,o.y-3,o.x+o.w+1,o.y-3,'#242e33',4)
   path(o.x,o.y-3,o.x+o.w*o.hp/o.max,o.y-3,'#ff773a',2)
  }
+ if(!animated)depots.forEach(([x,y],i)=>{
+  const d=s.stores[i],left=d.until-s.time
+  const col=d.blocked?'#c73d26':left>0?'#687477':'#006e65'
+  circle(x,y,18,'#8de6da44',col,3)
+  path(x-7,y,x+7,y,col,4);path(x,y-7,x,y+7,col,4)
+  const state=d.blocked?'Contested':left>0?left+'s':d.progress?d.progress+'/3s':'+4 SP'
+  if(!s.player)m+='<button class="cache" title="Add a cache stop to the draft · Stay within 18 m for 3s" style="'+point(x,y+36)+'" onclick="addCache('+i+')">C'+(i+1)+' · '+state+'</button>'
+ })
+ if(!animated&&s.flood)city.crossings.forEach((x,i)=>{
+  const y=city.riverAt(x),built=i<3||s.bridges&(1<<(i-3))
+  if(s.broken&(1<<i)){
+   const job=s.jobs.find(j=>j.i===i)
+   if(s.supply)m+='<button class="cache" style="background:#893725;'+point(x,y)+'" onclick="fieldCommand(&quot;repair&quot;,{i:'+i+'})" '+(job?'disabled':'')+'>'+(job?'ENG '+job.progress+'/5':'Repair '+bridgeName(i))+'</button>'
+   return
+  }
+  const title=i<3?'BR '+(i+1):built?'OPEN':'+ 3 SP'
+  if(i>=3&&!built&&s.supply)m+='<button class="cache" title="Build shared pontoon for 3 SP" style="'+point(x+(i===3?-51:51),y)+'" onclick="spendSupply(&quot;bridge&quot;,'+(i-3)+')" '+(s.supply.points<3?'disabled':'')+'>'+title+'</button>'
+  else g+='<rect x="'+(x-22)+'" y="'+(y-10)+'" width="44" height="20" rx="4" fill="#163038"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#ffe89a" font-size="14" font-weight="bold">'+title+'</text>'
+ })
  const backdrop=g;g=''
  function uav([x,y],color){
   for(const i of [-1,1]){
@@ -4265,7 +5789,8 @@ function draw(animated=false){
   if(pulseIn(s.time)<=2)circle(x,y,110,'#ff440011','#e96438',1)
   uav([x,y],'#ae3518')
  }
- for(const scan of s.scans)uav(friendlyDrone(scan,s.time+tickFraction()),'#008d99')
+ for(const d of s.hostileFlights)uav(friendlyDrone(d,s.time+tickFraction()),'#c2391a')
+ for(const scan of s.scans)uav(friendlyDrone(scan,s.time+tickFraction()),scan.kind==='jam'?'#7949ac':scan.kind==='medic'?'#13844c':'#008d99')
  for(const b of [...s.shots,...(s.bursts||[])])path(...b.from,...b.to,b.red?'#d04420':b.suppress?'#037968':'#1357b2',b.suppress?4:2.4,'stroke-dasharray="6 4"')
  function link(a,b,color){
   if(!a||!b)return
@@ -4302,6 +5827,15 @@ function draw(animated=false){
     circle(u,v,14,'none',r===online.slot?'#086333':'#1378ad',3)
     g+='<text x="'+u+'" y="'+(v-17)+'" fill="#16293a" font-size="15" font-weight="bold" text-anchor="middle">P'+(online.players.indexOf(r)+1)+'</text>'
    }
+   if(s.withdraw.includes(r)&&s.orders[r].rally){
+    path(u,v,...s.orders[r].rally,'#158466',3,'stroke-dasharray="4 5"')
+    circle(u,v,13,'none','#0f8464',3)
+   }
+   if(s.flood&&s.engineers.includes(r)){
+    const job=s.jobs.find(j=>j.id===r)
+    circle(u,v,11,'none',job?'#ed9a16':'#165f59',3)
+    if(job)path(u,v,...job.goal,'#a0550e',3,'stroke-dasharray="4 5"')
+   }
    if(s.tags[r]>s.time)circle(u,v,19,'none','#ee4213',3)
    if(s.loadouts[r]?.pinned)circle(u,v,15,'#ffb12642','#ac5200',3)
    if(ai?.state==='relocate')circle(u,v,11,'none','#ed861e',3)
@@ -4328,7 +5862,8 @@ const supportAction={bound:'Bounding',flank:'Flanking',move:'Moving',relocate:'R
 function teamStatus(id){
  const ai=s.tactics[id],gear=s.loadouts[id],order=s.orders[id]
  const code=r=>r.split('').map(n=>Number(n)+1).join('.')
- if(!s.health[id])return code(id)+' · Down'
+ if(!s.health[id])return code(id)+' · Back in '+Math.max(0,s.back[id]-s.time)+'s'
+ if(s.withdraw.includes(id))return code(id)+' · Falling back · '+s.health[id]+' HP'
  let status=order.start>s.time?'Waiting':s.cursor[id]<order.via?.length?'Route '+(s.cursor[id]+1):ai?.low?'Behind rubble':ai?.protected?'In cover':ai?.title||'Manual'
  if(gear.decision)status=gear.decision
  if(gear.pinned)status='Suppressed'
@@ -4346,20 +5881,26 @@ function panel(){
  let h=`<section><div class="row"><small>Your role</small><small class="push lime">Plan v${s.v}</small></div>
  <select aria-label="Your role" onchange="this.blur();act({type:'claim',id:this.value})">${roles.map(x=>'<option value="'+x+'" '+(r===x?'selected':'')+'>'+'　'.repeat(x.length)+label(x)+'</option>').join('')}</select></section>`
  if(online)h='<section><small class="lime">'+(s.pvp?'PVP · '+teamName(s.side):(online.internet?'ONLINE CO-OP':'LAN CO-OP'))+' · '+(online.host?'HOST':'TEAM')+' · PLAN '+s.v+'</small><h3>P'+(online.players.indexOf(online.slot)+1)+' · '+label(online.slot)+'</h3><p>F deploys your soldier · Shared orders</p>'+(s.pvp?sidePicker():'')+inviteButton()+'</section>'
+ if(s.supply)h+='<section class="pick strategyTabs"><button class="'+(!supplyOpen?'active':'')+'" onclick="strategyTab(false)">Orders'+(staged.length?' · '+staged.length:'')+'</button><button class="'+(supplyOpen===2?'active':'')+'" onclick="strategyTab(2)">Front'+(s.plans.length?' · '+s.plans.length:'')+'</button><button class="'+(supplyOpen===true?'active':'')+'" onclick="strategyTab(true)">Supply · '+s.supply.points+'</button><button class="'+(supplyOpen===3?'active':'')+'" onclick="strategyTab(3)">Support</button></section>'
  for(let q of s.pending)h+=`<section class="warn"><small class="orange">Approval · ${10+q.t-s.time} s</small><h3>${label(q.id)} → ${zones[q.z]}</h3>${q.recall?'<p>'+label(q.recall)+' will return to platoon.</p>':''}${q.owner===r?'<div class="row"><button class="primary" onclick="act({type:&quot;decide&quot;,n:'+q.n+',ok:true})">Accept</button><button onclick="act({type:&quot;decide&quot;,n:'+q.n+'})">Decline</button></div>':'<p>Decision by '+label(q.owner)+'</p>'}</section>`
+ if(s.supply&&(s.flood||!s.time)&&supplyOpen!==3)h+=riverPanel()
+ const top=h
  h+=`<section><small>Units · ${Object.keys(s.pos).length} ${r.length===3?'soldier':r?'soldiers':'soldiers'}</small><div class="list">${group.map((id,j)=>{
  const dst=[...new Set(Object.keys(s.pos).filter(k=>k.startsWith(id)).map(k=>s.orders[k].z))]
  return `<button class="${selected.startsWith(id)?'active':''}" onclick="choose('${id}')"><span class="tag">${String(j+1).padStart(2,'0')}</span>${id.length===1?names[id]:label(id)}<span class="target">${dst.map(i=>letters[i]).join(' / ')} · ${dst.length===1?zones[dst[0]]:'Split'}</span></button>`}).join('')}</div>${scopePanel()}</section>
+ ${planPanel()}
  <section><small class="${draft?'orange':''}">${draft?'Draft from v'+draft.base:'New order'}</small><h3>${label(selected)}</h3>
  ${s.wave?'<p class="muted">'+Object.keys(s.pos).filter(k=>k.startsWith(selected)).map(teamStatus).join('<br>')+'</p>':''}
  <div class="pick">${zones.map((z,i)=>`<button class="${draft?.z===i?'active':''}" onclick="aim(${i})">${letters[i]} · ${z}</button>`).join('')}</div>
  ${optionsPanel()}
+ ${projection()}
  ${selected.length===3?'<p>District position · '+(unit.slot+1)+'</p><div class="pick">'+[0,1,2,3,4,5].map(i=>'<button class="'+(draft?.slot===i?'active':'')+'" onclick="slot('+i+')">'+(i+1)+'</button>').join('')+'</div>':''}
- ${draft?`<p>${unit.z===draft.z?'Objective · ':zones[unit.z]+' → '}${zones[draft.z]}${draft.slot!=null?' · pos. '+(draft.slot+1):''}</p><div class="row"><button class="primary wide" onclick="act(draft)">${draft.base!==s.v?'Check version':r&&draft.z!==s.orders[r].z?'Propose':'Confirm'}</button><button onclick="choose(selected)">✕</button></div>`:'<p>Choose a district or plot a route on the map.</p>'}
+ ${draft?`<p>${unit.z===draft.z?'Objective · ':zones[unit.z]+' → '}${zones[draft.z]}${draft.slot!=null?' · pos. '+(draft.slot+1):''}</p><div class="row">${r.length<=1&&selected.length<=2?'<button onclick="stageOrder()">Stage</button>':''}<button class="primary wide" onclick="act(draft)">${draft.base!==s.v?'Check version':r&&draft.z!==s.orders[r].z?'Propose':'Confirm'}</button><button onclick="choose(selected)">✕</button></div>`:'<p>Choose a district. Confirm now or stage several orders for a joint launch.</p>'}
  </section>`
  if(!r)h+=`<section><div class="row"><small>Reserve · ${s.charges}/2</small><small class="push lime">${s.until>s.time?zones[s.boost]+' · '+(s.until-s.time)+' s':'+2 for 24 s'}</small></div><div class="pick">${zones.map((z,i)=>`<button ${!s.charges||s.until>s.time||!s.pvp&&!s.hp[i]?'disabled':''} onclick="act({type:'reserve',z:${i}})">+ ${z}</button>`).join('')}</div></section>
  <section><small>AI doctrine</small><div class="pick">${styles.map((v,i)=>`<button class="${s.profile===i?'active':''}" onclick="act({type:'style',p:${i}})">${v}</button>`).join('')}</div></section>`
  else h+='<section><small>Company doctrine · '+styles[s.profile]+'</small><button class="wide" onclick="act({type:&quot;claim&quot;,id:&quot;&quot;})">Return to company</button></section>'
+ if(supplyOpen&&s.supply)h=top+strategyPanel()
  if(document.activeElement?.tagName!=='SELECT'&&$('aside').dataset.prev!==h){
   const aside=$('aside'),request=s.pending.find(q=>q.owner===r)
   aside.innerHTML=h;aside.dataset.prev=h
@@ -4376,6 +5917,7 @@ function render(check=true){
   el('phase').textContent=s.end||(!run?'Paused':'Conquest')
   el('brief').innerHTML='<small class="lime">'+teamName(s.side)+' '+s.score[0]+' · '+teamName(1-s.side)+' '+s.score[1]+'</small><b>Hold districts · +1/s each</b>'
  }
+ el('flight').hidden=!s.scans.length||s.end!==''||s.player.length>1
  if(s.end&&fps.active)fps.reset();if(!fps.active)draw();else fps.sync();panel();el('events').innerHTML=entries(3);schedule()
  if(run&&!fps.active&&!mapFrame)mapFrame=requestAnimationFrame(animateMap)
  if(check&&s.end&&$('dialog').open)$('dialog').close()
@@ -4383,7 +5925,6 @@ function render(check=true){
 }
 el('go').onclick=()=>s.end?render():play()
 installOrders();fps.init();start()
-if(['http:','https:'].includes(location.protocol)&&location.hash.startsWith('#coop='))joinRoom(location.hash.slice(6))
-
+initLobby()
 
 </script></html>

@@ -4,7 +4,7 @@ const {gzipSync}=require('node:zlib')
 const {randomUUID}=require('node:crypto')
 const {game,roles,weapons}=require('./core')
 const slots=roles.filter(r=>r.length===3)
-const allowed=new Set('camera prone jump spot crouch move auto fire reload weapon radio order decide support style reserve'.split(' '))
+const allowed=new Set('camera pilot fly uavOrder prone jump spot crouch move auto fire reload weapon radio order decide support style reserve operation contingency supply watch river fieldOps'.split(' '))
 const clean=(value,n)=>typeof value==='string'?value.replace(/[^\p{L}\p{M}\p{N} ._-]/gu,'').trim().slice(0,n):''
 function createRoom(pvp=false,internet=false,options={}){
  const title=clean(options.title,32)||(pvp?'Conquest':'City defense')
@@ -83,10 +83,11 @@ function createRoom(pvp=false,internet=false,options={}){
    }
    if(c.type==='reset'&&host()===id){reset();break}
    if(c.type==='play'&&host()===id&&!finished){started=true;running=!running;continue}
+   if(c.type==='river'&&(host()!==id||started)){replies.push(['river','Map locked']);continue}
    if(!allowed.has(c.type)||finished)continue
-   if(!running&&['move','fire','jump','prone','crouch'].includes(c.type))continue
-   if(c.type==='move'){
-    if(c.dt==null&&(c.dx||c.dy))continue
+   if(!running&&['fly','move','fire','jump','prone','crouch'].includes(c.type))continue
+   if(c.type==='move'||c.type==='fly'){
+    if(c.dt==null&&(c.type==='fly'||c.dx||c.dy))continue
     if(c.dt!=null){
      if(!Number.isFinite(c.dt)||c.dt<=0||c.dt>.1||p.budget<=0)continue
      c.dt=Math.min(c.dt,p.budget/1000);p.budget-=c.dt*1000
@@ -106,7 +107,7 @@ function createRoom(pvp=false,internet=false,options={}){
     bursts.push({seq:++serial,at:now,side:p.side,shooter:p.slot,weapon:p.weapon,rounds:1,from,to:[from[0]+dx*d,from[1]+dy*d],h1,h2:h1+c.pitch*d})
    }
    if(c.type==='weapon'&&result==='OK')p.weapon=c.index
-   if(c.type!=='move'&&result!=='OK')replies.push([c.type,result])
+   if(c.type==='pilot'||c.type!=='move'&&c.type!=='fly'&&result!=='OK')replies.push([c.type,result])
   }
   model.sample(progress/1000)
   const state=remote(p)

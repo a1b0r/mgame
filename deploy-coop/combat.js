@@ -57,7 +57,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  function assess(red,time,body,hp){
   if(!city||!getOrder||!tactics)return
   const blue=troops.map(id=>({id,pos:pos[id],z:getOrder(id).z,hurt:hurt[id]})).filter(a=>health[a.id])
-  const active=units.filter(e=>e.life&&hp[e.z])
+  const active=units.filter(e=>e.life&&hp[e.z]&&!e.job)
   const friends=red?active:blue,foes=red?blue:active
   for(const [z,center] of sites.entries()){
    const key=(red?'R':'B')+z
@@ -238,6 +238,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(n)damage(e,Math.ceil(n/20),typeof source==='string'?source:null,time,player)
   }
  }
+ function areaEvent(center,time,player=true){
+  for(const id of troops)if(health[id]&&city.dist(pos[id],center)<=32)wound(id,60,time)
+  for(const e of units)if(e.life&&city.dist(e.pos,center)<=32)damage(e,3,'',time,player)
+ }
  function wound(id,n,time){
   if(!n)return
   hurt[id]=time;health[id]=Math.max(0,health[id]-n)
@@ -250,7 +254,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  // Commit the pair only after an actual burst, before either soldier moves.
  function support(red,time,body,hp){
   const friends=troops.filter(id=>health[id]).map(id=>({id,pos:pos[id],order:getOrder?.(id)||{}}))
-  const enemies=units.filter(e=>e.life&&hp[e.z])
+  const enemies=units.filter(e=>e.life&&hp[e.z]&&!e.job)
   const foes=red?friends:enemies
   const side=(red?enemies:friends).filter(a=>!occupied(a.id,body)&&
    (red?time>a.born:time>=(duel?1:22)&&!(a.order.start>time)&&hp[a.order.z]))
@@ -341,6 +345,11 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    support(true,time,body,hp)
    for(const e of units){
     if(!e.life)continue
+    if(e.job){
+     e.mode='repair'
+     nav.move(e.id,e.pos,e.job.goal,e.z,time,18,null,false,1,e.hurt)
+     continue
+    }
     const task=tasks.get(e.id)
     if(task?.role==='cover'){e.mode='fire';nav.hold(e.id,e.pos);continue}
     let victim=null,min=Infinity
@@ -423,6 +432,6 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  }
  function link(foes){units=foes}
  function suppress(id,t){pinned.set(id,t+3);pressure.set(id,t+2)}
- return {shots:()=>shots,link,wound,suppress,info,height,posture,squadReport,explode,advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
+ return {raiders:()=>units,areaEvent,shots:()=>shots,link,wound,suppress,info,height,posture,squadReport,explode,advance,health,hurt,nearest,profile,contacts,recover,fire,strength,view}
 }
 if(typeof module!=='undefined')module.exports=combat

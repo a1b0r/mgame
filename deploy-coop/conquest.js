@@ -1,9 +1,9 @@
-const {game,sites}=require('./core')
+const {game,sites,depotState,updateDepots}=require('./core')
 const makeCity=require('./city')
 function conquest(seed){
- const city=makeCity(sites,true),smoke=[]
+ const city=makeCity(sites,true),smoke=[],events=[],stores=depotState()
  const sides=[0,1].map(side=>({
-  city,smoke,side,foes:[],
+  city,smoke,events,stores,side,foes:[],
   spawn(id){
    const [x,y]=sites[+id[0]]
    return city.free([x+(+id[1]*2+ +id[2]-1.5)*16*(side?-1:1),y+(side?-1:1)*94])
@@ -19,13 +19,21 @@ function conquest(seed){
   if(time>=140)return
   time++
   sample(1)
+  for(const side of sides)side.resolveSupport(time)
   // Rotate initiative each second. Both factions finish their paths before resolving fire.
   for(const i of [time%2,1-time%2])teams[i].send(0,{type:'step'})
+  const counts=sides.map((_,team)=>sites.map((_,z)=>strength(team,z)))
+  sides.forEach((side,i)=>side.respond(counts[i],counts[1-i]))
   for(let z=0;z<3;z++){
    const diff=strength(0,z)-strength(1,z)
    control[z]=Math.max(-50,Math.min(50,control[z]+Math.sign(diff)*Math.min(12,Math.abs(diff)*5)))
    if(control[z])score[control[z]>0?0:1]++
   }
+  updateDepots(stores,sides.map(side=>side.storeTeam),time)
+  for(const team of [0,1])sides[team].logistics(control.map((v,z)=>{
+   const own=strength(team,z)
+   return (team?-v:v)>0&&own>sides[team].reserve(z)&&own>strength(1-team,z)
+  }),sites.map((_,z)=>strength(team,z)),sites.map((_,z)=>strength(1-team,z)))
   sample(0)
  }
  function remote(side,slot,c){
