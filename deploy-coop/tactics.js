@@ -5,12 +5,12 @@ const fireRules=['Fire at will','Close','Hold fire']
 function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[],cache=()=>null){
  let serial=0
  const cursor={},stock={smoke:3,scan:2},scans=[]
- function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=998&&p[1]>=2&&p[1]<=698}
+ function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=1498&&p[1]>=2&&p[1]<=698}
  function validOrder(c){
   if(![0,1,2,3].includes(c.drill??0)||![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
   if(c.rally!=null&&(!valid(c.rally)||!city.open(...c.rally)||city.dist(c.rally,sites[c.z])>110))return false
   if(c.via!=null&&(!Array.isArray(c.via)||c.via.length>4||!c.via.every(p=>valid(p)&&city.open(...p))))return false
-  return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&city.dist(c.anchor,sites[c.z])<=60)&&(c.focus==null||valid(c.focus))
+  return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&(city.dist(c.anchor,sites[c.z])<=60||city.district(c.anchor)===c.z))&&(c.focus==null||valid(c.focus))
  }
  function assign(orders,cmd,t){
   for(const id of Object.keys(orders)){

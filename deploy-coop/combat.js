@@ -49,8 +49,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   return city?.screen(a,b,height(id,a),height(other,b)-.15)
  }
  function sees(a,b,max=155){
-  const d=distance(a,b)
-  return !tactics?.obscured(a,b)&&d<max&&(d<1||ray(...a,(b[0]-a[0])/d,(b[1]-a[1])/d).t>d-.05)
+  const x=b[0]-a[0],y=b[1]-a[1],d2=x*x+y*y
+  if(d2>=max*max)return false
+  const d=Math.sqrt(d2)
+  return !tactics?.obscured(a,b)&&(d<1||ray(...a,(b[0]-a[0])/d,(b[1]-a[1])/d).t>d-.05)
  }
  // Each side shares only contacts seen by a living observer in the sector.
  const plans=new Map(),reports=new Map(),rest=new Map()
@@ -135,6 +137,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   nav.forget(e.id);plans.delete(e.id);rest.delete(e.id);pinned.delete(e.id);e.hurt=-10
   const [x,y]=sites[e.z],lane=e.lane
   e.pos=[x+lane*15,y-80+Math.abs(lane)*3]
+  if(troops.length===32)e.pos=city.nearby([e.pos[0],e.pos[1]-e.row*12])
   e.goal=[x+lane*10,y-9-random()*15]
   e.life=5;e.mode='advance';e.focus=null;e.until=0;e.born=time
  }
@@ -143,7 +146,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    e.hit(n*20,time)
    if(e.life)return 'Wounded'
    stats[player?'player':'bots']++
-   if(player)record(r,'Target down · '+['Depot','Square','Port'][e.z])
+   if(player)record(r,'Target down · '+['Depot','Square','Port','Works','Terminal'][e.z])
    return 'Target down'
   }
   e.life=Math.max(0,e.life-n)
@@ -151,7 +154,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   if(e.life)return 'Wounded'
   plans.delete(e.id);nav.forget(e.id);e.returnAt=time+5
   stats[player?'player':'bots']++
-  if(player)record(r,'Target down · '+['Depot','Square','Port'][e.z])
+  if(player)record(r,'Target down · '+['Depot','Square','Port','Works','Terminal'][e.z])
   return 'Target down'
  }
  function fire(id,dx,dy,pitch,time,gun={range:155,damage:3}){
@@ -173,7 +176,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  function recover(time){
   for(const r of troops){
    if(!health[r]&&time>=back[r]){
-    loadouts.set(r,kit.create());health[r]=100;pos[r]=duel?duel.spawn(r):[sites[+r[0]][0],565]
+    loadouts.set(r,kit.create());health[r]=100;pos[r]=duel?duel.spawn(r):troops.length===32?city.startAt(r):[sites[city?.home?.(r,false)??+r[0]][0],565]
     record(r,label(r)+' back in action')
    }else if(health[r]&&time-hurt[r]>6)health[r]=Math.min(100,health[r]+5)
   }
@@ -327,19 +330,47 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if((time-20)%40===0){
     for(const e of units){nav.forget(e.id);loadouts.delete(e.id)}
     units=[];plans.clear();reports.clear();rest.clear();pinned.clear();pressure.clear();lastCover.clear()
-    for(let z=0;z<3;z++){
-     const count=z===main?7:z===donor?2:4
+    const counts=sites.map(()=>0)
+    if(troops.length===32){
+     const open=sites.map((_,z)=>z).filter(z=>hp[z])
+     const weights=sites.map((_,z)=>z===main?10:z===donor?4:6)
+     for(let i=0;i<32&&open.length;i++){
+      const z=open.reduce((a,b)=>weights[a]/(1+counts[a])>=weights[b]/(1+counts[b])?a:b)
+      counts[z]++
+     }
+    }
+    for(let z=0;z<sites.length;z++){
+     const count=troops.length===32?counts[z]:z===main?7:z===donor?2:z>=3?2:4
      if(!hp[z])continue
      for(let i=0;i<count;i++){
-      const e={id:++next,z,lane:i-(count-1)/2}
+      const e={id:++next,z,lane:troops.length===32?i%8-(Math.min(8,count-i+i%8)-1)/2:i-(count-1)/2,row:Math.floor(i/8)}
       spawn(e,time);units.push(e)
      }
     }
-    record('','Ground assault · main push — '+['Depot','Square','Port'][main])
+    record('','Ground assault · main push — '+['Depot','Square','Port','Works','Terminal'][main])
    }
    for(const e of units){
     if(!hp[e.z]){nav.forget(e.id);e.life=0;continue}
     if(!e.life){if(time>=e.returnAt)spawn(e,time);else continue}
+   }
+   if(time%10===0&&(time-20)%40!==0){
+    const live=units.filter(e=>e.life&&!e.job)
+    const totals=sites.map((_,z)=>live.filter(e=>e.z===z).length)
+    const defenders=sites.map(p=>troops.filter(r=>health[r]&&distance(pos[r],p)<65).length)
+    let change=null
+    for(const e of live){
+     if(totals[e.z]<=defenders[e.z]+1||time-(e.moved??-40)<30)continue
+     for(const [z,p] of sites.entries()){
+      if(!hp[z]||z===e.z||totals[z]>defenders[z])continue
+      const value=4+(100-hp[z])/25-Math.abs(defenders[z]-totals[z])-distance(e.pos,p)/150
+      if(value>0&&(!change||value>change.value))change={e,z,value}
+     }
+    }
+    if(change){
+     const {e,z}=change
+     e.z=z;e.goal=city.nearby(sites[z]);e.moved=time;e.focus=null
+     nav.forget(e.id);plans.delete(e.id)
+    }
    }
    assess(true,time,body,hp)
    support(true,time,body,hp)
@@ -418,9 +449,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   return units.reduce((a,e)=>a+(e.life&&e.z===z&&distance(e.pos,sites[z])<91?1:0),0)
  }
  function view(allowed,zone,body,range=155){
-  const select=obj=>Object.fromEntries(Object.entries(obj).filter(([r])=>allowed(r)))
+  const observers=troops.filter(allowed)
+  const select=obj=>Object.fromEntries(observers.map(id=>[id,obj[id]]))
   const targets=units.filter(e=>e.life&&(zone===null||e.z===zone||body&&sees(pos[body],e.pos,Math.max(155,range)))&&
-   (body&&range>155&&sees(pos[body],e.pos,range)||!tactics||tactics.scanned(e.pos)||troops.some(r=>allowed(r)&&health[r]&&sees(pos[r],e.pos))))
+   (body&&range>155&&sees(pos[body],e.pos,range)||!tactics||tactics.scanned(e.pos)||observers.some(r=>health[r]&&sees(pos[r],e.pos))))
   const visible=id=>typeof id==='string'?allowed(id):targets.some(e=>e.id===id)
   const report=id=>{
    const gear=info(id)
@@ -428,7 +460,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(gear.task&&!visible(gear.task.partner))gear.task={...gear.task,partner:null}
    return gear
   }
-  return {loadouts:select(Object.fromEntries(troops.map(id=>[id,report(id)]))),tactics:select(Object.fromEntries(troops.map(r=>[r,nav.info(r)]))),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:rival(id)?.gear.protected??nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
+  return {loadouts:Object.fromEntries(observers.map(id=>[id,report(id)])),tactics:Object.fromEntries(observers.map(r=>[r,nav.info(r)])),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:rival(id)?.gear.protected??nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
  }
  function link(foes){units=foes}
  function suppress(id,t){pinned.set(id,t+3);pressure.set(id,t+2)}

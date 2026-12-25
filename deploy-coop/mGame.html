@@ -81,6 +81,37 @@ aside .ops{background:#292c28;border-left:3px solid #ffb747}
 @container(max-width:680px){#gridRead{display:none}}
 @media(max-width:1050px){body:has(.live) .title,body:has(.live) #phase{display:none}}
 @media(max-width:740px){body:has(.live) #coop, body:has(.live) #quality{display:none}}
+#zoom #atlasToggle{font:700 11px Consolas,monospace;padding:10px 0;color:var(--lime)}
+#atlasToggle[aria-expanded=true]{outline:2px solid var(--lime)}
+#atlas{position:absolute;right:64px;top:82px;max-height:calc(100% - 146px);overflow:auto;width:min(254px,75%);background:#12272bf7;border:1px solid #53686a;box-shadow:0 12px 30px #10262752;border-radius:7px;padding:12px;scrollbar-width:thin}
+#atlas[hidden],#field.live #atlas{display:none}
+#atlas header{height:auto;padding:0 0 9px;border:0;background:none;color:var(--lime);font:bold 12px Consolas,monospace;letter-spacing:1px}
+#atlas button{padding:5px 7px;font-size:12px;text-align:left}
+#atlas .places{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#atlas .flags{grid-template-columns:repeat(3,1fr)}
+#atlas small{display:block;font-size:10px;margin:10px 0 4px}
+#atlas i{display:inline-block;width:6px;height:9px;margin-right:6px}
+#overview{position:relative;display:block;width:100%;aspect-ratio:10/7;cursor:crosshair;touch-action:none;overflow:hidden;border-radius:3px}
+#viewRect{position:absolute;pointer-events:none;border:2px solid #efff82;box-shadow:0 0 0 240px #081c29a6,inset 0 0 0 1px #12373b}
+@container(max-width:570px){#atlas{top:52px;right:44px;max-height:calc(100% - 140px)}#zoom #atlasToggle{font-size:10px}}
+.districtPick{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.districtPick button{min-width:0;font-size:12px;padding:8px 2px}
+.pick{flex-wrap:wrap}
+@container(max-width:850px){.zone{min-width:74px;font-size:11px}.zone span{font-size:10px;padding:4px}.zone strong{margin-right:3px;padding:3px}}
+#zoom{top:15px;right:68px;grid-auto-flow:column;align-items:stretch}
+#zoom button,#zoom #atlasToggle,#zoom #scale{height:36px;padding:0}
+#zoom #atlasToggle{width:53px}
+#atlas{top:58px;right:68px}
+.zone{width:max-content}
+@container(max-width:850px){#gridRead{display:none}#zoom{right:52px}}
+@container(max-width:570px){#zoom{top:8px;right:45px}#zoom button{width:29px}#zoom #scale{width:40px}#zoom #atlasToggle{width:42px}#atlas{right:8px}.zone{min-width:60px;font-size:10px}.zone span{font-size:9px;padding:4px 2px}}
+@container(max-width:410px){#brief{top:50px;left:4px}#brief small{display:none}#brief b{margin:0}.zone{font-size:9px}.zone span{max-width:62px}}
+.list.company{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.list.company button{gap:6px;padding:8px 6px;font-size:13px;font-weight:600;min-width:0}
+.company .tag{font-size:11px;padding:2px 3px}
+.company .target{font:700 12px Consolas,monospace;color:#c4e1f3;white-space:nowrap}
+.company .active .target{color:var(--lime)}
+@container(max-width:850px){.unit{padding:4px 5px;font-size:11px}}
 dialog:has(#desk){width:min(850px,96vw);padding:0;border:1px solid #576463;border-radius:8px;box-shadow:0 25px 100px #000b;background:#131e23;max-height:94dvh}
 dialog:has(#desk)::backdrop{background:#071013df;backdrop-filter:blur(7px)}
 dialog:has(#desk)>:is(h2,#close){display:none}
@@ -125,8 +156,8 @@ dialog:has(#desk) #body{max-height:93dvh;margin:0}
 @media(max-width:620px){#desk .pair{grid-template-columns:1fr;gap:10px}#desk .art,#desk article{padding:18px}#desk .art svg{opacity:.55}#desk .mode{padding:12px}#desk .art h1{max-width:90%}#desk .primary{flex-grow:1}}
 </style>
 <header><div class="logo"><i>///</i> mGame</div><div class="title">Silent Line</div><small class="push" id="phase"></small><button id="coop" onclick="roomPanel()">Multiplayer</button><button id="flight" hidden onclick="fps.pilot()" title="Pilot or cycle drones (U)">UAV · U</button><button id="mode" title="Switch view (F or M)">FPS · F</button><button id="quality" title="Graphics quality (V)" hidden>High</button><button id="full" hidden title="Fullscreen (K)">Full</button><button id="sound" hidden title="Toggle sound (B)">Sound on</button><time></time><button id="speed">1×</button><button id="go" class="primary"></button><button id="help" title="How to play">?</button><button id="restart" title="Restart">↻</button></header>
-<main><div id="left"><div id="field"><div id="map"><canvas width="2000" height="1400"></canvas><svg viewBox="0 0 1000 700" preserveAspectRatio="none"></svg><div id="marks"></div></div>
-<canvas id="world" hidden></canvas><canvas tabindex="-1" aria-label="First person" id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button></div><div id="brief"></div><div id="gridRead"><span id="coordinates">GRID · 100 m</span><div id="ruler">100 m</div></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
+<main><div id="left"><div id="field"><div id="map"><canvas width="3000" height="1400"></canvas><svg viewBox="0 0 1500 700" preserveAspectRatio="none"></svg><div id="marks"></div></div>
+<canvas id="world" hidden></canvas><canvas tabindex="-1" aria-label="First person" id="fps" hidden></canvas><div id="toolHint"></div><div id="dock"></div><div id="zoom"><button title="Zoom in" onclick="scaleMap(zoom*1.35)">+</button><button id="scale" title="Fit map" onclick="scaleMap(1)">100%</button><button title="Zoom out" onclick="scaleMap(zoom/1.35)">−</button><button id="atlasToggle" aria-expanded="false" aria-controls="atlas" onclick="toggleAtlas()">ATLAS</button></div><div id="atlas" hidden><header>FIELD ATLAS<button class="push" onclick="scaleMap(1)">Fit</button><button aria-label="Close atlas" onclick="toggleAtlas()">×</button></header><div id="overview" title="Click or drag to navigate"><canvas id="atlasImage" width="460" height="322"></canvas><div id="viewRect"></div></div><div id="places"></div></div><div id="brief"></div><div id="gridRead"><span id="coordinates">GRID · 100 m</span><div id="ruler">100 m</div></div><div class="compass">N<div>⮝</div></div><div class="key"><b style="color:#1456ae">■</b> Allies　 <b style="color:#bf4120">◆</b> Attack　 ┄ Route</div><div id="notice"></div></div>
 <footer><button id="journal">Log ↗</button><div id="events"></div></footer></div><aside></aside></main>
 <dialog><h2></h2><div id="body"></div><button class="primary wide" id="close">Got it</button></dialog>
 <script>
@@ -195,12 +226,12 @@ const fireRules=['Fire at will','Close','Hold fire']
 function tacticalLayer(city,sites,troops,pos,nav,record,smoke=[],cache=()=>null){
  let serial=0
  const cursor={},stock={smoke:3,scan:2},scans=[]
- function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=998&&p[1]>=2&&p[1]<=698}
+ function valid(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=2&&p[0]<=1498&&p[1]>=2&&p[1]<=698}
  function validOrder(c){
   if(![0,1,2,3].includes(c.drill??0)||![0,1,2,3].includes(c.mode??0)||![0,1,2].includes(c.fire??0)||![0,5,10,20].includes(c.delay??0))return false
   if(c.rally!=null&&(!valid(c.rally)||!city.open(...c.rally)||city.dist(c.rally,sites[c.z])>110))return false
   if(c.via!=null&&(!Array.isArray(c.via)||c.via.length>4||!c.via.every(p=>valid(p)&&city.open(...p))))return false
-  return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&city.dist(c.anchor,sites[c.z])<=60)&&(c.focus==null||valid(c.focus))
+  return (c.anchor==null||c.mode===1&&valid(c.anchor)&&city.open(...c.anchor)&&(city.dist(c.anchor,sites[c.z])<=60||city.district(c.anchor)===c.z))&&(c.focus==null||valid(c.focus))
  }
  function assign(orders,cmd,t){
   for(const id of Object.keys(orders)){
@@ -279,7 +310,7 @@ if(typeof module!=='undefined')module.exports=tacticalLayer
 </script><script>
 // Five metre cells. The same solid cells drive rendering, navigation and shots.
 function makeCity(sites,balanced=false){
- const W=200,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
+ const W=300,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const cell=(i,j)=>i<0||j<0||i>=W||j>=H?1:grid[j*W+i]
  const solid=(x,y)=>cell(Math.floor(x/5),Math.floor(y/5))
@@ -289,9 +320,22 @@ function makeCity(sites,balanced=false){
   objects.push({id,x,y,w,h,kind,z,max,hp:max,stamp:-1})
   for(let j=y/5;j<(y+h)/5;j++)for(let i=x/5;i<(x+w)/5;i++){grid[j*W+i]=kind;owners[j*W+i]=id+1}
  }
+ // The two avenues and their courtyards share a layout across all clients.
+ const avenues=[130,570]
+ const wards=avenues.flatMap((y,row)=>[75,350,640,925].map((x,col)=>({
+  x,y,col,row,name:['Foundry','Arcade','North Works','Signal Hill','Mill Yard','Market','Exchange','East Pier'][row*4+col],
+  color:[0xc3663c,0x31796e,0x4267a2,0xa27b26][col]
+ })))
+ for(const [row,y] of avenues.entries())for(const [x,col,name] of [[1210,1,row?'Orchard':'Station'],[1440,3,row?'Breakwater':'East Gate']]){
+  wards.push({x,y,col,row,name,color:col===1?0x31796e:0xa27b26})
+ }
+ function district(p){
+  return sites.reduce((best,q,i)=>dist(p,q)<dist(p,sites[best])?i:best,0)
+ }
  // Leave streets between blocks and clear courtyards around each objective.
- for(let i=0;i<50;i++)for(let j=0;j<35;j++){
+ for(let i=0;i<75;i++)for(let j=0;j<35;j++){
   const x=i*20+10,y=j*20+10
+  if(avenues.some(v=>Math.abs(y-v)<20)||wards.some(q=>Math.abs(x-q.x)<65&&Math.abs(y-q.y)<60))continue
   if(sites.some(([a,b])=>Math.abs(x-a)<90&&y>b-105))continue
   if((j>=20&&j<=26)||j===28||j===29||i%7===0||j%6===0)continue
   if(y>145&&y<410&&(i%4>1||j%4>1))continue
@@ -323,6 +367,17 @@ function makeCity(sites,balanced=false){
    add(x+a-2.5,b-5,5,10,7,z)
   }
  })
+ // Local rectangle lists are reflected across the river for the opposite side.
+ const blocks=[
+  [[-45,15,30,20,2],[5,15,35,15,1],[-45,-40,15,25,4],[0,-30,20,15,2],[30,-20,15,5,6]],
+  [[-45,15,15,30,2],[30,15,15,30,2],[-15,35,30,10,1],[-45,-35,35,15,3],[10,-35,35,15,3],[-15,15,10,5,6],[5,15,10,5,6]],
+  [[-45,15,15,25,1],[-20,15,15,25,2],[5,15,15,25,1],[30,15,15,25,2],[-40,-35,25,15,2],[0,-35,40,15,1]],
+  [[-40,15,20,20,4],[20,-35,20,20,5],[-40,-35,40,15,2],[0,20,40,15,2],[5,-20,10,5,6],[-15,15,10,5,6]]
+ ]
+ for(const q of wards)for(const [a,b,w,h,k] of blocks[q.col]){
+  add(q.x+a,q.y+(q.row?-b-h:b),w,h,k)
+  objects.at(-1).ward=q
+ }
  function ray(x,y,dx,dy,skipBarriers=false){
   let i=Math.floor(x/5),j=Math.floor(y/5),a=dx<0?-1:1,b=dy<0?-1:1
   const u=5/Math.abs(dx),v=5/Math.abs(dy)
@@ -350,7 +405,7 @@ function makeCity(sites,balanced=false){
   }
   t=intercept(x,y,dx,dy,height,-drop,t)?.t??t
   const u=x+t*dx,v=y+t*dy
-  return u>=0&&u<=1000&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
+  return u>=0&&u<=1500&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
  }
  function open(x,y){
   for(const a of [-1,1])for(const b of [-1,1])if(solid(x+a,y+b))return false
@@ -394,7 +449,7 @@ function makeCity(sites,balanced=false){
   return intercept(...p,q[0]-p[0],q[1]-p[1],from,to-from,1)
  }
  // The map and navigation share the same piecewise-linear river bed.
- const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411]]
+ const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411],[1080,440],[1220,475],[1350,445],[1500,465]]
  const crossings=[205,480,770,355,645]
  let broken=0,flood=false,bridges=0,terrainVersion=0,strips=[]
  function riverAt(x){
@@ -459,14 +514,14 @@ function makeCity(sites,balanced=false){
  const point=i=>[(i%W+.5)*5,(Math.floor(i/W)+.5)*5]
  function nearby(p){
   const clamp=(v,max)=>Math.min(max-3,Math.max(3,v))
-  const x=clamp(p[0],1000),y=clamp(p[1],700)
+  const x=clamp(p[0],1500),y=clamp(p[1],700)
   if(open(x,y))return [x,y]
   // Search in map coordinates so a blocked edge cannot wrap to the opposite bank.
   for(let n=1;n<40;n++){
    let best=null,score=Infinity
    for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
     if(Math.max(Math.abs(i),Math.abs(j))!==n)continue
-    const a=clamp(x+i*5,1000),b=clamp(y+j*5,700)
+    const a=clamp(x+i*5,1500),b=clamp(y+j*5,700)
     const d=(x-a)**2+(y-b)**2
     if(d<score&&open(a,b)){best=[a,b];score=d}
    }
@@ -484,11 +539,15 @@ function makeCity(sites,balanced=false){
   throw Error('No free cell')
  }
  const cost=new Float64Array(grid.length),parent=new Int32Array(grid.length)
+ const visited=new Uint32Array(grid.length)
+ let searchId=0
  function route(p,goal){
   const q=free(goal)
   if(clear(p,q)&&travel(p,q)<=dist(p,q)+.01)return [q]
   const start=index(p),end=index(q),heap=[]
-  cost.fill(Infinity);cost[start]=0
+  // Only reset cells visited by this search, not the entire 42,000 cell field.
+  if(++searchId>0xffffffff){visited.fill(0);searchId=1}
+  visited[start]=searchId;cost[start]=0
   function push(i,g){
    const item=[i,g,g+Math.hypot(i%W-end%W,Math.floor(i/W)-Math.floor(end/W))]
    let k=heap.length
@@ -538,7 +597,8 @@ function makeCity(sites,balanced=false){
    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
     if(cell(x+k,y+j)||cell(x+k,y)||cell(x,y+j))continue
     const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(1+(floorAt(point(n))?1.4:0)+(flood&&water(point(n))?2:0))
-    if(l>=cost[n])continue
+    if(visited[n]===searchId&&l>=cost[n])continue
+    visited[n]=searchId
     cost[n]=l;parent[n]=i;push(n,l)
    }
   }
@@ -570,7 +630,19 @@ function makeCity(sites,balanced=false){
   return true
  }
  function snapshot(){return Array.from(changed,o=>({id:o.id,hp:o.hp,stamp:o.stamp}))}
- return {built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
+ const homes=[0,0,1,1,2,2,3,3,4,4,0,1,2,3,4,1]
+ function home(id,full=true){
+  if(!full)return sites.length===5?({'11':3,'20':4}[id.slice(0,2)]??+id[0]):+id[0]
+  return homes[+id[0]*2+ +id[1]]
+ }
+ function startAt(id,side=null){
+  const z=home(id),[x,y]=sites[z],row=+id[0]>=5?1:0
+  const rank=(id.startsWith('71')?0:+id[1]*2)+ +id[2]
+  if(side==null)return nearby([x+(rank-1.5)*16,570+row*36+ +id[2]*10])
+  const dir=side?-1:1
+  return nearby([x+(rank-1.5)*16*dir,y+dir*(94+row*20)])
+ }
+ return {home,startAt,wards,avenues,district,built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
 }
 if(typeof module!=='undefined')module.exports=makeCity
 
@@ -803,8 +875,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   return city?.screen(a,b,height(id,a),height(other,b)-.15)
  }
  function sees(a,b,max=155){
-  const d=distance(a,b)
-  return !tactics?.obscured(a,b)&&d<max&&(d<1||ray(...a,(b[0]-a[0])/d,(b[1]-a[1])/d).t>d-.05)
+  const x=b[0]-a[0],y=b[1]-a[1],d2=x*x+y*y
+  if(d2>=max*max)return false
+  const d=Math.sqrt(d2)
+  return !tactics?.obscured(a,b)&&(d<1||ray(...a,(b[0]-a[0])/d,(b[1]-a[1])/d).t>d-.05)
  }
  // Each side shares only contacts seen by a living observer in the sector.
  const plans=new Map(),reports=new Map(),rest=new Map()
@@ -889,6 +963,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   nav.forget(e.id);plans.delete(e.id);rest.delete(e.id);pinned.delete(e.id);e.hurt=-10
   const [x,y]=sites[e.z],lane=e.lane
   e.pos=[x+lane*15,y-80+Math.abs(lane)*3]
+  if(troops.length===32)e.pos=city.nearby([e.pos[0],e.pos[1]-e.row*12])
   e.goal=[x+lane*10,y-9-random()*15]
   e.life=5;e.mode='advance';e.focus=null;e.until=0;e.born=time
  }
@@ -897,7 +972,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    e.hit(n*20,time)
    if(e.life)return 'Wounded'
    stats[player?'player':'bots']++
-   if(player)record(r,'Target down · '+['Depot','Square','Port'][e.z])
+   if(player)record(r,'Target down · '+['Depot','Square','Port','Works','Terminal'][e.z])
    return 'Target down'
   }
   e.life=Math.max(0,e.life-n)
@@ -905,7 +980,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   if(e.life)return 'Wounded'
   plans.delete(e.id);nav.forget(e.id);e.returnAt=time+5
   stats[player?'player':'bots']++
-  if(player)record(r,'Target down · '+['Depot','Square','Port'][e.z])
+  if(player)record(r,'Target down · '+['Depot','Square','Port','Works','Terminal'][e.z])
   return 'Target down'
  }
  function fire(id,dx,dy,pitch,time,gun={range:155,damage:3}){
@@ -927,7 +1002,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
  function recover(time){
   for(const r of troops){
    if(!health[r]&&time>=back[r]){
-    loadouts.set(r,kit.create());health[r]=100;pos[r]=duel?duel.spawn(r):[sites[+r[0]][0],565]
+    loadouts.set(r,kit.create());health[r]=100;pos[r]=duel?duel.spawn(r):troops.length===32?city.startAt(r):[sites[city?.home?.(r,false)??+r[0]][0],565]
     record(r,label(r)+' back in action')
    }else if(health[r]&&time-hurt[r]>6)health[r]=Math.min(100,health[r]+5)
   }
@@ -1081,19 +1156,47 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if((time-20)%40===0){
     for(const e of units){nav.forget(e.id);loadouts.delete(e.id)}
     units=[];plans.clear();reports.clear();rest.clear();pinned.clear();pressure.clear();lastCover.clear()
-    for(let z=0;z<3;z++){
-     const count=z===main?7:z===donor?2:4
+    const counts=sites.map(()=>0)
+    if(troops.length===32){
+     const open=sites.map((_,z)=>z).filter(z=>hp[z])
+     const weights=sites.map((_,z)=>z===main?10:z===donor?4:6)
+     for(let i=0;i<32&&open.length;i++){
+      const z=open.reduce((a,b)=>weights[a]/(1+counts[a])>=weights[b]/(1+counts[b])?a:b)
+      counts[z]++
+     }
+    }
+    for(let z=0;z<sites.length;z++){
+     const count=troops.length===32?counts[z]:z===main?7:z===donor?2:z>=3?2:4
      if(!hp[z])continue
      for(let i=0;i<count;i++){
-      const e={id:++next,z,lane:i-(count-1)/2}
+      const e={id:++next,z,lane:troops.length===32?i%8-(Math.min(8,count-i+i%8)-1)/2:i-(count-1)/2,row:Math.floor(i/8)}
       spawn(e,time);units.push(e)
      }
     }
-    record('','Ground assault · main push — '+['Depot','Square','Port'][main])
+    record('','Ground assault · main push — '+['Depot','Square','Port','Works','Terminal'][main])
    }
    for(const e of units){
     if(!hp[e.z]){nav.forget(e.id);e.life=0;continue}
     if(!e.life){if(time>=e.returnAt)spawn(e,time);else continue}
+   }
+   if(time%10===0&&(time-20)%40!==0){
+    const live=units.filter(e=>e.life&&!e.job)
+    const totals=sites.map((_,z)=>live.filter(e=>e.z===z).length)
+    const defenders=sites.map(p=>troops.filter(r=>health[r]&&distance(pos[r],p)<65).length)
+    let change=null
+    for(const e of live){
+     if(totals[e.z]<=defenders[e.z]+1||time-(e.moved??-40)<30)continue
+     for(const [z,p] of sites.entries()){
+      if(!hp[z]||z===e.z||totals[z]>defenders[z])continue
+      const value=4+(100-hp[z])/25-Math.abs(defenders[z]-totals[z])-distance(e.pos,p)/150
+      if(value>0&&(!change||value>change.value))change={e,z,value}
+     }
+    }
+    if(change){
+     const {e,z}=change
+     e.z=z;e.goal=city.nearby(sites[z]);e.moved=time;e.focus=null
+     nav.forget(e.id);plans.delete(e.id)
+    }
    }
    assess(true,time,body,hp)
    support(true,time,body,hp)
@@ -1172,9 +1275,10 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
   return units.reduce((a,e)=>a+(e.life&&e.z===z&&distance(e.pos,sites[z])<91?1:0),0)
  }
  function view(allowed,zone,body,range=155){
-  const select=obj=>Object.fromEntries(Object.entries(obj).filter(([r])=>allowed(r)))
+  const observers=troops.filter(allowed)
+  const select=obj=>Object.fromEntries(observers.map(id=>[id,obj[id]]))
   const targets=units.filter(e=>e.life&&(zone===null||e.z===zone||body&&sees(pos[body],e.pos,Math.max(155,range)))&&
-   (body&&range>155&&sees(pos[body],e.pos,range)||!tactics||tactics.scanned(e.pos)||troops.some(r=>allowed(r)&&health[r]&&sees(pos[r],e.pos))))
+   (body&&range>155&&sees(pos[body],e.pos,range)||!tactics||tactics.scanned(e.pos)||observers.some(r=>health[r]&&sees(pos[r],e.pos))))
   const visible=id=>typeof id==='string'?allowed(id):targets.some(e=>e.id===id)
   const report=id=>{
    const gear=info(id)
@@ -1182,7 +1286,7 @@ function combat(seed,sites,troops,pos,ray,record,label,nav,impact,city,playerLow
    if(gear.task&&!visible(gear.task.partner))gear.task={...gear.task,partner:null}
    return gear
   }
-  return {loadouts:select(Object.fromEntries(troops.map(id=>[id,report(id)]))),tactics:select(Object.fromEntries(troops.map(r=>[r,nav.info(r)]))),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:rival(id)?.gear.protected??nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
+  return {loadouts:Object.fromEntries(observers.map(id=>[id,report(id)])),tactics:Object.fromEntries(observers.map(r=>[r,nav.info(r)])),health:select(health),back:select(back),hurt:select(hurt),stats:{...stats},targets:targets.map(({id,z,pos,life,mode})=>({id,z,pos,life,mode,...report(id),scanned:!!tactics?.scanned(pos),low:low(id),rubbleId:nav.info(id)?.rubbleId,coverId:nav.info(id)?.coverId,tactic:nav.info(id)?.state,protected:rival(id)?.gear.protected??nav.info(id)?.protected})),shots:shots.filter(b=>allowed(b.id)).map(b=>b.action&&!visible(b.covering)?{...b,covering:null}:b)}
  }
  function link(foes){units=foes}
  function suppress(id,t){pinned.set(id,t+3);pressure.set(id,t+2)}
@@ -1210,14 +1314,24 @@ function droneSees(city,obscured,air,p,pose){
  return pose!==2&&Math.hypot(dx,dy)<=110&&!obscured(air,p)&&
   city.ray(air[0],air[1],dx,dy,true).t>=1&&!city.screen(air,p,air[2],city.eye(p,pose===1))
 }
-const zones=['Depot','Square','Port'], letters='ABC', names=['North','Center','East'], sites=[[215,255],[495,345],[773,230]], styles=['Balanced','Maneuver','Defense']
+const zones=['Depot','Square','Port','Works','Terminal'], letters='ABCDE', names=['North','Center','East','Delta','Echo','Foxtrot','Golf','Hotel'], sites=[[215,255],[495,345],[773,230],[1080,255],[1350,315]], styles=['Balanced','Maneuver','Defense']
 const newCity=typeof module==='undefined'?makeCity:require('./city')
 let city=newCity(sites)
 const ray=(...args)=>city.ray(...args)
-const roles=[''], kids=r=>roles.filter(x=>x&&x.slice(0,-1)===r)
-for(let i of '012'){roles.push(i);for(let j of '01')roles.push(i+j,i+j+'0',i+j+'1')}
+function makeRoster(count){
+ const roles=[''],children=new Map()
+ for(let p=0;p<count/4;p++){
+  const i=String(p)
+  roles.push(i)
+  for(const j of '01')roles.push(i+j,i+j+'0',i+j+'1')
+ }
+ for(const id of roles)children.set(id,roles.filter(x=>x&&x.slice(0,-1)===id))
+ return {roles,kids:id=>children.get(id)||[],troops:roles.filter(r=>r.length===3)}
+}
+const fullRoster=makeRoster(32),legacyRoster=makeRoster(12)
+const {roles,kids,troops}=fullRoster
 function label(r){return !r?'Company commander':r.length===1?'Platoon '+names[r]+'':(r.length===2?'Squad ':'Soldier ')+[...r].map(i=>+i+1).join('.')}
-const troops=roles.filter(r=>r.length===3), copy=structuredClone, clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+const copy=structuredClone, clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 const depots=[[355,382],[645,382]]
 function marchEstimate(o,s,city){
  const id=Object.keys(s.pos).find(k=>k.startsWith(o.id)&&s.health[k])
@@ -1273,14 +1387,16 @@ function chooseSupport(rows,bank){
  }
  return choices.sort((a,b)=>b.score-a.score||a.z-b.z)[0]
 }
-function game(seed=28,coop=false,duel=null){
+function game(seed=28,coop=false,duel=null,size=32){
+ const full=size===32
+ const {roles,kids,troops}=full?fullRoster:legacyRoster
  const city=duel?.city||newCity(sites),ray=city.ray
  let time=0,player='',epoch=0,end='',log=[],inputs=[],pending=[],history=[],seq=0,profile=seed%3,charges=2,boost=-1,until=0
  let relief=null,body=null,crouched=false,manual=false,weapon=0,reload=0
  let lastRadio=null
  let watch=-1
- let supply=4,income=1,secure=[false,false,false]
- const aid=[0,0,0],withdrawing=new Set()
+ let supply=4,income=1,secure=sites.map(()=>false)
+ const aid=sites.map(()=>0),withdrawing=new Set()
  const prices={smoke:3,scan:5,reserve:8,aid:5,bridge:3}
  const stores=duel?.stores||depotState()
  const storeTeam={
@@ -1303,6 +1419,11 @@ function game(seed=28,coop=false,duel=null){
  if(duel)duel.storeTeam=storeTeam
  const plans=[]
  let planNumber=0
+ const lockedSquads=new Set(),movedAt=new Map()
+ const squads=roles.filter(id=>id.length===2)
+ function protect(id){
+  for(const squad of squads)if(id.startsWith(squad)||squad.startsWith(id))lockedSquads.add(squad)
+ }
  const reserved=id=>plans.some(p=>p.orders.some(q=>q.id.startsWith(id)||id.startsWith(q.id)))
  function release(p,reason){
   plans.splice(plans.indexOf(p),1)
@@ -1327,7 +1448,7 @@ function game(seed=28,coop=false,duel=null){
    }
   }
   secure=held
-  income=1+held.filter(Boolean).length+Number(held[0]&&held[1])+Number(held[1]&&held[2])
+  income=1+held.filter(Boolean).length+held.slice(1).filter((v,i)=>v&&held[i]).length
   if(time%15===0&&supply<16){
    const gain=Math.min(16-supply,income)
    supply+=gain
@@ -1399,13 +1520,13 @@ function game(seed=28,coop=false,duel=null){
   if(coop){for(const id of seats.keys())withSeat(id,fn)}
   else fn()
  }
- function remote(id,c){
+ function remote(id,c,transient=false){
   if(!coop||!troops.includes(id))throw Error('Invalid seat')
   if(c?.type==='leave'){releaseFlight(id);seats.delete(id);return}
   if(c&&(['step','claim'].includes(c.type)||c.type==='camera'&&c.id!==null&&c.id!==id))return 'Not authorized'
-  return withSeat(id,()=>c?send(0,c):view(0))
+  return withSeat(id,()=>c?send(0,c):view(0,transient))
  }
- const down=[0,0,0],tags={},sourceZone={}
+ const down=sites.map(()=>0),tags={},sourceZone={}
  function aimedEnemy(c){
    const [x,y]=pos[body]
    const origin=city.eye([x,y],isLow(body))+offset(body)
@@ -1436,9 +1557,9 @@ function game(seed=28,coop=false,duel=null){
   const {unit:id,base,index,point}=c
   let z=c.z
   if(point!==undefined){
-   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<0||point[0]>1000||point[1]<0||point[1]>700)return 'Invalid location'
+   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<0||point[0]>1500||point[1]<0||point[1]>700)return 'Invalid location'
    // District is only the strategic assignment. Preserve the actual click.
-   z=sites.reduce((best,p,i)=>city.dist(point,p)<city.dist(point,sites[best])?i:best,0)
+   z=city.district(point)
   }
   if(!Number.isInteger(z)||!sites[z])return 'Invalid district'
   if(c.action==='arty')return fieldOps(player,{action:'arty',point:point??sites[z]})
@@ -1469,7 +1590,7 @@ function game(seed=28,coop=false,duel=null){
   const {dx,dy,dz,dt}=c
   if(![dx,dy,dz,dt].every(Number.isFinite)||dt<=0||dt>.1||Math.hypot(dx,dy)>1.001||Math.abs(dz)>1)return 'Invalid flight'
   const limit=(v,min,max)=>Math.max(min,Math.min(max,v))
-  d.p=[limit(d.p[0]+dx*dt*55,2,998),limit(d.p[1]+dy*dt*55,2,698)]
+  d.p=[limit(d.p[0]+dx*dt*55,2,1498),limit(d.p[1]+dy*dt*55,2,698)]
   d.alt=limit(d.alt+dz*dt*22,36,95)
   return 'OK'
  }
@@ -1545,7 +1666,7 @@ function game(seed=28,coop=false,duel=null){
   const z=plan.orders[body].z,[u,v,h]=drone(z,time+(Number.isFinite(c.fraction)?Math.min(1,Math.max(0,c.fraction)):0)),d=Math.hypot(u-x,v-y)
   const dx=Math.cos(c.yaw),dy=Math.sin(c.yaw),forward=dx*(u-x)+dy*(v-y)
   const result=battle.fire(body,dx,dy,c.pitch,time,gun)
-  if(result){for(let i=0;i<3;i++)enemy[i]=Math.max(0,battle.strength(i)-(time<down[i]?2:0));return result}
+  if(result){for(let i=0;i<sites.length;i++)enemy[i]=Math.max(0,battle.strength(i)-(time<down[i]?2:0));return result}
   const eye=city.eye(pos[body],isLow(body))+offset(body),wall=ray(x,y,dx,dy)
   const debris=city.intercept(x,y,dx,dy,eye,c.pitch,Math.min(wall.t,gun.range))
   if(!duel&&enemy[z]&&(!debris||debris.t>forward)&&time>=down[z]&&d<=gun.range&&forward>0&&ray(x,y,dx,dy).t>forward&&Math.hypot(dx*(v-y)-dy*(u-x),h-eye-c.pitch*forward)<3.6){
@@ -1558,7 +1679,7 @@ function game(seed=28,coop=false,duel=null){
    return impact(wall.object,body,true)?(wall.wall===7?'Exploded':'Destroyed'):'Damaged'
   return 'Miss'
  }
- const pos={},hp=[100,100,100],power=[0,0,0],enemy=[0,0,0],seen=new Set()
+ const pos={},hp=sites.map(()=>100),power=sites.map(()=>0),enemy=sites.map(()=>0),seen=new Set()
  let plan={v:0,orders:{},profile}
  const record=(r,msg,to=r)=>log.push({t:time,r,msg,to})
  const nav=(typeof module==='undefined'?maneuver:require('./maneuver'))(city,sites)
@@ -1577,7 +1698,7 @@ function game(seed=28,coop=false,duel=null){
  })
  const isLow=id=>id===body&&manual?crouched:!!nav.info(id)?.low
  const battle=(typeof module==='undefined'?combat:require('./combat'))(seed,sites,troops,pos,ray,record,label,nav,impact,city,id=>control(id)?.crouched??null,tactics,r=>plan.orders[r],offset,()=>spot,id=>tags[id]>time,duel)
- const engineers=['001','101','201'],jobs=[],events=duel?.events||[]
+ const engineers=troops.filter(id=>id.endsWith('01')),jobs=[],events=duel?.events||[]
  let autoRepair=false,artyReady=0,opsVersion=0
  const director={enabled:true,reserve:4,next:0,last:null,crew:true}
  const raiders={points:4,next:0,ready:0,flights:[]}
@@ -1719,7 +1840,7 @@ function game(seed=28,coop=false,duel=null){
    jobs.splice(k,1);director.crew=false;autoRepair=false;opsVersion++;return 'Accepted'
   }
   const p=c.point
-  if(['arty','medic','jam','move'].includes(c.action)&&(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>1000||p[1]<0||p[1]>700))return 'Invalid location'
+  if(['arty','medic','jam','move'].includes(c.action)&&(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>1500||p[1]<0||p[1]>700))return 'Invalid location'
   if(c.action==='arty'){
    if(artyReady>time)return 'Artillery cooling down'
    if(supply<4)return 'Not enough supply'
@@ -1794,9 +1915,10 @@ function game(seed=28,coop=false,duel=null){
   for(const c of kids(r))deploy(c,z,o,p)
  }
  const initial={}
- for(let r of kids(''))deploy(r,+r,initial,profile)
+ for(const r of kids(''))deploy(r,+r%sites.length,initial,profile)
+ for(const id of squads)deploy(id,city.home(id,full),initial,profile)
  activate('',initial,'Orders assigned')
- for(let r of troops)pos[r]=duel?duel.spawn(r):[sites[r[0]][0]+(initial[r].slot-1.5)*22,570+Number(r[2])*20]
+ for(let r of troops)pos[r]=duel?duel.spawn(r):full?city.startAt(r):[sites[initial[r].z][0]+(initial[r].slot-1.5)*22,570+Number(r[2])*20]
  const visible=(r,id)=>id.startsWith(r)||r.startsWith(id)
  function finish(q,reason){
   pending=pending.filter(a=>a!==q);record(q.r,reason+' · '+label(q.id),q.owner);return reason
@@ -1811,7 +1933,7 @@ function game(seed=28,coop=false,duel=null){
   const eye=city.eye(p,isLow(body))+offset(body)
   const range=Math.max(0,Math.min(110,ray(...p,dx,dy).t-2,c.pitch<-.025?eye/-c.pitch:110))
   const hit=city.intercept(...p,dx,dy,eye,c.pitch,range)
-  const at=(d,side=0)=>city.free([Math.max(3,Math.min(997,p[0]+dx*d-dy*side)),Math.max(3,Math.min(697,p[1]+dy*d+dx*side))])
+  const at=(d,side=0)=>city.free([Math.max(3,Math.min(1497,p[0]+dx*d-dy*side)),Math.max(3,Math.min(697,p[1]+dy*d+dx*side))])
   const target=aimedEnemy(c)
   const aim=target&&city.dist(p,target.pos)<=110?target.pos.slice():at(hit?.t??range)
   const q={id,z,r:player,owner:player.length===3?id:player,n:++seq,t:time,base:c.base,radio:index}
@@ -1835,6 +1957,7 @@ function game(seed=28,coop=false,duel=null){
  function apply(q){
   if(q.base!==plan.v)return finish(q,'Plan version conflict')
   const o=copy(plan.orders)
+  if(!q.rotation&&plan.v>1)protect(q.id)
   if(q.radio!==3&&q.slot==null)supersede(q.recall?[q.id,q.recall]:[q.id])
   if(q.recall){
    deploy(q.recall,plan.orders[q.recall[0]].z,o,plan.profile)
@@ -1866,7 +1989,7 @@ function game(seed=28,coop=false,duel=null){
  function operation(r,c){
   if(r.length>1)return 'Not authorized'
   if(c.base!==plan.v)return 'Plan version conflict'
-  if(!Array.isArray(c.orders)||!c.orders.length||c.orders.length>6)return 'Invalid operation'
+  if(!Array.isArray(c.orders)||!c.orders.length||c.orders.length>squads.length)return 'Invalid operation'
   const ids=[],batch=[]
   for(const q of c.orders){
    if(!q||!roles.includes(q.id)||!q.id||q.id.length>2||!q.id.startsWith(r)||q.slot!=null)return 'Not authorized'
@@ -1894,6 +2017,7 @@ function game(seed=28,coop=false,duel=null){
   supersede(ids)
   const o=copy(plan.orders)
   for(const q of batch){
+   protect(q.id)
    q.n=++seq
    if(relief?.startsWith(q.id))relief=null
    deploy(q.id,q.z,o,plan.profile)
@@ -1916,7 +2040,7 @@ function game(seed=28,coop=false,duel=null){
   if(c.type==='operation')return operation(r,c)
   if(c.type==='watch'){
    if(r!=='')return 'Not authorized'
-   if(!Number.isInteger(c.z)||c.z< -1||c.z>2||!duel&&c.z>=0&&!hp[c.z])return 'Unavailable'
+   if(!Number.isInteger(c.z)||c.z< -1||c.z>=sites.length||!duel&&c.z>=0&&!hp[c.z])return 'Unavailable'
    watch=c.z
    record('',watch<0?'Reserve on manual':'Auto reserve · '+zones[watch])
    return 'Accepted'
@@ -1942,7 +2066,7 @@ function game(seed=28,coop=false,duel=null){
    return 'Accepted'
   }
   const {id,z,slot,base}=c
-  if(!Number.isInteger(z)||z<0||z>2)return 'Unknown district'
+  if(!Number.isInteger(z)||z<0||z>=sites.length)return 'Unknown district'
   if(c.type==='reserve'){
    if(r!==''||!charges||time<until||hp[z]<=0)return 'Reserve unavailable'
    if(watch===z)watch=-1
@@ -1969,7 +2093,52 @@ function game(seed=28,coop=false,duel=null){
  function bot(r,c,rotation=false){if(player!==r)return command(r,c,rotation)}
  bot('000',{type:'order',id:'000',slot:4,z:0,base:plan.v})
  const wave=()=>Math.min(2,Math.max(0,Math.floor((time-20)/40)))
- const target=w=>(seed+2*w)%3
+ const campaigns=[seed%3]
+ const target=w=>campaigns[w]??(seed%3+2*w)%sites.length
+ function chooseWave(w){
+  // Announce the same objective the wave will use ten seconds later.
+  let best=-Infinity
+  for(const [z] of sites.entries()){
+   if(!hp[z])continue
+   const score=(100-hp[z])/20-power[z]+(z===target(w-1)?-6:0)+(z===(seed%3+2*w)%sites.length?2:0)
+   if(score>best){best=score;campaigns[w]=z}
+  }
+ }
+ function distribute(ours,theirs,standing){
+  if(time%8||time>=128||!director.enabled||pending.length||(!duel&&time<24))return
+  const assigned=sites.map(()=>0)
+  for(const id of troops)if(battle.health[id])assigned[plan.orders[id].z]++
+  let best=null
+  for(const id of squads){
+   const members=kids(id),from=plan.orders[id].z
+   if(lockedSquads.has(id)||player===id||reserved(id)||time-(movedAt.get(id)??-50)<32||
+    members.some(r=>control(r)||seats.get(r)?.body||body===r||jobs.some(j=>j.id===r)||withdrawing.has(r)||plan.orders[r].z!==from))continue
+   const alive=members.filter(r=>battle.health[r])
+   if(!alive.length)continue
+   const left=assigned[from]-alive.length
+   const lost=!duel&&!hp[from]
+   if(!lost&&left<1&&(!duel||standing[from]<=0||theirs[from]>0))continue
+   if(!lost&&left<theirs[from]&&ours[from]>=theirs[from])continue
+   if(!lost&&members.some(r=>battle.health[r]&&city.dist(pos[r],sites[from])>110))continue
+   for(const [z,p] of sites.entries()){
+    if(z===from||!duel&&!hp[z])continue
+    const pressure=theirs[z]-ours[z]
+    const vacant=assigned[z]===0
+    const value=(vacant?5:0)+(duel&&standing[z]<=0?3:0)+
+      (pressure>=0&&theirs[z]>0?4:0)+(!duel?(100-hp[z])/25:0)-
+      Math.max(0,assigned[z]-ours[z])*2-Math.max(0,assigned[z]-theirs[z])+
+      (lost?12:left===0?-3:1)-city.dist(pos[alive[0]],p)/180
+    if(value>1&&(!best||value>best.value))best={id,z,value,from}
+   }
+  }
+  if(!best)return
+  const {id,z,from}=best,o=copy(plan.orders)
+  deploy(id,z,o,plan.profile)
+  for(const r of kids(id))nav.forget(r)
+  movedAt.set(id,time)
+  activate('',o,'AI · '+label(id)+' · '+letters[from]+' → '+letters[z])
+ }
+
  function sample(fraction){
   if(!end&&Number.isFinite(fraction))nav.sample(Math.min(1,Math.max(0,fraction)))
  }
@@ -1998,11 +2167,12 @@ function game(seed=28,coop=false,duel=null){
    mags[weapon]=gun.shell?mags[weapon]+1:gun.size
    reload=mags[weapon]<gun.size?time+gun.load:0
   }})
-  const w=wave(),z=target(w),donor=(z+1)%3
+  if(!duel&&(time===50||time===90))chooseWave((time-10)/40)
+  const w=wave(),z=target(w),donor=(z+1)%sites.length
   if(!duel&&[10,50,90].includes(time)){
    const a=target((time-10)/40),d=(a+1)%3
    record('','Intercept · 10 s until attack on '+zones[a]+'')
-   const candidates=kids(String(d)).filter(id=>id!==player&&!reserved(id)&&!(plan.orders[id].start>=time)&&plan.orders[id].z!==a)
+   const candidates=(time===10?kids(String(d)):[]).filter(id=>!lockedSquads.has(id)&&plan.orders[id].z===d&&id!==player&&!reserved(id)&&!(plan.orders[id].start>=time)&&plan.orders[id].z!==a)
    const id=candidates.sort((x,y)=>plan.profile===2?x.localeCompare(y):y.localeCompare(x))[0]
    if(id)bot(id,{type:'order',id,z:a,base:plan.v},true)
   }
@@ -2029,8 +2199,10 @@ function game(seed=28,coop=false,duel=null){
    if(!battle.health[r])continue
    const {z,slot}=plan.orders[r],a=slot*Math.PI/3+(Number(r[0])-z)*.31
    const facing=duel?.side?-1:1
-   const x=sites[z][0]+(duel?(slot-1.5)*17*facing:Math.cos(a)*44)
-   const y=sites[z][1]+(duel?facing*(21+12*(slot%2)):Math.sin(a)*44)
+   const band=full&&+r[0]>=5?1:0
+   const lane=full&&r.startsWith('71')&&slot<4?slot^2:slot
+   const x=sites[z][0]+(duel?(lane-1.5)*17*facing:Math.cos(a)*(band?28:44))
+   const y=sites[z][1]+(duel?facing*(21+12*(slot%2)-band*17):Math.sin(a)*(band?28:44))
    const p=pos[r],center=sites[z]
    const job=jobs.find(j=>j.id===r)
    const order=plan.orders[r],phase=job?null:tactics.stage(r,order,time)
@@ -2064,17 +2236,18 @@ function game(seed=28,coop=false,duel=null){
   if(duel)return
   if(watch>=0)respond(power,sites.map((_,i)=>Math.max(0,battle.strength(i)-(time<down[i]?2:0))))
   if(time<until)power[boost]+=2
-  for(let i=0;i<3;i++){
+  for(let i=0;i<sites.length;i++){
    enemy[i]=battle.strength(i)
    if(time<down[i])enemy[i]=Math.max(0,enemy[i]-2)
    if(!hp[i]||!enemy[i])continue
    const diff=power[i]-enemy[i]
-   hp[i]=Math.max(0,Math.min(100,hp[i]+(diff<0?diff*.93:diff*[.9,.45,1.3][plan.profile])))
+   hp[i]=Math.max(0,Math.min(100,hp[i]+(diff<0?diff*.64:diff*[.9,.45,1.3][plan.profile])))
    if(!hp[i])record('','District lost '+zones[i]+'')
   }
+  distribute(power,enemy,hp)
   updateDepots(stores,[storeTeam],time)
   logistics(hp.map((life,i)=>life>0&&power[i]>enemy[i]&&power[i]>(time<until&&boost===i?2:0)))
-  if(hp.filter(Boolean).length<2)end='Defenses breached'
+  if(hp.filter(Boolean).length<3)end='Defenses breached'
   else if(time>=140)end=hp.every(Boolean)?'All districts held':'Line held'
   if(end)record('',end)
  }
@@ -2097,14 +2270,15 @@ function game(seed=28,coop=false,duel=null){
   if(!['Accepted','Armed','Pending approval'].includes(result))record(player,result)
   return result
  }
- function view(token){
+ function view(token,transient=false){
   if(token!==epoch)return null
-  const allowed=id=>visible(player,id),filter=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>allowed(id)))
+  const allowed=id=>visible(player,id),filter=obj=>!player?obj:Object.fromEntries(Object.entries(obj).filter(([id])=>allowed(id)))
   const zone=player?plan.orders[player].z:null
   const intel=arr=>arr.map((x,i)=>!player||zone===i?x:null)
   const comms=body?battle.squadReport(body,time):null
   if(comms&&lastRadio?.id===body.slice(0,2)&&lastRadio.version===plan.v)comms.order=lastRadio
-  const snapshot=copy({tags:filter(tags),comms,...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,prone,air,lift:lift(),sprint,energy:energy[body]??1,spot:spot&&allowed(spot.by)?spot:null,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
+  // Transient views are consumed immediately by the renderer or encoded before the next tick.
+  const snapshot=(transient?value=>value:copy)({tags:filter(tags),comms,...tactics.view(allowed),damage:city.snapshot(),...battle.view(allowed,zone,body,weapons[weapon].range),body,manual,prone,air,lift:lift(),sprint,energy:energy[body]??1,spot:spot&&allowed(spot.by)?spot:null,crouched:body?isLow(body):false,weapon,mags,ammo:mags[weapon],reload,down:intel(down),time,player,epoch,end,hp,power:intel(power),enemy:intel(enemy),charges,boost,until,profile:plan.profile,v:plan.v,orders:filter(plan.orders),pos:filter(pos),pending:pending.filter(q=>allowed(q.id)||q.owner===player),log:log.filter(e=>e.r===''||allowed(e.r)||e.to===player).slice(-60),wave:time<20?0:wave()+1,warning:[10,50,90].includes(time-time%10)?target((time-time%10-10)/40):-1})
   snapshot.pilot=tactics.scans.find(d=>d.pilot===seat)?.id??null
   snapshot.broken=city.broken;snapshot.events=copy(events);snapshot.opsVersion=opsVersion
   snapshot.engineers=engineers.filter(allowed);snapshot.jobs=copy(jobs.filter(j=>allowed(j.id)))
@@ -2131,6 +2305,7 @@ function game(seed=28,coop=false,duel=null){
   duel.scanned=tactics.scanned
   duel.jammed=tactics.jammed
   tactics.setBlock(p=>duel.other.jammed(p))
+  duel.distribute=distribute
   duel.respond=respond
   duel.logistics=logistics
   duel.destroy=o=>nav.destroy(o)
@@ -2156,7 +2331,7 @@ function game(seed=28,coop=false,duel=null){
    hit:(n,t)=>battle.wound(r,n,t),suppress:t=>battle.suppress(r,t)
   }))
  }
- return {remote,send,view,sample,city,obscured:tactics.obscured,archive:()=>player===''?copy({seed,inputs,history,log}):null}
+ return {remote,send,view,sample,city,obscured:tactics.obscured,archive:()=>player===''?copy({seed,inputs,history,log,...(full?{size}: {})}):null}
 }
 if(typeof module!=='undefined')module.exports={chooseSupport,depots,depotState,updateDepots,weapons,game,roles,drone,droneSees,pulseIn,friendlyDrone,city,sites}
 
@@ -2169,14 +2344,14 @@ function terrain(canvas){
  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
  function line(path,color,w,d=[]){c.strokeStyle=color;c.lineWidth=w;c.setLineDash(d);c.stroke(new Path2D(path))}
  function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
- box(0,0,1000,700,'#dcdccb')
+ box(0,0,1500,700,'#dcdccb')
  for(let j=0;j<68;j++){
-  const x=rand()*1000,y=rand()*700
+  const x=rand()*1500,y=rand()*700
   c.fillStyle=j%2?'#cdd4ba':'#d5d9c2';c.beginPath();c.ellipse(x,y,rand()*130,rand()*85,rand()*3,0,7);c.fill()
  }
  for(let i=0;i<42;i++){
   c.beginPath();c.strokeStyle='#81825d38';c.lineWidth=.85
-  for(let x=0;x<=1000;x+=5)c.lineTo(x,18*i+25*Math.sin(x/79+i/5)+17*Math.cos(x/53-i/3)+5*Math.sin(x/16+i))
+  for(let x=0;x<=1500;x+=5)c.lineTo(x,18*i+25*Math.sin(x/79+i/5)+17*Math.cos(x/53-i/3)+5*Math.sin(x/16+i))
   c.stroke()
  }
  function grove(x,y,size){
@@ -2186,11 +2361,21 @@ function terrain(canvas){
    c.arc(x+r*Math.cos(a),y+r*.65*Math.sin(a),2+rand()*5,0,7);c.fill()
   }
  }
- for(let i=0;i<50;i++)grove(rand()*1000,rand()*700,20+rand()*65)
- const river=city.flood?'M'+city.banks.map(p=>p.join(' ')).join(' L'):'M-10 457 Q155 393 320 477 T630 448 Q690 385 816 422 T1030 379'
- line(river,'#bac8ae',77);line(river,'#87aeb2',58);line(river,'#a1c4c6',54);line(river,'#ffffff70',1,[11,12])
- const roads=['M-20 312 L225 257 L325 265 L495 348 L625 364 L780 230 L1020 210','M155 -10 L214 257 L201 418 L225 720','M535 -10 L495 345 L478 508 L501 710','M870 -10 L773 230 L764 414 L821 710','M-10 585 L215 566 L475 615 L796 555 L1020 608','M-10 92 L318 33 L704 86 L1020 64']
- for(let s of roads){line(s,'#90968b',16);line(s,'#fbf8e8',13);line(s,'#c4c0ac',1,[10,6])}
+ for(let i=0;i<75;i++)grove(rand()*1500,rand()*700,20+rand()*65)
+ const river='M'+city.banks.map(p=>p.join(' ')).join(' L')
+ line(river,'#bac8ae',66);line(river,'#87aeb2',51);line(river,'#a1c4c6',48);line(river,'#ffffff70',1,[11,12])
+ for(const {x,y,col} of city.wards){
+  box(x-51,y-48,102,96,'#e2dfcd')
+  box(x-49,y-46,98,92,['#d5c6b6','#c4d2c2','#c0cdd1','#d9ceb2'][col])
+  for(let i=-45;i<50;i+=10)box(x+i,y-46,.65,92,'#ffffff5a')
+ }
+ const roads=[...sites.map(([x])=>['M'+x+' 0V700',30]),...city.avenues.map(y=>['M0 '+y+'H1500',16])]
+ for(const [path,width] of roads)line(path,'#94988b',width+4)
+ for(const [path,width] of roads)line(path,'#f8f6e8',width)
+ for(const [path] of roads)line(path,'#c8be9f',1.2,[8,6])
+ for(const [x] of sites)for(const y of city.avenues){
+  for(let j=-12;j<=12;j+=3)for(const d of [-1,1])box(x+j-1,y+d*13-2,2,4,'#c0bead')
+ }
  if(city.flood){
   line(river,'#477e91',50);line(river,'#71a9b8',45)
   for(const d of [-15,-6,9,17])line('M'+city.banks.map(([x,y])=>x+' '+(y+d)).join(' L'),'#e5ffff85',1.4,[11,14,4,9])
@@ -2213,9 +2398,7 @@ function terrain(canvas){
    for(const side of [-1,1])box(x+side*15-1,y-34,2,68,'#fff2bb')
   })
  }
- const rail='M18 -10 L95 359 Q109 395 155 381 L340 350 L592 382 L1000 315'
- line(rail,'#727f76',7,[2,5]);line(rail,'#707a72',4);line(rail,'#d1d1bf',2)
- for(const {x,y,w,h,kind,z,hp,max} of city.objects){
+ for(const {x,y,w,h,kind,z,hp,max,ward} of city.objects){
   if(kind===7){
    box(x-1,y-1,w+2,h+2,'#262626');box(x,y,w,h,hp?'#eb8b38':'#80766a')
    box(x+.5,y+2,w-1,h-5,hp?'#283f4b':'#392f29')
@@ -2234,26 +2417,32 @@ function terrain(canvas){
    box(x,y,w,h,z<0?'#888f88':'#444e50')
    box(x+1.5,y+1.5,w-3,h-3,z<0?'#afb2a9':'#6e7979')
    box(x+2,y+2,w-4,2,'#ffffff6b')
-   box(x+4,y+6,5,5,'#50585655')
+   if(ward){
+    box(x+1.5,y+1.5,w-3,h-3,'#'+ward.color.toString(16))
+    for(let i=0;i<=ward.col;i++)box(x+w/2+(i-ward.col/2)*1.6-.42,y+h*.19,.84,h*.62,'#ffedc4')
+   }else box(x+4,y+6,5,5,'#50585655')
   }
  }
- for(let i=0;i<1000;i+=50){box(i,0,1,700,'#35483726');box(0,i,1000,1,'#35483726')}
- for(let i=0;i<=1000;i+=100){
+ for(let i=0;i<1500;i+=50){box(i,0,1,700,'#35483726');box(0,i,1500,1,'#35483726')}
+ for(let i=0;i<=1500;i+=100){
   line('M'+i+' 0V700','#203b4644',1,[5,4])
-  if(i<=700)line('M0 '+i+'H1000','#203b4644',1,[5,4])
+  if(i<=700)line('M0 '+i+'H1500','#203b4644',1,[5,4])
   for(let y=100;y<700;y+=100){box(i-4,y,9,1,'#21394099');box(i,y-4,1,9,'#21394099')}
  }
- for(let i=0;i<65000;i++)box(rand()*1000,rand()*700,1.4,1.4,i%2?'#16291811':'#ffffff21')
+ for(let i=0;i<65000;i++)box(rand()*1500,rand()*700,1.4,1.4,i%2?'#16291811':'#ffffff21')
  c.font='bold 14px Consolas, monospace';c.fillStyle='#324a4999'
- for(let i=0;i<10;i++)c.fillText(String.fromCharCode(65+i),i*100+46,688)
+ for(let i=0;i<15;i++)c.fillText(String.fromCharCode(65+i),i*100+46,688)
  for(let i=0;i<7;i++)c.fillText('0'+(i+1),8,i*100+54)
  c.font='bold 12px Consolas, monospace';c.textAlign='center'
- for(const [x,y,title] of [[121,115,'WEST YARD'],[494,113,'OLD TOWN'],[796,106,'DOCKLANDS'],[338,555,'SOUTH BANK'],[688,538,'EAST CROSSING']]){
-  const w=c.measureText(title).width+14
-  box(x-w/2,y-13,w,18,'#e4e6d9db');c.fillStyle='#374d50';c.fillText(title,x,y)
+ for(const {x,y,name,color} of city.wards){
+  const title=name.toUpperCase(),w=c.measureText(title).width+18
+  box(x-w/2,y-9,w,18,'#fdfbee')
+  box(x-w/2,y-9,4,18,'#'+color.toString(16))
+  c.fillStyle='#213837';c.fillText(title,x+2,y+4)
  }
  c.textAlign='left'
- c.save();c.translate(318,479);c.rotate(.33);c.fillStyle='#416869';c.fillText('S I L E N T   R I V E R',0,0);c.restore()
+ c.save();c.translate(272,city.riverAt(272)+4);c.rotate(.33);c.fillStyle='#244e56';c.fillText('SILENT RIVER',0,0);c.restore()
+ refreshAtlas()
 }
 
 </script><script>
@@ -2271,7 +2460,7 @@ function cityMaterials(gl){
  gl.activeTexture(gl.TEXTURE0)
  const target=gl.TEXTURE_2D_ARRAY
  gl.bindTexture(target,gl.createTexture())
- gl.texStorage3D(target,10,gl.RGBA8,N,N,18)
+ gl.texStorage3D(target,10,gl.RGBA8,N,N,23)
  function layer(i){
   gl.texSubImage3D(target,0,0,0,i,N,N,1,gl.RGBA,gl.UNSIGNED_BYTE,t)
   g.clearRect(0,0,N,N)
@@ -2370,17 +2559,17 @@ function cityMaterials(gl){
   g.beginPath();g.moveTo(x-9,N);g.lineTo(x+(rand()-.5)*212,y);g.lineTo(x+7,N);g.fill()
  }
  layer(8)
- for(let k=0;k<3;k++){
+ for(let k=0;k<5;k++){
   rect(0,0,N,N,'#165da2');rect(0,0,36,N,'#c3f953')
-  label(110,628,'ABC'[k],660,'#f1f0df');layer(9+k)
+  label(110,628,'ABCDE'[k],660,'#f1f0df');layer(k<3?9+k:18+k)
  }
  for(let i=12;i<15;i++)layer(i)
- for(let i=0;i<3;i++){
+ for(let i=0;i<5;i++){
   rect(0,0,N,N,'#b3bfb9');rect(9,24,750,720,'#164659')
   rect(31,83,145,388,'#e3e1cf')
   g.save();g.scale(1,2.7)
-  label(49,153,'ABC'[i],122,'#1d3340')
-  label(212,144,['DEPOT','SQUARE','PORT'][i],91,'#f6f1dc')
+  label(49,153,'ABCDE'[i],122,'#1d3340')
+  label(212,144,['DEPOT','SQUARE','PORT','WORKS','TERMINAL'][i],i===4?71:91,'#f6f1dc')
   label(34,246,'SECTOR   0'+(i+1),48,'#ffd27d')
   label(659,238,'↑',138,'#f6f1dc')
   g.restore()
@@ -2447,7 +2636,7 @@ function streets(mesh,city,sites){
  const {box,quad,tube,pose}=mesh
  let seed=27277
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- quad([-260,-240,0],[1260,-240,0],[1260,920,0],[-260,920,0],[0,0,1],0xffffff,12)
+ quad([-260,-240,0],[1760,-240,0],[1760,920,0],[-260,920,0],[0,0,1],0xffffff,12)
  const steel=0x434847
  function plant(x,y,size,m){
   for(let i=0;i<2;i++){
@@ -2457,11 +2646,11 @@ function streets(mesh,city,sites){
   }
   pose()
  }
- for(let z=0;z<3;z++){
+ for(let z=0;z<sites.length;z++){
   const [x,y]=sites[z]
   tube([x,y,0],[x,y,14.4],.17,steel,8,.096)
   box(x,y,.4,1.8,1.8,.8,0x555453)
-  quad([x,y,10.1],[x+5.9,y+.7,10.1],[x+5.9,y+.7,14],[x,y,14],[0,1,0],0xffffff,9+z)
+  quad([x,y,10.1],[x+5.9,y+.7,10.1],[x+5.9,y+.7,14],[x,y,14],[0,1,0],0xffffff,z<3?9+z:18+z)
   for(const sign of [-1,1]){
    const u=x+sign*20
    for(let j=60;j<690;j+=52){
@@ -2557,6 +2746,10 @@ function structures(mesh,city){
   if(m===6){
    for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.16),y+b*(l/2-.16),2.5,.4,.4,5.1,0x272d2c)
   }else{
+   if(o.ward){
+    box(x,y,h-.9,w+.22,l+.22,1.35,o.ward.color)
+    for(let i=0;i<=o.ward.col;i++)box(x+(i-o.ward.col/2)*1.6,y,h+.38,.85,l*.62,.12,0xffedc4)
+   }
    box(x,y,h,w+.6,l+.6,.63,0x424444)
    box(x,y,h+1.35,6,6,2.8,0x777773)
    if(o.id%3===0){
@@ -2629,7 +2822,7 @@ function districtDetail(mesh,sites){
  const iron=0x323838,ash=0x231f1c,rust=0x814731
  let seed=414
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- for(let z=0;z<3;z++){
+ for(let z=0;z<sites.length;z++){
   const [x]=sites[z]
   for(const a of [-1,1]){
    // Dented curbs, drainage gaps and roadside fragments
@@ -2689,9 +2882,9 @@ function driftingSmoke(mesh,sites,fx,fy,camera,city,time,events=[]){
   const [x,y,z,w,h]=col
   if(depth(col)<2||depth(col)>550)continue
   pose(x,y,z,angle)
-  quad([-w,0,0],[w,0,0],[w,0,h],[-w,0,h],[0,1,0],0xffffff,18)
+  quad([-w,0,0],[w,0,0],[w,0,h],[-w,0,h],[0,1,0],0xffffff,23)
   if(z<2&&h>20){
-   quad([-2.2,.1,0],[2.2,.1,0],[2.2,.1,3.7],[-2.2,.1,3.7],[0,1,0],0xffffff,19)
+   quad([-2.2,.1,0],[2.2,.1,0],[2.2,.1,3.7],[-2.2,.1,3.7],[0,1,0],0xffffff,24)
   }
  }
  pose()
@@ -2846,7 +3039,7 @@ function handling(mesh,load,kick,tilt,slot=0,age=1){
   tube([x+.056,t,z-.045],[x+.119,t,z-.037],.018,black,8,.016)
  }
 }
-function fighter(mesh,id,pos,z,enemy,gait,shot,angle,clock,gear){
+function fighter(mesh,id,pos,z,enemy,gait,shot,angle,clock,gear,distant=false){
  const {pose,box,tube}=mesh
  pose(...pos,z,angle-Math.PI/2)
  const cloth=enemy?0x876049:0x626b50,vest=enemy?0x503b31:0x38423e,band=enemy?0xf2451c:0x2a97ff,boot=0x252728
@@ -2859,6 +3052,22 @@ function fighter(mesh,id,pos,z,enemy,gait,shot,angle,clock,gear){
  const kick=shot<.25?Math.sin(shot*19)*Math.exp(-shot*12)*gun.kick:0
  const reload=gear.reloading&&shot>.4
  const lean=(.16+.2*run)*motion+.16*stance+.48*prone-.18*kick,carry=reload?.34*(1-prone):(.15+.24*run)*motion*(shot>.55?1:0)
+ if(distant){
+  // Low-poly silhouette for figures under 48 screen pixels tall.
+  for(const a of [-1,1]){
+   const foot=feet[a<0?0:1],socket=[a*.25+sway,pelvis,hip],knee=legKnee(socket,foot,a,prone)
+   tube(foot,knee,.2,cloth,4,.24);tube(knee,socket,.25,cloth,4,.28)
+   box(foot[0],foot[1]+.1,foot[2],.4,.65,.3,boot)
+   tube([a*.5,lean,shoulder],[a*.16,lean+.57,shoulder-.24],.2,cloth,4,.15)
+  }
+  tube([sway,pelvis,hip-.12],[0,lean+.06,shoulder+.15],.54,vest,5,.65)
+  box(0,lean+.15,head,.75,.73,.77,cloth)
+  box(0,lean,shoulder,1.22,.67,.15,band,14)
+  box(.15,lean+.56,shoulder-.15,.19,muzzle,.22,boot)
+  if(shot<.074)box(.15,lean+.6+muzzle*.5,shoulder-.15,.26,.56,.26,0xffbd53,14)
+  pose()
+  return
+ }
  const grip=(l,h=0)=>[.19,lean+l-.31*kick,shoulder+h+(l-.25)*(.17*kick-carry)]
  for(const a of [-1,1]){
   const swing=motion*a*Math.sin(phase)
@@ -2979,14 +3188,14 @@ void main(){
  int m=int(uv.z+.5);
  vec4 texel=vec4(1.);
  if(pass==4&&(m==12||m==20))discard;
- if(m==18||m==19){
+ if(m==23||m==24){
   float h=1.-uv.y;
-  vec2 q=vec2(uv.x*9.+p.z*.04,h*12.-seconds*(m==18?.86:7.))+vec2(12.,17.);
+  vec2 q=vec2(uv.x*9.+p.z*.04,h*12.-seconds*(m==23?.86:7.))+vec2(12.,17.);
   float clouds=fractal(q)+noise(q*5.)*.064;
   float cx=uv.x-.5-.22*h+.14*(clouds-.5);
   float thickness=1.-smoothstep(.0,.08+.42*h,abs(cx));
   float plume=smoothstep(.04,.5,thickness*(clouds+.19))*(1.-smoothstep(.38,1.,h));
-  if(m==19){
+  if(m==24){
    float flame=smoothstep(.12,.48,clouds*thickness*2.2-h);
    outColor=vec4(1.,.28+.58*flame*(1.-h),.08+.38*(1.-h),flame);
   }else{
@@ -2996,7 +3205,7 @@ void main(){
   }
   return;
  }
- if(pass!=0&&((m>0&&m<12)||(m>=15&&m<=17))){
+ if(pass!=0&&((m>0&&m<12)||(m>=15&&m<=19)||m==21||m==22)){
   vec2 coords=uv.xy;
   if(m<=6)coords.x=1.-coords.x;
   texel=texture(atlas,vec3(clamp(coords,.001,.999),float(m)));
@@ -3019,6 +3228,10 @@ void main(){
   if(m==12){
    vec2 q=p.xy;
    float x=min(min(abs(q.x-215.),abs(q.x-495.)),abs(q.x-773.));
+   x=min(x,min(abs(q.x-1080.),abs(q.x-1350.)));
+   float avenue=min(abs(q.y-130.),abs(q.y-570.));
+   bool crossStreet=avenue+7.<x;
+   x=min(x,avenue+7.);
    float grit=noise(q*45.);
    float rough=fractal(q*.68);
    float stain=fractal(q*.16);
@@ -3033,6 +3246,7 @@ void main(){
    float crack=abs(fractal(q*vec2(.31,.79))-.47);
    base*=1.-.45*(1.-smoothstep(.001,.009,crack))*smoothstep(.39,.64,rough);
    float paint=step(x,.19)*step(4.,mod(q.y,14.))+step(abs(x-14.9),.145);
+   if(crossStreet)paint=step(avenue,.17)*step(4.,mod(q.x,12.))+step(abs(avenue-7.9),.14);
    base=mix(base,x<1.?vec3(.98,.65,.25):vec3(.85,.81,.71),paint*smoothstep(.21,.56,grit*.45+rough*.55));
    float stripe=step(abs(q.y-418.),2.7)*step(x,14.)*step(.48,fract(q.x*.47));
    base=mix(base,vec3(.73,.73,.68),stripe*smoothstep(.2,.6,rough*.63+grit*.37));
@@ -3102,7 +3316,7 @@ void main(){
   float rim=pow(1.-abs(dot(view,N)),4.);
   rgb+=spec*(vec3(.28,.39,.5)*rim+vis*vec3(1.,.78,.53)*pow(max(0.,dot(reflect(view,N),light)),m==12?44.:24.));
   if(m==14)rgb=color*1.48;
-  if(m>=15&&m<=17)rgb+=albedo*(.46+.33*(1.-uv.y));
+  if(m>=15&&m<=19)rgb+=albedo*(.46+.33*(1.-uv.y));
   if(pass!=3){
    float glow=0.;
    for(int i=0;i<3;i++){
@@ -3319,7 +3533,7 @@ function makeFront(canvas){
  }
  const terrain=batch(),smoke=batch(),town=batch(),people=batch(),parts=batch()
  const guns=weapons.map((_,slot)=>{const gun=batch();carbine(mesh,slot);gun.upload();return gun})
- let cityRef,revision=-1,previous={},clock=0
+ let cityRef,revision=-1,previous=new Map(),clock=0
  return function renderFront(state){
   if(gl.isContextLost())throw Error('WebGL context lost')
   const {w,h,x,y,eye,fx,fy,L,pitch,s,contacts,air,now,dt,step,ads,recoil,flashing,run,speed,motion,elapsed,progress,kick,shotAge}=state
@@ -3327,27 +3541,34 @@ function makeFront(canvas){
   gl.useProgram(program)
   pipeline.resize(w,h,state.preset)
   if(cityRef!==city){
-   streets(mesh,city,sites);districtDetail(mesh,sites);terrain.upload();cityRef=city;revision=-1;previous={}
+   streets(mesh,city,sites);districtDetail(mesh,sites);terrain.upload();cityRef=city;revision=-1;previous=new Map()
   }
   if(revision!==city.revision){structures(mesh,city);town.upload();revision=city.revision}
   if(run)clock+=dt*speed
+  const traces=new Map()
+  for(const b of s.shots)if(!traces.has(b.shooter))traces.set(b.shooter,b)
+  for(const b of s.bursts||[])traces.set(b.shooter,b)
   function soldier(id,p,enemy,low,gear){
-   if(Math.hypot(p[0]-x,p[1]-y)>250)return
+   const dx=p[0]-x,dy=p[1]-y,dist2=dx*dx+dy*dy
+   if(dist2>62500)return
    const floor=city.floorAt(p)+(gear.lift||0)
-   const prev=previous[id]||{x:p[0],y:p[1],floor,a:enemy?Math.PI/2:-Math.PI/2}
+   const prev=previous.get(id)||{x:p[0],y:p[1],floor,a:enemy?Math.PI/2:-Math.PI/2}
    const d=Math.hypot(p[0]-prev.x,p[1]-prev.y)
-   const trace=s.bursts?.findLast(b=>b.shooter===id)||s.shots.find(b=>b.shooter===id)
+   const trace=traces.get(id)
    const target=trace?.to
    const angle=Number.isFinite(gear.yaw)?gear.yaw:target?Math.atan2(target[1]-p[1],target[0]-p[0]):d>.001?Math.atan2(p[1]-prev.y,p[0]-prev.x):prev.a
    const delta=angle-prev.a
    const t=run?dt*speed:0
    prev.a+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-t*(target?34:14)))
    const gait=gaitStep(prev,p,floor,prev.a,gear.pose??Number(!!low),t)
-   previous[id]=prev
+   previous.set(id,prev)
+   // Keep the gait phase current offscreen. Preserve nearby shadow casters.
+   const depth=(dx*fx+dy*fy)*Math.cos(pitch)+(floor+2-eye)*Math.sin(pitch)
+   if(dist2>900&&(depth< -4||Math.abs(dx*fy-dy*fx)>depth*w/(2*L)+8))return
    const loc=[prev.x,prev.y]
    const gun=weapons[gear.weapon]
    const age=trace?.age??(trace&&run&&shotAge<trace.rounds*gun.delay/1000?shotAge%(gun.delay/1000):9)
-   fighter(mesh,id,loc,prev.floor,enemy,gait,age,prev.a,clock,gear)
+   fighter(mesh,id,loc,prev.floor,enemy,gait,age,prev.a,clock,gear,depth>0&&L*4/depth<48)
   }
   for(const [id,p] of Object.entries(s.pos))if(id!==s.body&&s.health[id])soldier(id,p,false,s.tactics[id]?.low,s.loadouts[id])
   for(const e of contacts)soldier(e.id,e.pos,true,e.low,e)
@@ -3806,7 +4027,7 @@ const fps=(()=>{
   rect(2,7,5,249,'#504c44')
   return t
  }
- const bindings=['KeyU','KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','KeyZ','KeyG','KeyR','KeyQ','KeyT','KeyX','KeyH','KeyF','KeyM','KeyV','KeyB','KeyN','KeyK','KeyP','Space','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Numpad1','Numpad2','Numpad3','Numpad4']
+ const bindings=['KeyU','KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','KeyZ','KeyG','KeyR','KeyQ','KeyT','KeyX','KeyH','KeyF','KeyM','KeyV','KeyB','KeyN','KeyK','KeyP','Space','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Numpad5','Numpad6','Numpad1','Numpad2','Numpad3','Numpad4']
  let strideX=0,strideY=0
  let groundLevel=0,bufferedUntil=0,eyeLevel=3
  let doubleRun=false,lastForward=-1000,spent=false,dragOnly=false,runPose=0,keyboardRequested=false
@@ -3935,7 +4156,7 @@ const fps=(()=>{
   if(code==='KeyG'){
    const ids=squads()
    flightSquad=ids[(ids.indexOf(flightSquad)+1)%ids.length]
-  }else if(/^(Digit|Numpad)[1-4]$/.test(code))flightZone=code.endsWith('4')?null:+code.at(-1)-1
+  }else if(/^(Digit|Numpad)[1-6]$/.test(code))flightZone=[0,1,2,null,3,4][+code.at(-1)-1]
   else if(code==='KeyQ'||code==='KeyT'){
    const sticky=code==='KeyT'
    drag=null;strideX=strideY=climb=0
@@ -3948,7 +4169,7 @@ const fps=(()=>{
   const X=w/2,ink='#091a21eb',mint='#9affda',unit=s.orders[flightSquad]
   const size=Math.min(14,w/46)
   rect(0,h-92,w,92,ink)
-  textAt('G  '+label(flightSquad)+' → '+letters[unit.z]+'    1–3 flags / 4 aim    '+(flightZone==null?pointName(surface?.point):zones[flightZone])+'     '+(s.supply?s.supply.points+' SP':'Platoon'),X,h-68,mint,size+1,'center')
+  textAt('G  '+label(flightSquad)+' → '+letters[unit.z]+'    1–3 A–C / 5–6 D–E / 4 aim    '+(flightZone==null?pointName(surface?.point):zones[flightZone])+'     '+(s.supply?s.supply.points+' SP':'Platoon'),X,h-68,mint,size+1,'center')
   const cost=s.artyReady>s.time?(s.artyReady-s.time)+'s':'4 SP'
   textAt('Q mark  ·  Hold Q orders  ·  T menu'+(s.supply?'  ·  X artillery '+cost:''),X,h-43,'#fff',size,'center')
   textAt('WASD fly · Space ↑ · C ↓ · Wheel zoom · F soldier · M map · U cycle',X,h-17,'#c7d7de',size-1,'center')
@@ -4522,7 +4743,7 @@ const fps=(()=>{
    }
   }
   const sprites=[]
-  for(let i=0;i<3;i++){
+  for(let i=0;i<sites.length;i++){
    const [a,b]=sites[i]
    sprites.push([...project(a,b),'flag'+i])
    for(let j=0;j<20;j++){
@@ -4867,7 +5088,7 @@ const fps=(()=>{
 </script><script>
 let tool='',ghost=null,probe=null
 const toolsMap={via:'Route',anchor:'Hold',focus:'Priority',rally:'Rally',sight:'Sight',smoke:'Smoke',scan:'Recon'}
-const hints={arty:'Artillery · Click to deploy · 4 SP · Friendly damage',medic:'Medic · Click to deploy · 3 SP',jam:'Jammer · Click to deploy · 3 SP',move:'Click a new drone destination',rally:'Mark a fallback within 110 m · bots withdraw at 35 HP and return at 75 HP',sight:'Click ground · 155 m view · green: clear shot · red: crouch for cover',via:'Mark up to 4 waypoints in order',anchor:'Position within 60 m of the flag',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon UAV · 18 s · map contacts and target priority'}
+const hints={arty:'Artillery · Click to deploy · 4 SP · Friendly damage',medic:'Medic · Click to deploy · 3 SP',jam:'Jammer · Click to deploy · 3 SP',move:'Click a new drone destination',rally:'Mark a fallback within 110 m · bots withdraw at 35 HP and return at 75 HP',sight:'Click ground · 155 m view · green: clear shot · red: crouch for cover',via:'Mark up to 4 waypoints in order',anchor:'Choose open ground · district assigned automatically',focus:'Choose the center of the fire zone',smoke:'Smoke for 14 s · blocks vision for both sides',scan:'Recon UAV · 18 s · map contacts and target priority'}
 function clearTool(){tool='';ghost=null;probe=null}
 function editOrder(patch){
  const o=s.orders[selected]
@@ -4898,7 +5119,7 @@ function paintTools(){
 }
 function mapCoords(e){
  const b=el('map').getBoundingClientRect()
- return [Math.round((e.clientX-b.left)*1000/b.width),Math.round((e.clientY-b.top)*700/b.height)]
+ return [Math.round((e.clientX-b.left)*1500/b.width),Math.round((e.clientY-b.top)*700/b.height)]
 }
 function deploySupport(kind,p){
  const result=sim.send(token,{type:'support',kind,point:p})
@@ -4907,6 +5128,60 @@ function deploySupport(kind,p){
  render()
 }
 let zoom=1,panX=0,panY=0
+function toggleAtlas(){
+ const panel=el('atlas')
+ panel.hidden=!panel.hidden
+ el('atlasToggle').setAttribute('aria-expanded',String(!panel.hidden))
+ if(!panel.hidden)refreshAtlas()
+}
+function atlasView(){
+ if(el('atlas').hidden)return
+ const field=el('field')
+ Object.assign(el('viewRect').style,{
+  width:100/zoom+'%',height:100/zoom+'%',
+  left:50-(50+100*panX/field.clientWidth)/zoom+'%',
+  top:50-(50+100*panY/field.clientHeight)/zoom+'%'
+ })
+}
+function centerAtlas(x,y,z=Math.max(2,zoom)){
+ const field=el('field')
+ panX=(.5-x/1500)*field.clientWidth*zoom
+ panY=(.5-y/700)*field.clientHeight*zoom
+ scaleMap(z)
+}
+function refreshAtlas(){
+ if(el('atlas').hidden)return
+ const ctx=el('atlasImage').getContext('2d')
+ ctx.drawImage(el('map').querySelector('canvas'),0,0,460,322)
+ ctx.font='bold 20px Consolas, monospace';ctx.textAlign='center'
+ const places=el('places')
+ places.replaceChildren()
+ function group(title,items,flags=false){
+  const heading=document.createElement('small'),list=document.createElement('div')
+  heading.textContent=title
+  list.className='places'+(flags?' flags':'')
+  for(const {x,y,name,color} of items){
+   const b=document.createElement('button')
+   if(color){
+    const swatch=document.createElement('i')
+    swatch.style.background='#'+color.toString(16)
+    b.append(swatch)
+   }
+   b.append(name)
+   b.onclick=()=>{centerAtlas(x,y,2.5);toggleAtlas()}
+   list.append(b)
+  }
+  places.append(heading,list)
+ }
+ group('Objectives',sites.map(([x,y],i)=>{
+  ctx.fillStyle='#13292f';ctx.fillRect(x*460/1500-13,y*.46-13,26,26)
+  ctx.fillStyle='#fff';ctx.fillText(letters[i],x*460/1500,y*.46+7)
+  return {x,y,name:letters[i]+' '+zones[i]}
+ }),true)
+ for(const row of [0,1])group(row?'South avenue':'North avenue',city.wards.filter(q=>q.row===row))
+ if(city.flood)group('Crossings',city.crossings.map((x,i)=>({x,y:city.riverAt(x),name:(i<3?'BR '+(i+1):'C'+(i-2))+' · '+(!city.built(i)?'Site':city.intact(i)?'Open':'Down')})))
+ atlasView()
+}
 function scaleMap(value,cx=0,cy=0){
  const map=el('map'),field=el('field')
  const z=Math.min(3,Math.max(1,value))
@@ -4915,12 +5190,21 @@ function scaleMap(value,cx=0,cy=0){
  zoom=z
  map.style.transform='translate(-50%,-50%) translate('+panX+'px,'+panY+'px) scale('+z+')'
  map.style.setProperty('--inverse',1/z)
- el('ruler').style.width=(field.clientWidth*z/10)+'px'
+ el('ruler').style.width=(field.clientWidth*z/15)+'px'
  el('scale').textContent=Math.round(z*100)+'%'
  map.classList.toggle('zoomed',z>1)
+ atlasView()
 }
 function installOrders(){
  const map=el('map')
+ const overview=el('overview')
+ function navigate(e){
+  const b=overview.getBoundingClientRect()
+  centerAtlas(1500*(e.clientX-b.left)/b.width,700*(e.clientY-b.top)/b.height)
+ }
+ overview.onpointerdown=e=>{overview.setPointerCapture(e.pointerId);navigate(e)}
+ overview.onpointermove=e=>{if(overview.hasPointerCapture(e.pointerId))navigate(e)}
+ document.addEventListener('keydown',e=>{if(e.code==='Escape'&&!el('atlas').hidden&&!fps.active)toggleAtlas()})
  let drag=null,moved=false
  map.addEventListener('wheel',e=>{
   e.preventDefault()
@@ -4941,7 +5225,7 @@ function installOrders(){
    if(moved){panX=drag[2]+dx;panY=drag[3]+dy;scaleMap(zoom);return}
   }
   const [x,y]=mapCoords(e)
-  el('coordinates').textContent=String.fromCharCode(65+Math.min(9,Math.max(0,Math.floor(x/100))))+'0'+Math.min(7,Math.max(1,1+Math.floor(y/100)))+' · '+x+', '+y
+  el('coordinates').textContent=String.fromCharCode(65+Math.min(14,Math.max(0,Math.floor(x/100))))+'0'+Math.min(7,Math.max(1,1+Math.floor(y/100)))+' · '+x+', '+y
   if(!tool)return
   ghost=[x,y]
   const g=el('preview')
@@ -4970,9 +5254,10 @@ function installOrders(){
    if(city.dist(p,sites[z])>110){tell('Choose a point inside the rally circle');return}
    editOrder({rally:p});clearTool()
   }else if(tool==='anchor'){
-   const z=draft?.z??s.orders[selected].z
-   if(city.dist(p,sites[z])>60){tell('Choose a point inside the green circle');return}
-   editOrder({mode:1,anchor:p});clearTool()
+   const z=city.district(p)
+   editOrder({mode:1,anchor:p,z})
+   if(draft.rally&&city.dist(draft.rally,sites[z])>110)draft.rally=null
+   clearTool()
   }else{editOrder({focus:p});clearTool()}
   render()
  },true)
@@ -5054,7 +5339,7 @@ function plotOrders(){
  }
  if(o.focus)ring(o.focus,36,'#b53814','#ff733c33',o.drill===1?'TRIGGER':'◎')
  if(o.drill===1&&!o.focus&&o.fire!==2)for(const id of people)if(s.health[id])ring(s.pos[id],45,'#784820','#ffb5240c')
- if(tool==='anchor')ring(sites[z],60,'#23582b','#97ec5833')
+
  if(draft||via.length){
   let a=start,pts=[start]
   for(const p of [...via,o.post||o.anchor||sites[z]]){
@@ -5133,7 +5418,7 @@ function arrivalForecast(){
   next[q.z]++
  }
  const secure=next.map((n,z)=>n>s.enemy[z]&&n>(s.until>s.time&&s.boost===z?2:0)&&s.hp[z]>(s.pvp?50:0))
- const delta=1+secure.filter(Boolean).length+Number(secure[0]&&secure[1])+Number(secure[1]&&secure[2])-s.supply.income
+ const delta=1+secure.filter(Boolean).length+secure.slice(1).filter((v,i)=>v&&secure[i]).length-s.supply.income
  return {next,secure,orders,delta,excluded}
 }
 function projection(){
@@ -5225,7 +5510,7 @@ function strategyPanel(){
  ${sites.map((_,z)=>{
   const diff=s.power[z]-s.enemy[z],left=s.aid[z]-s.time,held=s.secure[z],lost=!s.pvp&&!s.hp[z]
   const state=lost?'Lost':held?'Secure':diff<0?'Outnumbered':diff===0&&s.enemy[z]?'Contested':s.power[z]?'Securing':'Ungarrisoned'
-  const eta=s.pvp&&s.hp[z]>50&&diff<0?Math.ceil((s.hp[z]-50)/Math.min(12,-5*diff)):!s.pvp&&!lost&&diff<0?Math.ceil(s.hp[z]/(-diff*.93)):0
+  const eta=s.pvp&&s.hp[z]>50&&diff<0?Math.ceil((s.hp[z]-50)/Math.min(12,-5*diff)):!s.pvp&&!lost&&diff<0?Math.ceil(s.hp[z]/(-diff*.64)):0
   return `<section><div class="row"><b>${letters[z]} · ${zones[z]}</b><small class="push ${held?'lime':'orange'}">${state}</small></div>
   <p>${s.power[z]} allies vs ${s.enemy[z]} enemies${eta?' · ~'+eta+'s to '+(s.pvp?'neutral':'loss')+' at this rate':''}</p>
   ${left>0?'<p class="lime">Aid '+(held?'active':'offline')+' · '+left+'s</p>':buy('aid','Aid station',!held,z)}
@@ -5279,16 +5564,18 @@ function reviewTransfer(id,z){
 function frontPanel(){
  const held=s.hp.filter(v=>v>50).length,other=s.hp.filter(v=>v<50).length
  const final=s.pvp?s.score.map((n,i)=>n+(140-s.time)*(i?other:held)):[]
- const summary=s.pvp?'Projected score '+final.join(' – ')+' if flags stay unchanged':s.hp.filter(Boolean).length+' districts standing · Keep at least two'
+ const summary=s.pvp?'Projected score '+final.join(' – ')+' if flags stay unchanged':s.hp.filter(Boolean).length+' districts standing · Keep at least three'
  const rows=sites.map((_,z)=>{
   const diff=s.power[z]-s.enemy[z],hp=s.hp[z],lost=!s.pvp&&!hp
-  const deadline=diff<0&&!lost?(s.pvp?Math.max(0,Math.ceil((hp-50)/Math.min(12,-5*diff))):Math.ceil(hp/(-diff*.93))):0
+  const deadline=diff<0&&!lost?(s.pvp?Math.max(0,Math.ceil((hp-50)/Math.min(12,-5*diff))):Math.ceil(hp/(-diff*.64))):0
   const warn=s.warning===z?10-s.time%10:0
   const state=lost?'Lost':warn?'Wave in '+warn+'s':deadline?'~'+deadline+'s to '+(s.pvp?'neutral':'loss'):s.secure[z]?'Secure':diff<0?'Outnumbered':diff>0?'Securing':'Tied'
   const unit=!lost&&(!s.secure[z]||warn)?reinforcement(z):null
+  const assigned=Object.keys(s.orders).filter(id=>id.length===2&&s.orders[id].z===z).map(id=>label(id))
   const late=unit&&(deadline||warn)&&unit.eta>=(deadline||warn)
   return {priority:deadline||warn||(!s.secure[z]&&!lost?150:200),html:`<section><div class="row"><b>${letters[z]} · ${zones[z]}</b><small class="push ${s.secure[z]&&!warn?'lime':'orange'}">${state}</small></div>
   <p>${s.power[z]} allies vs ${s.enemy[z]} enemies · ${Math.ceil(hp)}% ${s.pvp?'control':'integrity'}</p>
+  <p>Assigned · ${assigned.join(' / ')||'No squads'}</p>
   ${unit?`<p>${label(unit.id)} from ${letters[unit.from]} · ${unit.left} left vs ${s.enemy[unit.from]} there</p>
   <button class="wide" ${draft?'disabled':''} onclick="reviewTransfer('${unit.id}',${z})">Review transfer · ~${unit.eta}s${late?' · Late':''}</button>`:!lost&&!s.secure[z]?'<p>No spare squad available</p>':''}
   ${!lost&&(late||!unit)&&(warn||diff<0)&&s.charges&&s.until<=s.time?`<button class="wide primary" onclick="act({type:'reserve',z:${z}})">Reserve +2 · 24s</button>`:''}</section>`}
@@ -5383,7 +5670,7 @@ function joinRoom(key,name){
    const mix=(a,b)=>a&&world.dist(a,b)<10?[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]:b
    const pos={...latest.pos}
    if(previous)for(const r in pos)pos[r]=mix(previous.pos[r],pos[r])
-   const targets=previous?latest.targets.map(e=>({...e,pos:mix(previous.targets.find(q=>q.id===e.id)?.pos,e.pos)})):latest.targets
+   const targets=previous?latest.targets.map(e=>({...e,pos:mix(previous.byId.get(e.id),e.pos)})):latest.targets
    const scans=latest.scans.map(d=>{
     const a=previous?.scans.find(q=>q.id===d.id)
     if(!a?.alt||!d.alt)return d
@@ -5415,6 +5702,7 @@ function joinRoom(key,name){
     link.host!==data.host||link.started!==data.started||String(link.counts)!==String(data.counts)||roster!==data.roster.join()||latest.stock.scan!==state.stock.scan||latest.stock.smoke!==state.stock.smoke||
     latest.pending.length!==state.pending.length||latest.plans?.length!==state.plans?.length||latest.watch!==state.watch||latest.supply?.points!==state.supply?.points||latest.charges!==state.charges||data.replies.length
   previous=fresh?null:link.view()
+  if(previous)previous.byId=new Map(previous.targets.map(e=>[e.id,e.pos]))
   const now=performance.now()
   period=Math.max(15,Math.min(160,now-at));at=now
   link.invite=data.invite;link.internet=data.internet
@@ -5427,7 +5715,7 @@ function joinRoom(key,name){
   }
   if(fps.active&&run)fps.networkShots(state.bursts)
   if(redraw){
-   el('coop').textContent=state.pvp?teamName(state.side)+' · '+state.score.join(' / '):'Co-op '+data.roster.length+'/12'
+   el('coop').textContent=state.pvp?teamName(state.side)+' · '+state.score.join(' / '):'Co-op '+data.roster.length+'/32'
    el('speed').hidden=true;el('go').disabled=!data.host&&!state.end
    el('restart').disabled=!data.host
    render(!state.end||!previous?.end)
@@ -5448,12 +5736,12 @@ function joinRoom(key,name){
  }
  const endpoint='/sync'
  const joinId=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
- let seq=0,packet=null,retries=0
+ let seq=0,packet=null,retries=0,ack=null,baseline=null,priorLobby=null
  async function poll(){
   if(done)return
   const startTime=performance.now()
   try{
-   packet??=JSON.stringify({key,id,name,retry:link.retry,seq:++seq,joinId,yaw:link.yaw,join:!id,round,commands:queue.splice(0)})
+   packet??=JSON.stringify({key,id,name,retry:link.retry,compact:1,ack,seq:++seq,joinId,yaw:link.yaw,join:!id,round,commands:queue.splice(0)})
    link.retry=false
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
     body:packet,signal:AbortSignal.timeout(4000)})
@@ -5464,8 +5752,17 @@ function joinRoom(key,name){
    packet=null
    if(retries)tell('Connected')
    retries=0
+   if(data.base!=null){
+    if(data.base!==ack||!baseline){ack=null;setTimeout(poll,0);return}
+    data.state={...baseline,...data.state}
+    for(const k of data.removed)data.state[k]=undefined
+    data.lobby??=priorLobby
+   }
+   baseline={...data.state};priorLobby=data.lobby;ack=seq
    update(data)
-   setTimeout(poll,Math.max(0,(run?33:150)-(performance.now()-startTime)))
+   const count=data.counts[0]+data.counts[1]
+   const interval=run?Math.max(33,Math.min(70,count*1.1)):data.started?150:300
+   setTimeout(poll,Math.max(0,interval-(performance.now()-startTime)))
   }catch(err){
    if(done)return
    if(packet&&retries++<3){
@@ -5491,7 +5788,7 @@ function joinRoom(key,name){
 const teamName=side=>side?'North':'South'
 function sidePicker(){
  const n=online.counts
- return '<p>South '+n[0]+'/12 · North '+n[1]+'/12 · Bots fill open slots</p>'+
+ return '<p>South '+n[0]+'/32 · North '+n[1]+'/32 · Bots fill open slots</p>'+
   (online.started?'<p>Teams locked until restart</p>':'<button class="primary wide" onclick="switchSide()">Join '+teamName(1-s.side)+'</button>')
 }
 function switchSide(){
@@ -5557,8 +5854,8 @@ function menu(join=false){
  '<form id="roomForm">'+(join?nameField()+'<label class="meta">Invite link<input id="address" type="url" required placeholder="https://…/#coop=…"></label>':
  '<div class="pair">'+nameField()+'<label>Room name<input id="titleInput" maxlength="32" placeholder="Silent Line"></label></div>'+
  `<span class="meta">Game mode</span><div class="pair">
- <button type="button" class="mode" data-mode="pvp" onclick="setMode('pvp')"><small>12 vs 12</small>Conquest · PvP<span>Capture three districts. Hold them to score.</span></button>
- <button type="button" class="mode" data-mode="coop" onclick="setMode('coop')"><small>1 – 12</small>Defense · Co-op<span>Defend the city together against three waves.</span></button></div>
+ <button type="button" class="mode" data-mode="pvp" onclick="setMode('pvp')"><small>32 vs 32</small>Conquest · PvP<span>Capture five districts. Hold them to score.</span></button>
+ <button type="button" class="mode" data-mode="coop" onclick="setMode('coop')"><small>1 – 32</small>Defense · Co-op<span>Defend the city together against three waves.</span></button></div>
  <label class="meta">Access<select id="access"><option value="internet">Internet · Private link</option><option value="local">This PC · Test in multiple tabs</option></select></label>
  <p class="sub">${home?'Internet rooms use Cloudflare. Anyone with the link can join.':'Run Start-Game.cmd on the host PC to enable room creation.'}</p>`)+
  '<footer class="actions"><button type="button" onclick="menu('+!join+')">'+(join?'Create a room':'Join with link')+'</button><button class="primary" id="roomSubmit">'+(join?'Join room':'Create room')+' &nbsp; →</button></footer></form>')
@@ -5606,9 +5903,9 @@ function showLobby(){
  function team(side){
   const list=members.filter(p=>p.side===side)
   const name=s.pvp?teamName(side):'Defenders'
-  return `<div class="team" style="--accent:var(--${side?'gold':'cyan'})"><h3>${name} <small>${list.length}/12</small>${open&&mine.side!==side?'<button onclick="switchSide()">Join '+name+'</button>':mine.side===side?'<small class="push">Your team</small>':''}</h3>
+  return `<div class="team" style="--accent:var(--${side?'gold':'cyan'})"><h3>${name} <small>${list.length}/32</small>${open&&mine.side!==side?'<button onclick="switchSide()">Join '+name+'</button>':mine.side===side?'<small class="push">Your team</small>':''}</h3>
    ${list.map(p=>`<div class="member"><span class="tag">${String(p.number).padStart(2,'0')}</span><strong>${p.name}</strong>${p.number===me?'<small>You</small>':''}<small class="push ${p.ready||p.host?'lime':''}">${p.host?'Host':!open?'In game':p.ready?'Ready':'Waiting'}</small>${online.host&&open&&s.pvp&&!p.host?'<button onclick="moveMember('+p.number+','+(1-side)+')">To '+teamName(1-side)+'</button>':''}</div>`).join('')}
-   <div class="bots">+ ${12-list.length} AI soldiers</div></div>`
+   <div class="bots">+ ${32-list.length} AI soldiers</div></div>`
  }
  const invite=online.invite||(!online.internet?location.href:'')
  desk(title,(s.pvp?'Conquest · PvP':'Defense · Co-op')+'   /   '+members.length+' connected   /   '+(open?'Waiting for start':'Match in progress'),
@@ -5646,13 +5943,15 @@ function liveGame(seed){
  const model=game(seed)
  return {...model,
   send:(token,c)=>model.send(token,{...c,fraction:c.type==='step'?0:tickFraction()}),
-  view:token=>{model.sample(tickFraction());return model.view(token)}
+  view:token=>{model.sample(tickFraction());return model.view(token,true)}
  }
 }
-let mapFrame=0
-function animateMap(){
+let mapFrame=0,lastPaint=-Infinity
+function animateMap(now){
  mapFrame=0
  if(!run||fps.active)return
+ if(now-lastPaint<32){mapFrame=requestAnimationFrame(animateMap);return}
+ lastPaint=now
  s=sim.view(token)
  draw(true)
  mapFrame=requestAnimationFrame(animateMap)
@@ -5690,8 +5989,8 @@ el('go').onclick=play
 el('speed').onclick=()=>{
  if(timer){partial=tickFraction();clearTimeout(timer);timer=null}
  speed=speed===4?1:speed*2;render()}
-const strategyHelp='<p><b>Drone FPV</b> · Launch a drone in Support. U pilots or cycles drones. Fly with WASD, Space up and C down. Mouse or arrows look around. F returns to soldier, M to map. Tap Q to mark a highlighted contact. G cycles squads. Aim at a point and hold Q or press T for orders. X locks the point for artillery. X again confirms, Esc cancels. 1–3 select flags, 4 restores free aim. The previous drone task resumes on release.</p><p><b>Joint orders</b> · Choose a unit and a district. Stage saves an order locally. Select other units, set delays and use Launch together. Use Rally to place a fallback point within 110 m. Bots withdraw at 35 HP and return at 75 HP.</p><p><b>Supply</b> · Secure neighboring districts to increase deliveries every 15s. Buy support or deploy a temporary aid station. Auto reserve sends one reserve when your watched district is outnumbered.</p>'
-el('help').onclick=()=>s.pvp?modal('PvP · Conquest',strategyHelp+`<p>North and South compete for three districts. Blue always represents your side. Keep more troops within 65 m of a flag to move its control bar. Above 50% your team earns one point per second. Below 50% the opposing team scores. At 50% neither scores. Highest score after 140 seconds wins.</p><p>Select a platoon or squad, choose the district and confirm. Use Route, Priority or Hold for detailed orders. F deploys your soldier. Hold Q for squad commands, M returns to the map. Recon and reserves are shared within your team.</p><p>The first player controls the clock. Switch teams before the round starts.</p>`):modal('City defense',strategyHelp+`<p>Hold at least two districts for 2 minutes and 20 seconds. Hold all three for a complete victory. On the map, press Space to start or pause. In FPS, press P. Opening the radio log pauses play.</p>
+const strategyHelp='<p><b>Drone FPV</b> · Launch a drone in Support. U pilots or cycles drones. Fly with WASD, Space up and C down. Mouse or arrows look around. F returns to soldier, M to map. Tap Q to mark a highlighted contact. G cycles squads. Aim at a point and hold Q or press T for orders. X locks the point for artillery. X again confirms, Esc cancels. 1–3 select A–C, 5–6 select D–E, 4 restores free aim. The previous drone task resumes on release.</p><p><b>Joint orders</b> · Choose a unit and a district. Stage saves an order locally. Select other units, set delays and use Launch together. Use Rally to place a fallback point within 110 m. Bots withdraw at 35 HP and return at 75 HP.</p><p><b>Supply</b> · Secure neighboring districts to increase deliveries every 15s. Buy support or deploy a temporary aid station. Auto reserve sends one reserve when your watched district is outnumbered.</p>'
+el('help').onclick=()=>s.pvp?modal('PvP · Conquest',strategyHelp+`<p>North and South compete for five districts. Blue always represents your side. Keep more troops within 65 m of a flag to move its control bar. Above 50% your team earns one point per second. Below 50% the opposing team scores. At 50% neither scores. Highest score after 140 seconds wins.</p><p>Select a platoon or squad, choose the district and confirm. Use Route, Priority or Hold for detailed orders. F deploys your soldier. Hold Q for squad commands, M returns to the map. Recon and reserves are shared within your team.</p><p>The first player controls the clock. Switch teams before the round starts.</p>`):modal('City defense',strategyHelp+`<p>Hold at least three districts for 2 minutes and 20 seconds. Hold all five for a complete victory. On the map, press Space to start or pause. In FPS, press P. Opening the radio log pauses play.</p>
 <p><b>Adaptive AI</b> · With Standard and Auto selected, bots on both teams share sightings for four seconds. They can wait in cover, pin a threat or take a less exposed flank. Inspect a soldier in FPS to see the current action. Choose a specific drill or maneuver to override automatic decisions.</p>
 <p><b>Drills</b> · Ambush waits for a visible enemy within 45 m or in the Priority circle. The group then engages for 10 seconds. Suppress slows the target for 3 seconds and reduces accuracy. Orange rings mark suppressed contacts. Bounding pairs squadmates for alternating covering bursts. Hold fire overrides all drills.</p>
 <p><b>Sight</b> · Click open ground to preview standing sightlines up to 155 m. Green lines reach known contacts. Red lines show where crouching behind rubble would protect you. Smoke and walls limit the preview.</p>
@@ -5707,9 +6006,9 @@ el('help').onclick=()=>s.pvp?modal('PvP · Conquest',strategyHelp+`<p>North and 
 <p><b>Bot weapons</b> · Both sides switch weapons as the distance changes. Shotguns favor nearby cover, SMGs favor short lanes, carbines cover medium distances and marksmen seek longer sightlines. The order panel shows each soldier’s current weapon. Aim near a visible soldier in FPS to identify their weapon.</p>
 <p><b>Cover</b> · Striped barriers break after 6 hits and buildings after 24. C toggles crouching behind rubble. Stand to fire over it. Rubble slows movement. Rings show cover and orange rings indicate relocation after destruction.</p>
 <p><b>Planning</b> · Scroll to zoom, drag to pan and click the percentage to reset. Select a platoon or squad, plot up to four waypoints, choose a district and confirm. Blue lines show orders, yellow lines show drafts. Troops in transit cannot defend a district.</p>
-<p>Hold keeps troops near a point within 60 m of a flag. Flanking sends them west or east. Delays start on approval. Priority favors visible targets within 36 m of a marker. Close limits fire to 45 m. Hold fire disables automatic shots.</p>
+<p>Hold accepts open ground anywhere and assigns the nearest district. Use Atlas to jump to a neighborhood, flag or crossing. Flanking sends them west or east. Delays start on approval. Priority favors visible targets within 36 m of a marker. Close limits fire to 45 m. Hold fire disables automatic shots.</p>
 <p><b>Support</b> · Select a tool and click the map. Esc ends placement. Smoke blocks sight for 14 seconds on both sides. Bullets pass through. Press X in first person to deploy smoke. Recon reveals enemies on the map for 18 seconds. You have three smoke screens and two scans per operation.</p>
-<p><b>Command</b> · Blue shows defenders and orange shows attack strength. Superior numbers restore district health. Lost districts stay lost. Squads offer help 10 seconds before an attack. Approve requests or deploy reserves for two extra defenders for 24 seconds.</p>
+<p><b>Command</b> · Blue shows defenders and orange shows attack strength. Superior numbers restore district health. Lost districts stay lost. Unassigned squads redistribute automatically. Manual assignments stay in place. Approve requests or deploy reserves for two extra defenders for 24 seconds.</p>
 <p>Maneuver speeds movement and Defense speeds recovery. Doctrine also affects assignments. Squad leaders approve position 6. Plan changes cancel outdated requests.</p>`)
 el('restart').onclick=()=>modal('Restart?','<p>The current operation will be reset.</p><button onclick="document.querySelector(\'dialog\').close()">Cancel</button>','Restart',()=>{if(online){if(online.host)online.send(0,{type:'reset'})}else{seed++;start()}})
 function entries(n){return s.log.slice(-n).reverse().map(e=>'<div><small>'+clock(e.t)+'</small> '+e.msg+'</div>').join('')}
@@ -5722,14 +6021,14 @@ document.addEventListener('keydown',e=>{if(!fps.active&&!e.defaultPrevented&&!e.
 function choose(id){supplyOpen=false;clearTool();selected=id;draft=null;if(fps.active)fps.enter();render()}
 function aim(z){supplyOpen=false;clearTool();editOrder(z===(draft?.z??s.orders[selected].z)?{z}:{z,anchor:null,rally:null});render()}
 function slot(n){clearTool();draft={type:'order',id:selected,z:s.orders[selected].z,slot:n,base:s.v};render()}
-function point(x,y){return 'left:'+x/10+'%;top:'+y/7+'%'}
+function point(x,y){return 'left:'+x/15+'%;top:'+y/7+'%'}
 function draw(animated=false){
  if(!animated)paintTools()
  if(lastMap!==city.revision){terrain($('canvas'));lastMap=city.revision}
  const narrow=el('field').clientWidth<800;let g='',m=''
  const path=(x,y,u,v,color,w,style='')=>g+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'" stroke-width="'+w+'" '+style+'/>'
  const circle=(x,y,r,color,border,w=2)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+border+'" stroke-width="'+w+'"/>'
- if(!animated&&(supplyOpen||s.supply&&(draft||staged.length)))for(let i=0;i<2;i++){
+ if(!animated&&(supplyOpen||s.supply&&(draft||staged.length)))for(let i=0;i<sites.length-1;i++){
   const linked=s.secure[i]&&s.secure[i+1]
   path(...sites[i],...sites[i+1],'#17252c',8)
   path(...sites[i],...sites[i+1],linked?'#bafa7b':'#9ba6a7',4,'stroke-dasharray="10 5"')
@@ -5747,7 +6046,7 @@ function draw(animated=false){
    path(a,b-36,a,b,'#c6431d',8);g+='<path fill="#c6431d" d="M'+a+' '+(b+10)+'l-14 -20h28Z"/>'
   }
   const offset=s.wave||draft?.anchor||draft?.focus||draft?.via?.length||s.smoke.length||s.scans.length||tool
-  m+='<button class="zone '+(draft?.z===i?'active':'')+'" style="'+point(offset&&!narrow?x+[115,0,-115][i]:x,offset?y-(narrow?128:[38,145,38][i]):y)+'" onclick="aim('+i+')"><strong>'+letters[i]+'</strong>'+zones[i]+'<span>'+(s.pvp?(s.hp[i]===50?'Neutral':teamName(s.hp[i]>50?s.side:1-s.side))+' · '+s.power[i]+' vs '+s.enemy[i]:s.hp[i]?(s.power[i]==null?'No signal':'■ '+s.power[i]+' <b class="orange">◆ '+s.enemy[i]+'</b>')+'　'+Math.ceil(s.hp[i])+'%':'LOST')+'</span><em style="width:'+s.hp[i]+'%"></em></button>'
+  m+='<button class="zone '+(draft?.z===i?'active':'')+'" style="'+point(offset&&!narrow?x+[105,0,-105,0,-55][i]:x,offset?y-(narrow?[84,104,104,84,104][i]:[58,145,58,98,105][i]):y)+'" onclick="aim('+i+')"><strong>'+letters[i]+'</strong>'+zones[i]+'<span>'+(s.pvp?(s.hp[i]===50?'Neutral':teamName(s.hp[i]>50?s.side:1-s.side))+' · '+s.power[i]+' vs '+s.enemy[i]:s.hp[i]?(s.power[i]==null?'No signal':'■ '+s.power[i]+' <b class="orange">◆ '+s.enemy[i]+'</b>')+'　'+Math.ceil(s.hp[i])+'%':'LOST')+'</span><em style="width:'+s.hp[i]+'%"></em></button>'
  })
  if(!animated)for(const o of city.changed){
   if(!o.hp){
@@ -5812,8 +6111,10 @@ function draw(animated=false){
  }
  const markers=animated?el('marks').querySelectorAll('.unit'):null
  const group=kids(s.player).length?kids(s.player):[s.player]
+ const placed=[],stacks=new Map(),membersByGroup=new Map(group.map(id=>[id,[]]))
+ for(const id in s.pos)membersByGroup.get(id.slice(0,group[0].length))?.push(id)
  group.forEach((id,j)=>{
-  let members=Object.keys(s.pos).filter(r=>r.startsWith(id)),x=0,y=0
+  let members=membersByGroup.get(id),x=0,y=0
   members.forEach(r=>{
    let [u,v]=s.pos[r],dest=sites[s.orders[r].z]
    x+=u/members.length;y+=v/members.length
@@ -5847,7 +6148,18 @@ function draw(animated=false){
   y-=47
   if(near){
    const mix=weight*weight*(3-2*weight)
-   x+=(near[0]-x)*mix;y+=(near[1]+77+j*41-y)*mix
+   const row=stacks.get(near)||0
+   stacks.set(near,row+1)
+   x+=(near[0]-x)*mix;y+=(near[1]+76+row*44-y)*mix
+  }
+  if(group.length>4){
+   x=Math.max(68,Math.min(1432,x))
+   y=Math.max(55,Math.min(598,y))
+   for(let k=0;k<j;k++){
+    const prev=placed[k]
+    if(Math.abs(x-prev.x)<145&&Math.abs(y-prev.y)<42)y=prev.y>535?prev.y-45:prev.y+45
+   }
+   placed.push({x,y})
   }
   if(animated){markers[j].style.cssText=point(x,y);return}
   m+='<button class="unit '+(selected.startsWith(id)?'active':'')+'" style="'+point(x,y)+'" onclick="choose(\''+id+'\')">⊠ '+(id.length===1?names[id]:label(id))+'</button>'
@@ -5885,19 +6197,19 @@ function panel(){
  for(let q of s.pending)h+=`<section class="warn"><small class="orange">Approval · ${10+q.t-s.time} s</small><h3>${label(q.id)} → ${zones[q.z]}</h3>${q.recall?'<p>'+label(q.recall)+' will return to platoon.</p>':''}${q.owner===r?'<div class="row"><button class="primary" onclick="act({type:&quot;decide&quot;,n:'+q.n+',ok:true})">Accept</button><button onclick="act({type:&quot;decide&quot;,n:'+q.n+'})">Decline</button></div>':'<p>Decision by '+label(q.owner)+'</p>'}</section>`
  if(s.supply&&(s.flood||!s.time)&&supplyOpen!==3)h+=riverPanel()
  const top=h
- h+=`<section><small>Units · ${Object.keys(s.pos).length} ${r.length===3?'soldier':r?'soldiers':'soldiers'}</small><div class="list">${group.map((id,j)=>{
+ h+=`<section><small>${r?'Units · '+Object.keys(s.pos).length:'32 fighters · 16 squads · 8 platoons'}</small><div class="list ${r?'':'company'}">${group.map((id,j)=>{
  const dst=[...new Set(Object.keys(s.pos).filter(k=>k.startsWith(id)).map(k=>s.orders[k].z))]
- return `<button class="${selected.startsWith(id)?'active':''}" onclick="choose('${id}')"><span class="tag">${String(j+1).padStart(2,'0')}</span>${id.length===1?names[id]:label(id)}<span class="target">${dst.map(i=>letters[i]).join(' / ')} · ${dst.length===1?zones[dst[0]]:'Split'}</span></button>`}).join('')}</div>${scopePanel()}</section>
+ return `<button class="${selected.startsWith(id)?'active':''}" onclick="choose('${id}')"><span class="tag">${String(j+1).padStart(2,'0')}</span>${id.length===1?names[id]:label(id)}<span class="target">${dst.map(i=>letters[i]).join('/')} ${r?'· '+(dst.length===1?zones[dst[0]]:'Split'):''}</span></button>`}).join('')}</div>${scopePanel()}</section>
  ${planPanel()}
  <section><small class="${draft?'orange':''}">${draft?'Draft from v'+draft.base:'New order'}</small><h3>${label(selected)}</h3>
  ${s.wave?'<p class="muted">'+Object.keys(s.pos).filter(k=>k.startsWith(selected)).map(teamStatus).join('<br>')+'</p>':''}
- <div class="pick">${zones.map((z,i)=>`<button class="${draft?.z===i?'active':''}" onclick="aim(${i})">${letters[i]} · ${z}</button>`).join('')}</div>
+ <div class="pick districtPick">${zones.map((z,i)=>`<button class="${draft?.z===i?'active':''}" onclick="aim(${i})">${letters[i]} · ${z}</button>`).join('')}</div>
  ${optionsPanel()}
  ${projection()}
  ${selected.length===3?'<p>District position · '+(unit.slot+1)+'</p><div class="pick">'+[0,1,2,3,4,5].map(i=>'<button class="'+(draft?.slot===i?'active':'')+'" onclick="slot('+i+')">'+(i+1)+'</button>').join('')+'</div>':''}
  ${draft?`<p>${unit.z===draft.z?'Objective · ':zones[unit.z]+' → '}${zones[draft.z]}${draft.slot!=null?' · pos. '+(draft.slot+1):''}</p><div class="row">${r.length<=1&&selected.length<=2?'<button onclick="stageOrder()">Stage</button>':''}<button class="primary wide" onclick="act(draft)">${draft.base!==s.v?'Check version':r&&draft.z!==s.orders[r].z?'Propose':'Confirm'}</button><button onclick="choose(selected)">✕</button></div>`:'<p>Choose a district. Confirm now or stage several orders for a joint launch.</p>'}
  </section>`
- if(!r)h+=`<section><div class="row"><small>Reserve · ${s.charges}/2</small><small class="push lime">${s.until>s.time?zones[s.boost]+' · '+(s.until-s.time)+' s':'+2 for 24 s'}</small></div><div class="pick">${zones.map((z,i)=>`<button ${!s.charges||s.until>s.time||!s.pvp&&!s.hp[i]?'disabled':''} onclick="act({type:'reserve',z:${i}})">+ ${z}</button>`).join('')}</div></section>
+ if(!r)h+=`<section><div class="row"><small>Reserve · ${s.charges}/2</small><small class="push lime">${s.until>s.time?zones[s.boost]+' · '+(s.until-s.time)+' s':'+2 for 24 s'}</small></div><div class="pick districtPick">${zones.map((z,i)=>`<button ${!s.charges||s.until>s.time||!s.pvp&&!s.hp[i]?'disabled':''} onclick="act({type:'reserve',z:${i}})">+ ${z}</button>`).join('')}</div></section>
  <section><small>AI doctrine</small><div class="pick">${styles.map((v,i)=>`<button class="${s.profile===i?'active':''}" onclick="act({type:'style',p:${i}})">${v}</button>`).join('')}</div></section>`
  else h+='<section><small>Company doctrine · '+styles[s.profile]+'</small><button class="wide" onclick="act({type:&quot;claim&quot;,id:&quot;&quot;})">Return to company</button></section>'
  if(supplyOpen&&s.supply)h=top+strategyPanel()
@@ -5912,7 +6224,7 @@ function render(check=true){
  if(s.end)run=false
  $('time').textContent=clock(140-s.time);el('phase').textContent=s.end?'Results':!run?'Paused':s.wave?'Wave '+s.wave+'/3':'Preparation'
  el('speed').textContent=speed+'×';el('go').textContent=s.end?'Results':run?'Ⅱ  Pause':s.time?'▶  Resume':'▶  Start'
- el('brief').innerHTML='<small class="'+(s.warning>=0?'orange':'lime')+'">'+(s.wave?'Wave 0'+s.wave+' / 03':'Operation 01 · Defense')+'</small><b>'+(s.warning>=0?'Attack in '+(10-s.time%10)+' s · '+zones[s.warning]:'Hold 2 of 3 districts')+'</b>'
+ el('brief').innerHTML='<small class="'+(s.warning>=0?'orange':'lime')+'">'+(s.wave?'Wave 0'+s.wave+' / 03':'Operation 01 · Defense')+'</small><b>'+(s.warning>=0?'Attack in '+(10-s.time%10)+' s · '+zones[s.warning]:'Hold 3 of 5 districts')+'</b>'
  if(s.pvp){
   el('phase').textContent=s.end||(!run?'Paused':'Conquest')
   el('brief').innerHTML='<small class="lime">'+teamName(s.side)+' '+s.score[0]+' · '+teamName(1-s.side)+' '+s.score[1]+'</small><b>Hold districts · +1/s each</b>'

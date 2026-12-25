@@ -12,8 +12,8 @@ async function test(){
   }
   assert.ok((await call({join:true,key:'wrong'})).error)
   const players=[]
-  for(let i=0;i<12;i++)players.push(await call({join:true}))
-  assert.equal(new Set(players.map(a=>a.slot)).size,12)
+  for(let i=0;i<32;i++)players.push(await call({join:true}))
+  assert.equal(new Set(players.map(a=>a.slot)).size,32)
   assert.equal((await call({join:true})).error,'Room full')
   const [a,b]=players
   const send=(p,...commands)=>call({id:p.id,round:p.round,commands})
@@ -47,7 +47,7 @@ async function test(){
   assert.equal(restart.state.stock.scan,2)
   assert.equal(restart.state.body,null)
   assert.equal((await send(a)).error,'Session expired')
-  console.log('OK: 12 LAN clients, shared world, individual controls, host transfer and restart')
+  console.log('OK: 32 LAN clients, shared world, individual controls, host transfer and restart')
  }finally{server.close()}
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

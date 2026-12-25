@@ -1,6 +1,6 @@
 // Five metre cells. The same solid cells drive rendering, navigation and shots.
 function makeCity(sites,balanced=false){
- const W=200,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
+ const W=300,H=140,grid=new Uint8Array(W*H),owners=new Uint16Array(W*H),changed=new Set(),objects=[],spots=sites.map(()=>[])
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const cell=(i,j)=>i<0||j<0||i>=W||j>=H?1:grid[j*W+i]
  const solid=(x,y)=>cell(Math.floor(x/5),Math.floor(y/5))
@@ -10,9 +10,22 @@ function makeCity(sites,balanced=false){
   objects.push({id,x,y,w,h,kind,z,max,hp:max,stamp:-1})
   for(let j=y/5;j<(y+h)/5;j++)for(let i=x/5;i<(x+w)/5;i++){grid[j*W+i]=kind;owners[j*W+i]=id+1}
  }
+ // The two avenues and their courtyards share a layout across all clients.
+ const avenues=[130,570]
+ const wards=avenues.flatMap((y,row)=>[75,350,640,925].map((x,col)=>({
+  x,y,col,row,name:['Foundry','Arcade','North Works','Signal Hill','Mill Yard','Market','Exchange','East Pier'][row*4+col],
+  color:[0xc3663c,0x31796e,0x4267a2,0xa27b26][col]
+ })))
+ for(const [row,y] of avenues.entries())for(const [x,col,name] of [[1210,1,row?'Orchard':'Station'],[1440,3,row?'Breakwater':'East Gate']]){
+  wards.push({x,y,col,row,name,color:col===1?0x31796e:0xa27b26})
+ }
+ function district(p){
+  return sites.reduce((best,q,i)=>dist(p,q)<dist(p,sites[best])?i:best,0)
+ }
  // Leave streets between blocks and clear courtyards around each objective.
- for(let i=0;i<50;i++)for(let j=0;j<35;j++){
+ for(let i=0;i<75;i++)for(let j=0;j<35;j++){
   const x=i*20+10,y=j*20+10
+  if(avenues.some(v=>Math.abs(y-v)<20)||wards.some(q=>Math.abs(x-q.x)<65&&Math.abs(y-q.y)<60))continue
   if(sites.some(([a,b])=>Math.abs(x-a)<90&&y>b-105))continue
   if((j>=20&&j<=26)||j===28||j===29||i%7===0||j%6===0)continue
   if(y>145&&y<410&&(i%4>1||j%4>1))continue
@@ -44,6 +57,17 @@ function makeCity(sites,balanced=false){
    add(x+a-2.5,b-5,5,10,7,z)
   }
  })
+ // Local rectangle lists are reflected across the river for the opposite side.
+ const blocks=[
+  [[-45,15,30,20,2],[5,15,35,15,1],[-45,-40,15,25,4],[0,-30,20,15,2],[30,-20,15,5,6]],
+  [[-45,15,15,30,2],[30,15,15,30,2],[-15,35,30,10,1],[-45,-35,35,15,3],[10,-35,35,15,3],[-15,15,10,5,6],[5,15,10,5,6]],
+  [[-45,15,15,25,1],[-20,15,15,25,2],[5,15,15,25,1],[30,15,15,25,2],[-40,-35,25,15,2],[0,-35,40,15,1]],
+  [[-40,15,20,20,4],[20,-35,20,20,5],[-40,-35,40,15,2],[0,20,40,15,2],[5,-20,10,5,6],[-15,15,10,5,6]]
+ ]
+ for(const q of wards)for(const [a,b,w,h,k] of blocks[q.col]){
+  add(q.x+a,q.y+(q.row?-b-h:b),w,h,k)
+  objects.at(-1).ward=q
+ }
  function ray(x,y,dx,dy,skipBarriers=false){
   let i=Math.floor(x/5),j=Math.floor(y/5),a=dx<0?-1:1,b=dy<0?-1:1
   const u=5/Math.abs(dx),v=5/Math.abs(dy)
@@ -71,7 +95,7 @@ function makeCity(sites,balanced=false){
   }
   t=intercept(x,y,dx,dy,height,-drop,t)?.t??t
   const u=x+t*dx,v=y+t*dy
-  return u>=0&&u<=1000&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
+  return u>=0&&u<=1500&&v>=0&&v<=700?{point:[u,v],height:height-t*drop}:null
  }
  function open(x,y){
   for(const a of [-1,1])for(const b of [-1,1])if(solid(x+a,y+b))return false
@@ -115,7 +139,7 @@ function makeCity(sites,balanced=false){
   return intercept(...p,q[0]-p[0],q[1]-p[1],from,to-from,1)
  }
  // The map and navigation share the same piecewise-linear river bed.
- const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411]]
+ const banks=[[0,457],[100,430],[205,438],[320,477],[410,504],[480,506],[575,480],[645,437],[710,412],[785,417],[880,427],[1000,411],[1080,440],[1220,475],[1350,445],[1500,465]]
  const crossings=[205,480,770,355,645]
  let broken=0,flood=false,bridges=0,terrainVersion=0,strips=[]
  function riverAt(x){
@@ -180,14 +204,14 @@ function makeCity(sites,balanced=false){
  const point=i=>[(i%W+.5)*5,(Math.floor(i/W)+.5)*5]
  function nearby(p){
   const clamp=(v,max)=>Math.min(max-3,Math.max(3,v))
-  const x=clamp(p[0],1000),y=clamp(p[1],700)
+  const x=clamp(p[0],1500),y=clamp(p[1],700)
   if(open(x,y))return [x,y]
   // Search in map coordinates so a blocked edge cannot wrap to the opposite bank.
   for(let n=1;n<40;n++){
    let best=null,score=Infinity
    for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
     if(Math.max(Math.abs(i),Math.abs(j))!==n)continue
-    const a=clamp(x+i*5,1000),b=clamp(y+j*5,700)
+    const a=clamp(x+i*5,1500),b=clamp(y+j*5,700)
     const d=(x-a)**2+(y-b)**2
     if(d<score&&open(a,b)){best=[a,b];score=d}
    }
@@ -205,11 +229,15 @@ function makeCity(sites,balanced=false){
   throw Error('No free cell')
  }
  const cost=new Float64Array(grid.length),parent=new Int32Array(grid.length)
+ const visited=new Uint32Array(grid.length)
+ let searchId=0
  function route(p,goal){
   const q=free(goal)
   if(clear(p,q)&&travel(p,q)<=dist(p,q)+.01)return [q]
   const start=index(p),end=index(q),heap=[]
-  cost.fill(Infinity);cost[start]=0
+  // Only reset cells visited by this search, not the entire 42,000 cell field.
+  if(++searchId>0xffffffff){visited.fill(0);searchId=1}
+  visited[start]=searchId;cost[start]=0
   function push(i,g){
    const item=[i,g,g+Math.hypot(i%W-end%W,Math.floor(i/W)-Math.floor(end/W))]
    let k=heap.length
@@ -259,7 +287,8 @@ function makeCity(sites,balanced=false){
    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
     if(cell(x+k,y+j)||cell(x+k,y)||cell(x,y+j))continue
     const n=i+k+j*W,l=g+(j&&k?Math.SQRT2:1)*(1+(floorAt(point(n))?1.4:0)+(flood&&water(point(n))?2:0))
-    if(l>=cost[n])continue
+    if(visited[n]===searchId&&l>=cost[n])continue
+    visited[n]=searchId
     cost[n]=l;parent[n]=i;push(n,l)
    }
   }
@@ -291,7 +320,19 @@ function makeCity(sites,balanced=false){
   return true
  }
  function snapshot(){return Array.from(changed,o=>({id:o.id,hp:o.hp,stamp:o.stamp}))}
- return {built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
+ const homes=[0,0,1,1,2,2,3,3,4,4,0,1,2,3,4,1]
+ function home(id,full=true){
+  if(!full)return sites.length===5?({'11':3,'20':4}[id.slice(0,2)]??+id[0]):+id[0]
+  return homes[+id[0]*2+ +id[1]]
+ }
+ function startAt(id,side=null){
+  const z=home(id),[x,y]=sites[z],row=+id[0]>=5?1:0
+  const rank=(id.startsWith('71')?0:+id[1]*2)+ +id[2]
+  if(side==null)return nearby([x+(rank-1.5)*16,570+row*36+ +id[2]*10])
+  const dir=side?-1:1
+  return nearby([x+(rank-1.5)*16*dir,y+dir*(94+row*20)])
+ }
+ return {home,startAt,wards,avenues,district,built,intact,get broken(){return broken},banks,crossings,riverAt,water,riverShare,setRiver,get flood(){return flood},get bridges(){return bridges},get terrainVersion(){return terrainVersion},piles,interval,intercept,pickSurface,screen,floorAt,eye,travel,fraction,objects,spots,ray,open,clear,free,nearby,dist,route,damage,snapshot,changed,get revision(){return revision}}
 }
 if(typeof module!=='undefined')module.exports=makeCity
 

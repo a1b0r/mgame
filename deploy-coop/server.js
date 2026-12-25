@@ -10,9 +10,9 @@ function createRoom(pvp=false,internet=false,options={}){
  const title=clean(options.title,32)||(pvp?'Conquest':'City defense')
  let member=0
  let invite=''
- const remote=(p,c)=>pvp?model.remote(p.side,p.slot,c):model.remote(p.slot,c)
+ const remote=(p,c,temp=false)=>pvp?model.remote(p.side,p.slot,c,temp):model.remote(p.slot,c,temp)
  const roster=side=>[...players.values()].filter(p=>p.side===side).map(p=>p.slot)
- const vacant=side=>slots.find(r=>!roster(side).includes(r))
+ const vacant=side=>{const used=new Set(roster(side));return slots.find(r=>!used.has(r))}
  let started=false
  const key=process.env.COOP_KEY||randomUUID(),probe=randomUUID(),players=new Map()
  let bursts=[],serial=0
@@ -110,24 +110,47 @@ function createRoom(pvp=false,internet=false,options={}){
    if(c.type==='pilot'||c.type!=='move'&&c.type!=='fly'&&result!=='OK')replies.push([c.type,result])
   }
   model.sample(progress/1000)
-  const state=remote(p)
+  const compact=data.compact===1&&Number.isSafeInteger(data.seq)
+  const state=remote(p,null,compact)
+  const targets=new Map(state.targets.map(e=>[e.id,e]))
   for(const q of players.values())if(q.side===p.side){
    if(state.loadouts[q.slot].human)state.loadouts[q.slot].yaw=q.yaw
   }else{
-   const target=state.targets.find(e=>e.id===100+slots.indexOf(q.slot))
+   const target=targets.get(100+slots.indexOf(q.slot))
    if(target)target.yaw=q.yaw
   }
   bursts=bursts.filter(b=>now-b.at<180)
   state.bursts=[]
   for(const b of bursts){
    const red=b.side!==p.side,shooter=red?100+slots.indexOf(b.shooter):b.shooter
-   if(red?!state.targets.some(e=>e.id===shooter):shooter===p.slot)continue
+   if(red?!targets.has(shooter):shooter===p.slot)continue
    state.bursts.push({...b,red,shooter,age:(now-b.at)/1000})
   }
   const members=[...players].map(([pid,q])=>({number:q.number,name:q.name,side:q.side,slot:q.slot,host:pid===host(),ready:q.ready}))
   const lobby={title,members,me:p.number,status:options.status?.()||''}
   const reply={state,lobby,internet,invite:options.invite?.(key)||invite,round,running,slot:p.slot,id,host:id===host(),roster:roster(p.side),started,counts:[roster(0).length,roster(1).length],fraction:progress/1000,replies}
-  if(Number.isSafeInteger(data.seq)){p.seq=data.seq;p.lastReply=reply}
+  // Compare only with this seat's acknowledged state. Encode now so retries are immutable.
+  if(compact){
+   const delta=p.frame&&p.seq===data.ack&&p.round===round&&p.slot===p.previousSlot&&p.side===p.previousSide
+   const frame=Object.create(null),fields=[]
+   for(const [k,value] of Object.entries(state)){
+    const encoded=JSON.stringify(value)
+    if(encoded===undefined)continue
+    frame[k]=encoded
+    if(!delta||p.frame[k]!==encoded)fields.push(JSON.stringify(k)+':'+encoded)
+   }
+   delete reply.state
+   if(delta){
+    reply.base=p.seq
+    reply.removed=Object.keys(p.frame).filter(k=>!(k in frame))
+   }
+   const lobbyText=JSON.stringify(lobby)
+   if(delta&&lobbyText===p.lobbyText)delete reply.lobby
+   const encoded=JSON.stringify(reply).slice(0,-1)+',"state":{'+fields.join(',')+'}}'
+   Object.assign(p,{frame,lobbyText,previousSlot:p.slot,previousSide:p.side,round,seq:data.seq,lastReply:{encoded}})
+   return p.lastReply
+  }
+  if(Number.isSafeInteger(data.seq)){p.frame=null;p.seq=data.seq;p.lastReply=reply}
   return reply
  }
  const clock=setInterval(()=>advance(performance.now()),30)
@@ -160,7 +183,8 @@ function createRoom(pvp=false,internet=false,options={}){
    let raw=''
    for await(const chunk of req){raw+=chunk;if(raw.length>16384)throw Error('Size')}
    const input=JSON.parse(raw)
-   respond(JSON.stringify(options.route?options.route(input,req):sync(input)))
+   const result=options.route?options.route(input,req):sync(input)
+   respond(result.encoded??JSON.stringify(result))
   }catch{res.writeHead(400);res.end('{}')}
  })
  server.once('close',()=>clearInterval(clock))
@@ -201,7 +225,7 @@ if(require.main===module){
  const pvp=process.argv.includes('--pvp')
  const internet=process.argv.includes('--internet')
  const room=createRoom(pvp,internet),{server,key}=room
- console.log(pvp?'PvP / Conquest / 12 vs 12':'Co-op / Defense')
+ console.log(pvp?'PvP / Conquest / 32 vs 32':'Co-op / Defense')
  const lan=!internet&&process.argv.includes('--lan')
  server.on('error',e=>{console.error(e.message);process.exit(1)})
  server.listen(internet?0:Number(process.env.MGAME_PORT||(pvp?8800:8799)),lan?'0.0.0.0':'127.0.0.1',async()=>{
